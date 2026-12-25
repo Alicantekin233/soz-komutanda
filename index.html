@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Söz Komutanda</title>
+<meta name="claude:search" content="Türkçe sesli komutla oynanan tek kişilik savaş stratejisi oyunu. Oyuncu piyade, okçu, süvari ve topçuya konuşarak ya da yazarak emir verir, planını kurar, askerine konuşma yapar ve altı savaşlık seferde ganimetle ordusunu büyütür. Yeşil savaş meydanı üzerinde küçük asker figürleri görünür. Voice commanded battle tactics game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#34121a;--koyu:#240b11;--ink:#fff3e2;--sol:#e2b9ad;--al:#d8322f;--pir:#f4c14a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2{font:800 34px/1.05 Alegreya,Georgia,serif;margin:0}h2{font-size:26px}p{margin:0}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:#5a222d;cursor:pointer;font-weight:700}
+button.ana{background:var(--al);color:#fff}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--pir);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#oyun{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr)}
+#ust{display:flex;gap:8px;align-items:center;padding:6px 12px}#ust b{flex:1;font:800 20px/1.1 Alegreya,serif}
+#ust button{padding:6px 12px;font-size:15px}
+#alan{position:relative;background:#6d8038}#alan canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#durum{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--koyu);padding:5px 14px;border-radius:20px;font-size:15px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+#kayit{height:128px;overflow-y:auto;padding:8px 14px;background:var(--koyu);font-size:16px}
+#kayit p{padding:2px 0}#kayit b{color:var(--pir)}#kayit .ben{color:var(--sol)}#kayit .kot{color:#ff9c8c}
+#alt{padding:8px 12px 12px;display:grid;gap:8px}
+#emir{display:flex;gap:8px}#yazi{flex:1;height:48px;border:0;border-radius:8px;background:var(--ink);color:#2a0d13;padding:0 12px;font-size:17px}#yazi::placeholder{color:#7b565b}
+.ksat{display:flex;gap:8px}.konus{flex:1;min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;background:var(--pir);color:#34121a;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.konus *{pointer-events:none}.konus.acik{background:var(--al);color:#fff}.soyle{font:800 26px/1.25 Alegreya,serif}#mik2{min-height:120px}
+#gon{padding:8px 12px}#ornek{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#ornek button{flex:none;font-weight:500;font-size:15px}
+@media(min-width:860px){#oyun{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 380px}#ust{grid-column:1/3}#alan{grid-row:2/4}#kayit{height:auto}}
+#perde{position:fixed;inset:0;background:var(--bg);overflow-y:auto}
+#ic{max-width:720px;margin:auto;padding:0 18px 28px;display:grid;gap:16px}
+#sahne{display:block;width:100%;height:min(34vh,300px)}
+.sat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #5a222d}.sat span{color:var(--sol);font-size:15px;display:block}.sat button{padding:6px 10px;font-size:15px}
+.sayi{display:flex;flex-wrap:wrap;gap:8px 24px}.sayi b{font:800 30px/1 Alegreya,serif;color:var(--pir);display:block}
+.not{color:var(--sol);font-size:15px}ul{margin:0;padding-left:20px}
+.sesk{background:var(--koyu);border-radius:8px;padding:14px;display:grid;gap:8px}.sesk span{color:var(--sol)}#olcer{display:block;height:6px;border-radius:3px;background:#5a222d;overflow:hidden}#olcer i{display:block;height:100%;width:0;background:var(--pir)}
+details{border-top:1px solid #5a222d}summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}li{margin:4px 0}.dug{display:flex;flex-wrap:wrap;gap:10px}
+</style></head><body>
+<main id="oyun">
+ <div id="ust"><b id="ad">Söz Komutanda</b><button id="ses" aria-pressed="false">Sesli yanıt: kapalı</button><button id="hiz">Hız 1x</button></div>
+ <div id="alan"><canvas id="c" aria-label="Savaş meydanı"></canvas><div id="durum" role="status"></div></div>
+ <div id="kayit" aria-live="polite"></div>
+ <div id="alt"><div id="ornek"></div>
+  <div class="ksat"><button type="button" id="mik" class="konus" data-ad="Basılı tut, konuş"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg><span>Basılı tut, konuş</span></button><button type="button" id="yazac" aria-expanded="false" aria-controls="emir">Yaz</button></div>
+  <form id="emir" hidden><input id="yazi" autocomplete="off" enterkeyhint="send" placeholder="Emrini yaz" aria-label="Emir"><button id="gon" class="ana">Ver</button></form>
+  <button id="basla" class="ana">Savaşı başlat</button></div>
+</main>
+<div id="perde"><canvas id="sahne" aria-hidden="true"></canvas><div id="ic"></div></div>
+<script src="ayar.js?v=1"></script><script src="sim.js?v=1"></script><script src="emir.js?v=1"></script><script src="ses.js?v=1"></script><script src="oyun.js?v=1"></script>
+</body></html>
