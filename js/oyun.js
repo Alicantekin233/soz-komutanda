@@ -76,7 +76,7 @@ function subayYaz(j){const k=String(j.kim||'Yaver Can').slice(0,24),t=TIPLER.fin
 async function emirVer(t){t=t.trim().slice(0,400);if(!t||!w||!['plan','savas'].includes(faz))return;const W=w,buyuk=/^[^a-zçğıöşü]{6,}$/.test(t);const tn0=ton||(buyuk||/!{2,}/.test(t)?{ad:'gür'}:null);ton=null;const tn=tn0?{...tn0,gur:tn0.ad=='gür'||tn0.ad=='öfkeli',titrek:tn0.ad=='titrek'}:null;
  yaz('Sen',t+(tn&&tn.ad!='normal'?` (${{'gür':'gür sesle','öfkeli':'öfkeyle','titrek':'titrek sesle','sakin':'sakin sesle','fısıltı':'fısıltıyla'}[tn.ad]||''})`:''),'ben');w.ton=tn?.ad||'normal';w.kom.kol=w.t+1.5;if(tn?.gur)say_.gur++;tonEtki(tn);dersIlerle('soz',t);
  const n=nor(t).replace(/[.!?,]/g,'').trim();
- if(faz=='plan'&&/^((hadi|haydi|tamam|artik) )?(savas(i)? ?basla(sin|t|tin|sin artik)?|baslayalim|basla|baslasin|baslat|baslayin)$/.test(n))return baslat();
+ if(faz=='plan'&&/^((hadi|haydi|tamam|artik) )?(savas(i)? ?basla(sin|t|tin|sin artik)?|baslayalim|basla|baslasin|baslat|baslayin)$/.test(n)||faz=='plan'&&/^\S{3,7} basla(sin|yin|t)$/.test(n)&&!/mars|davul/.test(n))return baslat();
  if(faz=='plan'&&/plani? (sil|iptal)|bastan (kur|planla)/.test(n)){w.u.forEach(u=>u.q=[]);return yaz('Yaver','Plan silindi. Birlikler yerinde bekliyor.')}
  if(/^(oyunu |zamani )?(durdur|duraklat)$/.test(n))return duraklat();
  const y=coz(t,son),d=soz(t,tn);if(y.red)return yaz('Yaver',y.red);if(y.soru&&!(d<0)){soruCevap(y.soru);return}

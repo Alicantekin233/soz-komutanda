@@ -11,5 +11,5 @@ Tuşu basılı tut, emrini söyle, bırak. Ne dediğin kadar nasıl dediğin de 
 - `js/muzik.js`: kodla üretilen sesler
 - `js/sahne3d.js`: three.js ile 3 boyutlu sahne (`lib/` içinde, MIT)
 - `js/oyun.js`: ekranlar ve oyun akışı
-- `sunucu/worker.js`: sesi yazıya çeviren ve kalıba uymayan sözleri yorumlayan Cloudflare Worker (`AI` ve `SINIR` bağlantıları)
+- Ses ve anlama servisi Cloudflare üzerinde `soz-komutanda-ses` adıyla çalışır, güncel kodu oradadır
 - `test/`: `node test/emir.test.js` emir sınavı, `node test/denge.js 20` savaş dengesi

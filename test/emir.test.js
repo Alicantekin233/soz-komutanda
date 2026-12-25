@@ -78,6 +78,9 @@ ormana girin|? git orman
 köprüyü tutun|? bekle kopru
 sıkışın|? bicim
 saf tutun|? bicim
+süvariler sağda arkaya dolansın|suvari kusat sag arka
+Yirmi atı orman da pusu ya yatsın|suvari pusu orman
+Hilal takti yapın|piyade sahte;okcu ates;suvari kusat sag arka;suvari kusat sol arka
 süvariler arkaya dolansın|suvari kusat arka
 gelgit yapın|? gelgit
 okçular gelgit yapsın|okcu gelgit
