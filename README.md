@@ -1,10 +1,15 @@
 # Söz Komutanda
 
-Türkçe sesli komutla oynanan, tek kişilik savaş stratejisi oyunu. Tuşu basılı tut, emrini söyle, bırak.
+Ordunu sesinle yönettiğin, Türkçe, tek kişilik savaş stratejisi oyunu: https://alicantekin233.github.io/soz-komutanda/
 
-- `index.html`, `oyun.js`: ekran ve oyun akışı
-- `sim.js`: savaş motoru
-- `emir.js`: Türkçe emir çözücü
-- `ses.js`: bas-konuş kaydı ve ses tonu ölçümü
-- `ayar.js`: ses sunucusunun adresi
-- `sunucu/worker.js`: sesi yazıya çeviren Cloudflare Worker (`AI` ve `SINIR` bağlantıları gerekir)
+Tuşu basılı tut, emrini söyle, bırak. Ne dediğin kadar nasıl dediğin de önemli.
+
+- `js/sim.js`: savaş motoru (ekrandan bağımsız)
+- `js/emir.js`: Türkçe emir çözücü
+- `js/veri.js`: savaşlar, subaylar, replikler, ordugâh olayları
+- `js/ses.js`: bas-konuş kaydı ve ses tonu ölçümü
+- `js/muzik.js`: kodla üretilen sesler
+- `js/sahne3d.js`: three.js ile 3 boyutlu sahne (`lib/` içinde, MIT)
+- `js/oyun.js`: ekranlar ve oyun akışı
+- `sunucu/worker.js`: sesi yazıya çeviren ve kalıba uymayan sözleri yorumlayan Cloudflare Worker (`AI` ve `SINIR` bağlantıları)
+- `test/`: `node test/emir.test.js` emir sınavı, `node test/denge.js 20` savaş dengesi
