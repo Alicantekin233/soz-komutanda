@@ -1,7 +1,7 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=34';
-import{Son,acesTers}from'./son.js?v=34';
-import{yukle as askerYukle,hazirMi,Ordu}from'./asker.js?v=34';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=35';
+import{Son,acesTers}from'./son.js?v=35';
+import{yukle as askerYukle,hazirMi,Ordu}from'./asker.js?v=35';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -168,7 +168,7 @@ function slot(u,i,m){const t=u.atsiz?'piyade':u.type;if(t=='topcu'||t=='mitralyo
 const tmpC=new THREE.Color(),BR={piyade:C('#a32626'),okcu:C('#2f7a4c'),suvari:C('#b8741f'),topcu:C('#6c7780')},MAVI=C('#2b4488');
 let hazirK=false,yazS=0;
 // askerin o anki işine göre gerçek hareket seçilir
-const kitAd=(t2,s,a)=>t2=='piyade'?cag?(cag==1?'tufek':'nefer')+s:((a.rn%5)<2?'kilic':'piyade')+s:t2=='okcu'?cag?(cag==1?'tufek':'nefer')+s:'okcu'+s:t2=='suvari'?cag?(cag==1?'suvT':'suvN')+s:'suvari'+s:t2=='muhafiz'?'muhafiz1':t2=='fil'?'fil1':'er'+s;
+const kitAd=(t2,s,a)=>t2=='piyade'?a.koy&&!cag?a.koy==1?'er'+s:'piyade'+s:cag?(cag==1?'tufek':'nefer')+s:((a.rn%5)<2?'kilic':'piyade')+s:t2=='okcu'?cag?(cag==1?'tufek':'nefer')+s:'okcu'+s:t2=='suvari'?cag?(cag==1?'suvT':'suvN')+s:'suvari'+s:t2=='muhafiz'?'muhafiz1':t2=='fil'?'fil1':'er'+s;
 function canlandir(a,u,t2,o,dt){const s=u.side,kit=kitAd(t2,s,a),fil=t2=='fil',atl=t2=='suvari'||t2=='muhafiz',P=fil?'':atl?(s||cag||t2=='muhafiz'?'K':'M'):cag&&(t2=='piyade'||t2=='okcu')?'T':t2=='okcu'?'O':t2=='er'||t2=='topcu'||t2=='mitralyoz'?'E':(a.rn%5)<2?'K':'M',v=o.st/Math.max(dt,1e-3),OY=(k,i,q)=>ORDU.oynat(a,kit,k,i,dt,q);
  a.vv=(a.vv||0)+(v-(a.vv||0))*Math.min(1,dt*8);const yur=a.vv>(atl||fil?.35:.22);let c;
  if(o.yat&&!yur&&!atl)c=OY('olB',1,{tut:true,bas:.99});
@@ -193,7 +193,7 @@ function cizBirlik(w,dt,plan){OLC=1+Math.max(0,Math.min(1,(KAM.d-60)/120))*(W<76
   const F=T2=>T2=='suvari'||T2=='muhafiz'||T2=='fil',on_=Math.ceil(m*.55),ef=mel&&figs.get(mel.id),evler=L.ev||[],kac_=u.kac,atl=F(t2),adimB=atl?5.2:2.35;
   if(ef&&(f.es=(f.es||0)-dt*HIZ)<=0){f.es=.35;const al=new Map();for(const q of ef.l)al.set(q,0);for(let i=0;i<Math.min(on_,f.l.length);i++){const a=f.l[i];let b=null,bd=1e9;for(const q of ef.l){const d=(q.x-a.x)**2+(q.z-a.z)**2+al.get(q)*9-(q==a.r?5:0);if(d<bd){bd=d;b=q}}a.r=b;if(b)al.set(b,al.get(b)+1)}}
   let enY=1e3;if(ORDU)for(const e of w.u)if(e.side!=u.side&&e.n>0&&!e.kac)enY=Math.min(enY,D(u,e));const gerg=enY<60&&!u.uyku,hucum_=enY<26&&(u.o.k=='attack'||u.o.k=='flank');
-  f.l.forEach((a,i)=>{let[p,q]=slot(u,i,m);let tx=ux-s*p+c*q,tz=uz+c*p+s*q,dov=false;
+  f.l.forEach((a,i)=>{a.koy=u.koy||0;let[p,q]=slot(u,i,m);let tx=ux-s*p+c*q,tz=uz+c*p+s*q,dov=false;
    if(kac_){tx+=Math.sin(a.rn*7)*8;tz+=Math.cos(a.rn*5)*7}
    else if(ef&&i<on_&&a.r){const ex=a.x-a.r.x,ez=a.z-a.r.z,d=Math.hypot(ex,ez)||.1,mes=atl||F(mel.type)&&!mel.atsiz?2.5:1.55;if(d<13){const vz=Math.sin(t*1.1+a.rn)*.28;tx=a.r.x+ex/d*(mes+vz)+Math.sin(a.rn)*.35;tz=a.r.z+ez/d*(mes+vz)+Math.cos(a.rn)*.35;dov=d<mes+1.6}else{tx+=(a.r.x-tx)*.5;tz+=(a.r.z-tz)*.5}}
    for(const e of evler){const hx=tx-(e[0]-50),hz_=tz-(e[1]-65),d=Math.hypot(hx,hz_);if(d<6.4){tx+=hx/(d||1)*(6.4-d);tz+=hz_/(d||1)*(6.4-d)}}
@@ -280,7 +280,7 @@ function filmYonet(w,dt,mod){const T=uT.value;if(!FILM.ac&&!FILM.c?.kilit||mod!=
  if(!FILM.c&&!FILM.dinle&&KAM.oto&&T-FILM.son>17){const l=w.u.filter(u=>!u.side&&u.n>8&&u.mel);if(l.length){const u=l[R()*l.length|0];cekimBasla(w,{tip:'vurus',ids:[u.id],sure:4.4,kes:1,yn:R()<.5?1:-1})}else{const o=w.u.filter(u=>!u.side&&u.n>8&&w.t-(u.atesT??-9)<1);if(o.length)cekimBasla(w,{tip:'emir',ids:[o[R()*o.length|0].id],sure:4,kes:1,yn:R()<.5?1:-1});else FILM.son=T-9}}}
 // bütün birlikler kenardan taşmadan, ekranın boş yerini doldurarak sığar: her birliğin köşesi görüntüye izdüşürülür
 function sigdir(l,tx,ty,dik){const c=Math.cos(KAM.tp),s=Math.sin(KAM.tp),N=l.map(u=>{const b=['suvari','fil'].includes(u.type)?9.5:8;return[Math.max(6,Math.abs(u.x-50-KAM.tx)+b),u.y-65-5.5,u.y-65+5.5]});let d=60;
- for(let q=0;q<6;q++){d=dik?62:48;for(const[x,a,b]of N)for(const z of[a-KAM.tz,b-KAM.tz])d=Math.max(d,x/(tx*.97)+z*c,Math.abs(z)*s/(ty*.86)+z*c);let ust=0,alt=0;for(const[,a,b]of N){ust=Math.max(ust,-(a-KAM.tz)*s/(d-(a-KAM.tz)*c));alt=Math.max(alt,(b-KAM.tz)*s/(d-(b-KAM.tz)*c))}KAM.tz+=(alt-ust)/2*d/s*.8}
+ for(let q=0;q<6;q++){d=dik?40:32;for(const[x,a,b]of N)for(const z of[a-KAM.tz,b-KAM.tz])d=Math.max(d,x/(tx*.97)+z*c,Math.abs(z)*s/(ty*.86)+z*c);let ust=0,alt=0;for(const[,a,b]of N){ust=Math.max(ust,-(a-KAM.tz)*s/(d-(a-KAM.tz)*c));alt=Math.max(alt,(b-KAM.tz)*s/(d-(b-KAM.tz)*c))}KAM.tz+=(alt-ust)/2*d/s*.8}
  KAM.td=Math.min(dik?300:210,d)}
 function kamera(w,dt,mod){const dik=W<H,oy=1,gH=H-(ustB+altB)*oy,tan=Math.tan(cam.fov*Math.PI/360),tanG=tan*gH/H;kay_+=((altB-ustB)/2-kay_)*Math.min(1,dt*2.5);kayX+=(sagB/2-kayX)*Math.min(1,dt*2.5);cam.setViewOffset(W,H,kayX,kay_,W,H);if(KAM.mod!=mod){KAM.mod=mod;KAM.t0=0;KAM.oto=true}KAM.t0+=dt;
  if(mod=='gosteri'){const t=uT.value*.06;KAM.tx=Math.sin(t)*14;KAM.tz=26;KAM.td=dik?74:62;KAM.tp=.4;KAM.ty=Math.sin(t*1.3)*.45}

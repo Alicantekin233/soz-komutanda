@@ -5,18 +5,19 @@ const SUBAY={
  suvari:{ad:'Boran',is:'Süvari kaptanı',renk:'#e08a1e',huy:'Sabırsız ve gözü kara. Bekletilmeyi sevmez.'},
  topcu:{ad:'Kâzım Usta',is:'Topçubaşı',renk:'#6b7a86',huy:'Yavaş konuşur, yavaş yürür, az ıskalar.'},
  Yaver:{ad:'Yaver Can',is:'Yaver',renk:'#f4c14a'},'Borazancı':{ad:'Çağrı',is:'Borazancı',renk:'#8a4fa3',huy:'Ordunun en genci, en gür nefeslisi. Boru, marş ve düşmana seslenmek onun işi.'},'Gözcü':{ad:'Gözcü',is:'Gözcü',renk:'#5aa7b8'},Pilot:{ad:'Pilot Sare',is:'Pilot',renk:'#5aa7b8'},Askerler:{ad:'Askerler',is:'',renk:'#c4252b'}};
-// Kurgu tek cümle: Mavi Taht toprağını aldı, on iki savaşta geri alacaksın. Sancakta adlar miras kalır, çağ değişse de subay adları sürer.
+// Kurgu tek cümle: Mavi Taht toprağını aldı, on iki savaşta geri alacaksın. Tek komutan, tek sefer: ilk kırk köylü baştan sona yanındadır, silahlar düşmandan ele geçirildikçe gelişir.
 const HIKAYE='Mavi Taht toprağını aldı. On iki savaşta geri al.';
 const BOLUM=[
- {ad:'Köyünü geri al',yazi:'Mavi Taht köyüne girdi. Bir sancak, biraz asker ve sesin var. Bu yeter.'},
+ {ad:'Köyünü geri al',yazi:'Mavi Taht askerleri köye giriyor. Yanında demirci Demir ve kırk köylü var. Bir de sesin.'},
  {ad:'Nehri geç',yazi:'Köy kurtuldu, sıra nehrin ötesinde. Düşman artık seni ciddiye alıyor.'},
- {ad:'Şehirleri al',yazi:'Yetmiş yıl geçti, savaş bitmedi. Sancakta adlar miras kalır: yeni Demir, yeni Elif, yeni Boran. Artık tüfekleri ve topları var.'},
- {ad:'Taht’a yürü',yazi:'Son yürüyüş. Karşıda siper ve makineli tüfek, arkanda dedelerinin sancağı.'}];
+ {ad:'Şehirleri al',yazi:'Düşmanın cephaneliğini ele geçirdin. Artık senin de tüfeğin var. Kâzım Usta topları da getirdi.'},
+ {ad:'Taht’a yürü',yazi:'Son yürüyüş. Karşıda siper ve makineli tüfek. Arkanda, köyden beri seninle yürüyenler.'}];
 const LV=[
- {ad:'İlk çarpışma',bolum:0,hava:'acik',isik:'sabah',yer:'İki tepe arasında dar bir düzlük. Ortada iki kerpiç ev, çevrede kayalar ve ağaçlar.',orman:[[91,88,8],[9,90,7]],tepe:[[19,60,15],[81,58,16]],calilik:[[36,84,6]],ev:[[43,69,.3],[58,63,-.5]],kaya:[[33,76,3],[67,78,3.5],[50,48,3]],plan:'hat',sk:.92,e:{piyade:318,okcu:143,suvari:117},kom:{ad:'Bey Karun',ofke:.6,huy:'kibirli'},not:'Düzlükten üzerimize yürüyecekler. Tepelerin arkasını göremezler.',ipucu:'Piyade evlerin önünde tutsun, atlılar sağdaki tepenin arkasından dolansın.',odul:150},
- {ad:'Orman geçidi',yol:0,tema:'yesil',bolum:0,hava:'acik',isik:'oglen',yer:'Sık ormanın ortasında dar bir açıklık. İki yan ağaçlarla kapalı.',ev:[],kaya:[[34,70,3],[70,72,3]],orman:[[14,64,14],[86,58,14]],tepe:[],calilik:[[50,76,9]],plan:'hat',e:{piyade:372,okcu:166,suvari:134},kom:{ad:'Bey Karun',ofke:.7,huy:'kibirli'},not:'Ovadan üzerimize geliyorlar. Ormanın içini göremezler.',ipucu:'Atlıları ormana sakla, düşman geçerken yandan vursunlar.',odul:170},
- {ad:'Tepedeki düşman',yol:0,tema:'tas',bolum:0,hava:'acik',isik:'oglen',yer:'Taşlık bir yamaç, düşman tepeye yerleşmiş. Sol tarafta orman uzanıyor.',ev:[],kaya:[[70,76,4],[40,66,4.5],[60,58,3.5],[28,60,3]],orman:[[13,50,11],[16,70,9]],tepe:[[50,30,17]],calilik:[[82,60,8]],plan:'savun',ey:33,e:{piyade:342,okcu:206,suvari:89},kom:{ad:'Hatun Mehlika',ofke:.95,huy:'öfkeli'},not:'Yerlerinden kıpırdamıyorlar. Komutanları çabuk parlıyormuş.',ipucu:'Tepeye yürüme, onu aşağı çek: meydan oku, alay et.',odul:190},
- {ad:'Köprü başı',bolum:1,hava:'acik',isik:'aksam',yer:'Arada nehir var. Ortada köprü, sağ uçta sığ bir geçit.',ev:[[40,76,-.3],[62,80,.5]],kaya:[[28,72,3],[74,72,3]],orman:[[80,84,8]],tepe:[[25,30,11]],calilik:[[14,76,8]],nehir:60,gecit:[50,87],plan:'savun',ey:32,e:{piyade:290,okcu:155,suvari:103},kom:{ad:'Vezir Sador',ofke:.35,huy:'temkinli'},not:'Köprünün karşısını tutmuşlar. Geçidi ne kadar koruduklarını göremedik.',ipucu:'Köprüde onları meşgul et, atlıları geçitten geçir.',odul:210},
+ // ilk dört savaş küçük başlar, her biri tek yeni şey getirir (saf: düşman henüz mızrak duvarı kurmaz)
+ {ad:'Köy meydanı',bolum:0,hava:'acik',isik:'sabah',yer:'Köyün önü. İki kerpiç ev, birkaç kaya.',orman:[[91,88,8],[9,90,7]],tepe:[[19,60,15],[81,58,16]],calilik:[[36,84,6]],ev:[[41,86,.3],[60,84,-.5]],kaya:[[33,76,3],[67,78,3.5]],plan:'hat',saf:1,tek:1,komsuz:1,hizli:1,yakin:28,ey:42,e:{piyade:34},kom:{ad:'Yağmacılar',ofke:.6,huy:'kibirli'},not:'Otuz kadar yağmacı köye giriyor.',ipucu:'Bağırarak söylersen köylüler daha cesur atılır.',odul:0},
+ {ad:'Orman yolu',yol:0,tema:'yesil',bolum:0,hava:'acik',isik:'oglen',yer:'Sık ormanın ortasında dar bir açıklık.',ev:[],kaya:[[34,70,3],[70,72,3]],orman:[[14,64,14],[86,58,14]],tepe:[],calilik:[[50,76,9]],plan:'hat',saf:1,tek:1,komsuz:1,yakin:14,ey:34,e:{piyade:80},kom:{ad:'Yağmacılar',ofke:.7,huy:'kibirli'},not:'Yağmacılar bu kez kalabalık. Yaya geliyorlar.',ipucu:'Köylüler okçuların önünde dursun, oklar arkadan konuşsun.',odul:60},
+ {ad:'Taşlık yamaç',yol:0,tema:'tas',bolum:0,hava:'acik',isik:'oglen',yer:'Taşlık bir yamaç, düşman tepeye yerleşmiş. Sol tarafta orman uzanıyor.',ev:[],kaya:[[70,76,4],[40,66,4.5],[60,58,3.5],[28,60,3]],orman:[[13,50,11],[16,70,9]],tepe:[[50,30,17]],calilik:[[82,60,8]],plan:'savun',tek:1,ey:33,e:{piyade:66,okcu:29},kom:{ad:'Hatun Mehlika',ofke:.95,huy:'öfkeli'},not:'Tepede mızraklarını indirmiş bekliyorlar.',ipucu:'Önden yürüme. Süvari arkadan vurunca piyadeyle bitir. Hatun Mehlika çabuk parlar, meydan okursan iner.',odul:80},
+ {ad:'Köprü başı',bolum:1,hava:'acik',isik:'aksam',yer:'Arada nehir var. Ortada köprü, sağ uçta sığ bir geçit.',ev:[[40,76,-.3],[62,80,.5]],kaya:[[28,72,3],[74,72,3]],orman:[[80,84,8]],tepe:[[25,30,11]],calilik:[[14,76,8]],nehir:60,gecit:[50,87],plan:'hat',ey:32,e:{piyade:135,okcu:50,suvari:36},kom:{ad:'Vezir Sador',ofke:.35,huy:'temkinli'},not:'Köprüden geçip üstümüze gelecekler. Sayıları bizden fazla.',ipucu:'Köprünün ağzını tut. Bir birlik dağılırsa seslen, döner.',odul:110},
  {ad:'Gece baskını',bolum:1,hava:'gece',isik:'gece',yer:'Düşman kampı uyuyor. Ateşler sönmek üzere.',ev:[[50,54,.2]],kaya:[[28,76,3],[74,80,3]],orman:[[14,62,10],[86,52,11]],tepe:[],calilik:[[36,64,8],[66,70,8]],plan:'uyku',ey:28,sk:1.12,kamp:1,e:{piyade:776,okcu:379,suvari:233},kom:{ad:'Vezir Sador',ofke:.4,huy:'temkinli'},not:'Sayıları bizden çok fazla ama çoğu uyuyor. Uyanırlarsa işimiz zor.',ipucu:'Gürültü kampı ayağa kaldırır. Meşaleleri söndür, sessizce çömelerek yaklaş, sonra hep birden saldır.',odul:240},
  {ad:'Toprağı titretenler',yol:0,bolum:1,hava:'acik',isik:'toz',yer:'Geniş bozkır, sol geride alçak bir tepe.',ev:[],kaya:[[64,64,3.5],[36,58,3]],orman:[[88,58,8]],tepe:[[24,88,12]],calilik:[[60,72,8]],plan:'hat',tema:'bozkir',e:{piyade:507,okcu:255,suvari:175,fil:12},kom:{ad:'Racan',ofke:.5,huy:'kibirli'},not:'Gece ağır ayak sesleri duyduk. Fil getirmiş olabilirler.',ipucu:'Fil ateşten ve davuldan ürker: ateşli ok, hücum marşı.',odul:250},
  {ad:'Barut dumanı',bolum:2,barut:1,hava:'acik',isik:'sabah',yer:'Boşaltılmış bir köy, iki yanı orman. Karşı sırtta toplar.',ev:[[38,70,.2],[60,66,-.4],[50,58,.7],[68,76,1.2]],kaya:[[32,78,3],[68,80,3]],orman:[[10,60,11],[90,60,11]],tepe:[[50,24,15]],calilik:[[50,82,8]],plan:'pusu',ey:27,e:{piyade:438,okcu:259,suvari:217,topcu:27},kom:{ad:'Paşa Vigo',ofke:.55,huy:'kurnaz'},not:'Karşıda top namluları parlıyor. Ormanlar fazla sessiz.',ipucu:'Önce gözcü gönder. Orman doluysa ateşe ver.',odul:270},
@@ -30,12 +31,14 @@ function genislet(L,no){const r=tohum('yan'+no),d=(a,b)=>+(a+r()*(b-a)).toFixed(
  L.orman=[...L.orman,[d(-14,-8),ok(d(30,58)),9],[d(108,115),ok(d(26,54)),9],[d(-16,-8),d(104,118),8]];L.tepe=[...L.tepe,[d(106,112),d(84,94),13],...(n?[]:[[d(-12,-6),d(76,86),13]])];
  L.ev=[...(L.ev||[]),[d(112,118),d(112,120),d(-.6,.6)]];L.kaya=[...(L.kaya||[]),[d(-4,4),ok(d(60,68)),3.5],[d(94,99),ok(d(60,68)),3.5],[d(28,72),d(98,104),3]];L.calilik=[...(L.calilik||[]),[d(10,24),d(98,104),8],[d(98,108),d(66,72),7]];return L}
 LV.forEach(genislet);
+// ordu küçük başlayıp büyüdüğü için sonraki savaşların düşman sayısı buna göre kısılır
+[1,1,1,1,1,.9,.85,.88,.65,.9,.95,.9].forEach((k,i)=>{for(const t in LV[i].e)LV[i].e[t]=Math.round(LV[i].e[t]*k)});
 // her savaşın görevi ve öğrettiği tek söz: [görev, söz, neden, tanıyan]
 const GOREV=[
- ['Köyü geri al','Süvariler sağdan dolanıp arkadan vursun','Mızrak önden geçilmez, arkadan geçilir.',/dolan|arka|kusat/],
- ['Ormandan geç','Süvariler ormana saklansın','Ormanın içini göremezler. Düşman geçerken yandan vurursun.',/sakla|gizlen|pusu/],
- ['Tepeyi al','Düşmana meydan okuyun','Tepeye yürüme. Hatun Mehlika çabuk parlar, kızdır da insin.',/meydan oku|alay|kiskir|tahrik/],
- ['Köprüyü geç','Süvariler geçitten karşıya geçsin','Köprüde oyala, sağdaki sığ geçitten arkalarına çık.',/gecit/],
+ ['Köyünü kurtar','Saldırın!','Bir sözün yeter. Bağırırsan daha cesur atılırlar.',/saldir|hucum|vurun|yuru|ileri/],
+ ['Orman yolunu aç','Okçular ateş etsin','Köylüler önde tutar, oklar arkadan konuşur.',/okcu|ates/],
+ ['Tepeyi al','Süvariler sağdan dolanıp arkadan vursun','Mızrak önden geçilmez, arkadan geçilir.',/dolan|arka|kusat/],
+ ['Köprüyü tut','Kaçmayın, yanınızdayım!','Birlik dağılırsa seslen. Sesini duyan geri döner.',/kacma|yanin/],
  ['Uyuyan kampı bas','Herkes çömelerek sessizce ilerlesin','Koşarsan uyanırlar. Yaklaşınca hep birden saldır.',/sessiz|comel|gizli/],
  ['Filleri durdur','Okçular ateşli ok atsın','Fil ateşten ürker, kendi askerini ezer.',/atesli|alev/],
  ['Köyü pusudan temizle','Gözcü gönderin','Ormanlar fazla sessiz. Önce bak, sonra yürü.',/gozcu|yak/],
@@ -115,5 +118,13 @@ const LAKAP=[[s=>s.w.teslim,'Kılıçsız Fatih','Düşmanı tek söz ile teslim
 
 // Kalıcı birlikler: ordu bunlardan oluşur, savaşa girecekler seçilir.
 const BADI=['Boz Kurtlar','Demir Duvar','Kara Kartallar','Sarı Yeleler','Taş Ustaları','Kızıl Pençe','Gece Kuşları','Rüzgâr Oğulları','Çakmaklar','Yedi Bıçak','Son Nöbet','Ak Toynak','Kuzgunlar','Derin Kök','Eski Dostlar','Keskin Gözler','Alaca Atlar','Bozkır Ateşi','Sessiz Adım','Kör Kuyu'];
-const KAPASITE=[8,8,9,9,10,10,11,11,12,12,13,14],DOLU={piyade:100,okcu:100,suvari:80,topcu:25},ADAM={piyade:.5,okcu:.7,suvari:1,topcu:3},YENI_B={piyade:90,okcu:120,suvari:150,topcu:140};
-const ilkOrdu=()=>[['piyade',100],['piyade',100],['piyade',100],['okcu',100],['okcu',80],['suvari',80],['suvari',60],['piyade',60]].map(([tip,n],i)=>({id:i+1,tip,n,tal:1,ad:BADI[i],sv:0,sec:i<8}));
+const KAPASITE=[1,2,4,5,10,10,11,11,12,12,13,14],DOLU={piyade:100,okcu:100,suvari:80,topcu:25},ADAM={piyade:.5,okcu:.7,suvari:1,topcu:3},YENI_B={piyade:90,okcu:120,suvari:150,topcu:140};
+const ilkOrdu=()=>[{id:1,tip:'piyade',n:40,tal:1,ad:'İlk Kırklar',sv:0,sec:true,kok:1,ilk:40}];
+// köyden çıkan kırk kişi: her zaferde kalabalıklaşır, silahı ve kıyafeti değişir
+const RUTBE=[['Köylü',40],['Mızraklı',60],['Kılıçlı',80],['Muhafız',100]],rutbe=b=>Math.min(3,b.sv>=5?3:b.sv>=3?2:b.sv>=1?1:0);
+// sancağa tek tek katılanlar: [savaş, tip, kişi, birlik adı, başlık, söz]
+const KATIL=[[1,'okcu',50,'Sarı Yeleler','Elif katıldı','“Köyünü sesinle kurtardığını duydum. Elli yayım var. Sen söyle, biz atalım.”'],[2,'suvari',45,'Kızıl Pençe','Boran katıldı','“Atlarım ahırda çürüyor komutanım. Önden gitmem, arkadan dolanırım!”'],[3,'piyade',70,'Demir Duvar','Nehir köylüleri katıldı','“Sıra bize gelmeden biz sana geldik.” Demir hepsine birer mızrak dövdü.']];
+// beşinci savaştan sonra sancağın ulaştığı büyüklük: [piyade, okçu, süvari]
+const SANCAK=[0,0,0,0,[4,2,2],[4,3,2],[5,3,2],[5,3,2],[5,3,3],[5,3,3],[5,4,3],[6,4,3]];
+// zafer ödülündeki yetenekler
+const YETENEK={gur:['Gür ses','Seslenince bir birlik fazla döner, daha sık seslenirsin'],hekim:['Hekim çadırı','Kalıcı kayıp üçte bir azalır'],izci:['İzciler','Her savaşta düşmanın yerini baştan görürsün'],yagma:['Ganimetçi','Her zaferde 40 altın fazla'],sebat:['Sebat','Bütün birlikler savaşa daha moralli başlar']};
