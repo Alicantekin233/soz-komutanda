@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#240b11"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge/192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Söz Komutanda">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23240b11'/%3E%3Cpath d='M9 5v23' stroke='%23f4c14a' stroke-width='2.5'/%3E%3Cpath d='M10 6l15 4-15 6z' fill='%23d8322f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="stil.css?v=35"></head><body>
+<link rel="stylesheet" href="stil.css?v=36"></head><body>
 <canvas id="c" aria-label="Savaş meydanı"></canvas>
 <div id="etiketler" aria-hidden="true"></div>
 <div id="hud" hidden>
@@ -20,5 +20,14 @@
 <div id="perde"><div id="ic"></div></div>
 <div id="kayitp" hidden><div><div class="bas"><h2>Konuşmalar</h2><button id="kayitk">Kapat</button></div><div id="kayit"></div></div></div>
 <div id="yuk">Sancak açılıyor</div>
-<script src="ayar.js?v=35"></script><script src="js/sim.js?v=35"></script><script src="js/sozluk.js?v=35"></script><script src="js/emir.js?v=35"></script><script src="js/veri.js?v=35"></script><script src="js/ses.js?v=35"></script><script src="js/muzik.js?v=35"></script><script src="js/konusma-veri.js?v=35"></script><script src="js/konusma.js?v=35"></script><script type="module" src="js/sahne3d.js?v=35"></script><script src="js/oyun.js?v=35" defer></script>
+<script>
+// Açılış bekçisi: oyun açılmazsa sebebini söyler, tek dokunuşla önbelleği silip yeniden yükler.
+(function(){var h='',bitti=false;function goster(m){if(bitti)return;bitti=true;var y=document.getElementById('yuk');y.hidden=false;y.style.opacity=1;y.innerHTML='<div class="acma"><p>Oyun açılamadı</p><small></small><button type="button" class="ana">Yeniden yükle</button></div>';y.querySelector('small').textContent=m;y.querySelector('button').onclick=function(){this.textContent='Yükleniyor';var is=[];try{if(window.caches)is.push(caches.keys().then(function(l){return Promise.all(l.map(function(k){return caches.delete(k)}))}));if(navigator.serviceWorker)is.push(navigator.serviceWorker.getRegistrations().then(function(l){return Promise.all(l.map(function(r){return r.unregister()}))}))}catch(e){}
+ var git=function(){location.replace(location.pathname+'?y='+Date.now())};Promise.all(is).then(git,git);setTimeout(git,3000)}}
+window.ACMA={hata:goster,tamam:function(){bitti=true}};
+addEventListener('error',function(e){if(!h)h=e.message?e.message+' ('+String(e.filename||'').split('/').pop().split('?')[0]+':'+(e.lineno||0)+')':e.target&&(e.target.src||e.target.href)?'Dosya inmedi: '+String(e.target.src||e.target.href).split('/').pop().split('?')[0]:'';if(!bitti&&e.message)setTimeout(function(){goster('Sebep: '+h)},2500)},true);
+addEventListener('unhandledrejection',function(e){if(!h)h=String(e.reason&&e.reason.message||e.reason);if(!bitti)setTimeout(function(){goster('Sebep: '+h)},2500)});
+setTimeout(function(){goster(h?'Sebep: '+h:'Dosyalar çok yavaş iniyor. Bağlantını kontrol et.')},45000)})();
+</script>
+<script src="ayar.js?v=36"></script><script src="js/sim.js?v=36"></script><script src="js/sozluk.js?v=36"></script><script src="js/emir.js?v=36"></script><script src="js/veri.js?v=36"></script><script src="js/ses.js?v=36"></script><script src="js/muzik.js?v=36"></script><script src="js/konusma-veri.js?v=36"></script><script src="js/konusma.js?v=36"></script><script type="module" src="js/sahne3d.js?v=36"></script><script src="js/oyun.js?v=36" defer></script>
 </body></html>
