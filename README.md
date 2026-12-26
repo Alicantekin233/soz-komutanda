@@ -30,3 +30,4 @@ Mikrofonu bir kez aç, emirlerini söyle; susturana kadar dinler. Ne dediğin ka
 
 ## Asker modelleri
 - `model/asker.bin`, `model/asker-*.webp`: 0 A.D. oyununun insan, at, fil, zırh ve silah modelleri ile hareketleri, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Birleştirildi, sadeleştirildi, tek doku atlasına toplandı; bu dosyalar da aynı lisansla paylaşılır. Tüfek, şako ve miğferler bu projede çizildi.
+- `model/ulke-*.bin`, `model/ulke-*.webp`: ülke kıyafetleri, aynı 0 A.D. modellerinden, CC BY-SA 3.0. Börk, sivri miğfer, kalpak, üç köşeli şapka gibi başlıklar ve bayraklar bu projede çizildi.

@@ -6,7 +6,6 @@ const SUBAY={
  topcu:{ad:'Kâzım Usta',is:'Topçubaşı',renk:'#6b7a86',huy:'Yavaş konuşur, yavaş yürür, az ıskalar.'},
  Yaver:{ad:'Yaver Can',is:'Yaver',renk:'#f4c14a'},'Borazancı':{ad:'Çağrı',is:'Borazancı',renk:'#8a4fa3',huy:'Ordunun en genci, en gür nefeslisi. Boru, marş ve düşmana seslenmek onun işi.'},'Gözcü':{ad:'Gözcü',is:'Gözcü',renk:'#5aa7b8'},Pilot:{ad:'Pilot Sare',is:'Pilot',renk:'#5aa7b8'},Askerler:{ad:'Askerler',is:'',renk:'#c4252b'}};
 // Kurgu tek cümle: Mavi Taht toprağını aldı, on iki savaşta geri alacaksın. Tek komutan, tek sefer: ilk kırk köylü baştan sona yanındadır, silahlar düşmandan ele geçirildikçe gelişir.
-const HIKAYE='Mavi Taht toprağını aldı. On iki savaşta geri al.';
 const BOLUM=[
  {ad:'Köyünü geri al',yazi:'Mavi Taht askerleri köye giriyor. Yanında demirci Demir ve kırk köylü var. Bir de sesin.'},
  {ad:'Nehri geç',yazi:'Köy kurtuldu, sıra nehrin ötesinde. Düşman artık seni ciddiye alıyor.'},

@@ -1,7 +1,7 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=42';
+import{indir,resim}from'./indir.js?v=43';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn}from'./doga.js?v=42';
+import{GURULTU,GOKF,gokUn}from'./doga.js?v=43';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='1';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
@@ -11,7 +11,13 @@ const ac=async()=>sureli(new Response((await indir('model/asker.bin?v='+V,'asker
 export async function yukle(){try{const im=resim('model/asker-'+(MOB?'k':'b')+'.webp?v='+V,'askerler');im.catch(()=>{});const b=await ac(),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));BUF=b.slice(4+n);
  DOKU=new THREE.Texture(await im);DOKU.needsUpdate=true;DOKU.flipY=false;DOKU.colorSpace=THREE.SRGBColorSpace;DOKU.anisotropy=MOB?4:8;DOKU.premultiplyAlpha=false;
  for(const k in h.hr){const q=h.hr[k],t=new THREE.DataTexture(new Uint16Array(BUF,q.v[0],q.v[1]),q.k*3,q.f,THREE.RGBAFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;HR[k]={t,kl:q.kl}}H=h}catch(e){console.info('asker modelleri yüklenemedi',e)}}
-const geo=(k,l)=>{const m=H.ag[k].l[l],g=new THREE.BufferGeometry(),A=(C,z,n,nr)=>new THREE.BufferAttribute(new C(BUF,z[0],z[1]),n,nr);g.setAttribute('position',A(Int16Array,m.p,3,true));g.setAttribute('normal',A(Int8Array,m.n,4,true));g.setAttribute('uv',A(Uint16Array,m.u,2,true));g.setAttribute('aD',A(Uint16Array,m.d,1,true));g.setAttribute('sB',A(Uint8Array,m.b,4,false));g.setAttribute('sW',A(Uint8Array,m.w,4,true));g.setIndex(A(Uint16Array,m.i,1,false));g.userData.s=m.s;return g};
+// seçilen ülkenin kıyafetleri: iskelet ortak, model ve doku ayrı dosyadan. İnmezse temel askerler kullanılır.
+let UL=null,ulNo=0;const AG=k=>UL?.ag[k]||H.ag[k];
+export async function ulkeYukle(ad){const no=++ulNo;if(!ad){UL=null;return true}
+ const u='model/ulke-'+ad,im=resim(u+'-'+(MOB?'k':'b')+'.webp?v='+V,'ulke');im.catch(()=>{});
+ const b=await sureli(new Response((await indir(u+'.bin?v='+V,'ulke')).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),t=new THREE.Texture(await im);
+ if(no!=ulNo)return false;t.needsUpdate=true;t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MOB?4:8;t.premultiplyAlpha=false;UL?.doku.dispose();UL={ag:h.ag,buf:b.slice(4+n),doku:t};return true}
+const geo=(k,l)=>{const BF=UL?.ag[k]?UL.buf:BUF,m=AG(k).l[l],g=new THREE.BufferGeometry(),A=(C,z,n,nr)=>new THREE.BufferAttribute(new C(BF,z[0],z[1]),n,nr);g.setAttribute('position',A(Int16Array,m.p,3,true));g.setAttribute('normal',A(Int8Array,m.n,4,true));g.setAttribute('uv',A(Uint16Array,m.u,2,true));g.setAttribute('aD',A(Uint16Array,m.d,1,true));g.setAttribute('sB',A(Uint8Array,m.b,4,false));g.setAttribute('sW',A(Uint8Array,m.w,4,true));g.setIndex(A(Uint16Array,m.i,1,false));g.userData.s=m.s;return g};
 // ağırlık sayısı ve kare geçişi ayrıntı düzeyine göre azalır
 const KOS=l=>`attribute float aD;attribute vec4 sB,sW,iF,iK;uniform highp sampler2D kem;uniform float olc;varying vec4 vK;varying float vMt,vYk;
 mat4 kr(int f,int b){b*=3;vec4 x=texelFetch(kem,ivec2(b,f),0),y=texelFetch(kem,ivec2(b+1,f),0),z=texelFetch(kem,ivec2(b+2,f),0);return mat4(vec4(x.x,y.x,z.x,0.),vec4(x.y,y.y,z.y,0.),vec4(x.z,y.z,z.z,0.),vec4(x.w,y.w,z.w,1.));}
@@ -19,8 +25,8 @@ mat4 pz(int b){int f=int(iF.x);${l>1?'return kr(f,b);':`mat4 m=kr(f,b)*(1.-iF.z)
 mat4 dr(){${l>1?'return pz(int(sB.x));':l?'float t=sW.x+sW.y;return pz(int(sB.x))*(sW.x/t)+pz(int(sB.y))*(sW.y/t);':'mat4 m=pz(int(sB.x))*sW.x;if(sW.y>0.)m+=pz(int(sB.y))*sW.y;if(sW.z>0.)m+=pz(int(sB.z))*sW.z;if(sW.w>0.)m+=pz(int(sB.w))*sW.w;return m;'}}
 `;
 const RT=[new THREE.Color(),new THREE.Color()];
-function malz(isk,l,s,taraf,olc){const un=()=>({kem:{value:HR[isk].t},olc:{value:olc}});
- const m=new THREE.MeshStandardMaterial({map:DOKU,metalness:0,side:l?THREE.FrontSide:THREE.FrontSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,un(),gokUn(),{tR:{value:RT[taraf]}});
+function malz(isk,l,s,taraf,olc,doku=DOKU){const un=()=>({kem:{value:HR[isk].t},olc:{value:olc}});
+ const m=new THREE.MeshStandardMaterial({map:doku,metalness:0,side:l?THREE.FrontSide:THREE.FrontSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,un(),gokUn(),{tR:{value:RT[taraf]}});
   q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(l)).replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x+=aD*floor(iK.x);').replace('#include <beginnormal_vertex>','mat4 SK=dr();vec3 objectNormal=mat3(SK)*normal.xyz;').replace('#include <begin_vertex>','vec3 transformed=(SK*vec4(position*olc,1.)).xyz;vK=iK;vMt=aNm;vYk=transformed.y;').replace('attribute vec4 iK','attribute vec4 iK');
   q.vertexShader=q.vertexShader.replace('vMt=aNm;','vMt=nM;').replace('attribute float aD;','attribute float aD,nM;');
   q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vK;varying float vMt,vYk;uniform vec3 tR;'+GURULTU+GOKF).replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv${l?'':',-.4'});if(vMt<-.5){if(tx.a<.45)discard;}else tx.rgb*=mix(tR,vec3(1.),tx.a);
@@ -33,7 +39,7 @@ function malz(isk,l,s,taraf,olc){const un=()=>({kem:{value:HR[isk].t},olc:{value
  m.customProgramCacheKey=()=>'as'+l+(isk=='b'?'b':'');
  const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});d.onBeforeCompile=q=>{Object.assign(q.uniforms,un());q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(Math.max(1,l)).replace('varying vec4 vK;varying float vMt,vYk;','')).replace('#include <begin_vertex>','mat4 SK=dr();vec3 transformed=(SK*vec4(position*olc,1.)).xyz;')};d.customProgramCacheKey=()=>'ad'+Math.max(1,l);return[m,d]}
 const YR=MOB?17:25,OR=MOB?48:78;
-class Kit{constructor(ad,sah,kap,golge){this.ad=ad;this.isk=H.ag[ad].is_;this.kl=HR[this.isk].kl;const tr=ad=='kom'?0:+ad.at(-1);this.m=[0,1,2].map(l=>{const n=l?kap:Math.min(kap,H.ag[ad].is_=='b'?(MOB?70:180):(MOB?26:64)),g0=geo(ad,l),g=g0,[a,d]=malz(this.isk,l,g.userData.s,tr,g.userData.s);
+class Kit{constructor(ad,sah,kap,golge){this.ad=ad;this.isk=AG(ad).is_;this.kl=HR[this.isk].kl;const tr=ad=='kom'?0:+ad.at(-1);this.m=[0,1,2].map(l=>{const n=l?kap:Math.min(kap,AG(ad).is_=='b'?(MOB?70:180):(MOB?26:64)),g0=geo(ad,l),g=g0,[a,d]=malz(this.isk,l,g.userData.s,tr,g.userData.s,UL?.ag[ad]?UL.doku:DOKU);
    // metal bayrağı normalin 4. bileşeninde gelir
    const N=g.attributes.normal,nM=new Float32Array(N.count),n3=new Int8Array(N.count*4);for(let i=0;i<N.count;i++){nM[i]=N.array[i*4+3]/127}g.setAttribute('nM',new THREE.BufferAttribute(nM,1));
    const iF=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4),iK=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);iF.setUsage(THREE.DynamicDrawUsage);iK.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iF',iF);g.setAttribute('iK',iK);const m=new THREE.InstancedMesh(g,a,n);m.customDepthMaterial=d;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.castShadow=golge;m.receiveShadow=true;m.frustumCulled=false;m.count=0;sah.add(m);return{m,iF,iK,n:0,kap:n}})}

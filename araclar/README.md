@@ -19,6 +19,7 @@ export OYUN_0AD=$PWD
 
 ## Asker modelleri (`araclar/model` içinde)
 `npm ci`, sonra `python3 pisir.py && python3 yaz.py`: `model/` klasörünü yeniler. Gerekenler: numpy, lxml, Pillow.
+`python3 ulke.py [ülke ...]`: ülke kıyafetlerini (`model/ulke-*`) yeniler. Dosyalar değişirse `js/asker.js` içindeki `V` sayısını artır.
 
 ## Denemeler (proje kökünden)
 Python denemeleri playwright ister, görüntüler `cikti/` klasörüne yazılır.

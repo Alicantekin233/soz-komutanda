@@ -33,6 +33,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Telefonda çalışmalı.
 
 ## Dosyalar
+- `js/ulke.js` oyuncunun seçtiği ülke: ad, asker rengi, bayrak çizimi. Mavi düşmanın rengidir, hiçbir ülkenin askeri mavi giymez. Nazi simgesi kullanılmaz, Almanya kendi bayrağıyladır
 - `js/emir.js` Türkçe emir çözücü, birlik adı (`birlikBul`), yanlış duyulan sözü onarma (`onar`), kamera sözü (`kameraSoz`); `js/sozluk.js` onarma sözlüğü (elle değiştirme, `araclar/deneme/sozluk.py` üretir)
 - `js/sim.js` savaş motoru, `js/veri.js` savaşlar ve replikler, `js/oyun.js` ekranlar ve akış (`emirVer`)
 - `js/sahne3d.js` sahne, kamera, efekt; `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri

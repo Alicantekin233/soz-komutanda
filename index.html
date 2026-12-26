@@ -40,7 +40,7 @@ setTimeout(function(){goster((h?'Sebep: '+h:'Dosyalar inmedi.')+' ('+durum()+')'
 </script>
 <script>
 // Oyun kodu: her dosya ayrı iner, takılan yeniden denenir, inen cihazda saklanır. Hepsi hazır olunca inen metinden sırayla çalışır, ikinci kez istenmez.
-(function(){var V='?v=42',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/ses.js','js/muzik.js','js/konusma-veri.js','js/konusma.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
+(function(){var V='?v=43',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/ulke.js','js/ses.js','js/muzik.js','js/konusma-veri.js','js/konusma.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
 function yaz(){ACMA.adim('oyun','%'+Math.round(bit/H.length*100))}yaz();
 function sure(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
 var depo=window.caches?sure(caches.open(DEPO),1500).catch(function(){return null}):Promise.resolve(null);
