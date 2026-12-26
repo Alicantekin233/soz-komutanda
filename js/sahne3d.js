@@ -1,7 +1,7 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=41';
-import{Son,acesTers}from'./son.js?v=41';
-import{yukle as askerYukle,hazirMi,Ordu}from'./asker.js?v=41';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=42';
+import{Son,acesTers}from'./son.js?v=42';
+import{yukle as askerYukle,hazirMi,Ordu}from'./asker.js?v=42';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -135,8 +135,8 @@ function yukle(w){L=w.L;cag=L.bolum==3?2:L.barut?1:0;if(grup){sc.remove(grup);gr
  // çalılık, ot, taş
  const cal=[];(L.calilik||[]).forEach(([a,b,q])=>{for(let i=0;i<q*q*2;i++){const t=r()*6.283,d=Math.sqrt(r())*q;cal.push([a-50+Math.cos(t)*d,b-65+Math.sin(t)*d,r()])}});
  const ot=[],uzak=(x,z)=>!(L.nehir&&Math.abs(z-L.nehir+65)<7.5)&&!EV.some(e=>Math.hypot(x-e[0],z-e[1])<7.5);for(const[x,z,q]of cal)if(uzak(x,z))ot.push([x,z,3.8+q*2.6,r()*6,r()<.75?2:1]);const uzun=ot.length;
- for(let i=0,n=MOB?7000:11000;i<n;i++){const x=(r()-.5)*196,z=(r()-.5)*200;if(uzak(x,z)&&vn2(x*.13+3,z*.13)+r()*.4>.5)ot.push([x,z,1.5+r()*r()*2.6,r()*6,r()*3|0])}
- const oR=kr?'#c2ab86':tm=='bozkir'?'#d8c890':tm=='camur'?'#a89d74':tm=='guz'?'#dcae68':tm=='yesil'?'#a8c878':'#d0cc9c',KR=kr?1:0;if(uzun)grup.add(bitki('cayir',ot.slice(0,uzun),gz,{renk:kr?'#cdb48a':tm=='camur'?'#b5a582':'#ddcf9f',golge:!MOB,parlak:1.35,kar:KR*.5,kes:.28}));grup.add(bitki('cayir',ot.slice(uzun),gz,{renk:oR,golge:false,kar:KR*.55,parlak:1.45,kes:.3}));
+ for(let i=0,n=MOB?7000:11000;i<n;i++){const x=(r()-.5)*196,z=(r()-.5)*200;const ob=vn2(x*.075+3,z*.075)*.65+vn2(x*.21,z*.21+7)*.35;if(uzak(x,z)&&ob+(r()-.5)*.16>.53)ot.push([x,z,1.15+r()*1.15+(ob-.5)*2.2,r()*6,r()*3|0])}
+ const oR=kr?'#c2ab86':tm=='bozkir'?'#d8c890':tm=='camur'?'#a89d74':tm=='guz'?'#dcae68':tm=='yesil'?'#c2d192':'#dcd6a0',KR=kr?1:0;if(uzun)grup.add(bitki('cayir',ot.slice(0,uzun),gz,{renk:kr?'#cdb48a':tm=='camur'?'#b5a582':'#ddcf9f',golge:!MOB,parlak:1.35,kar:KR*.5,kes:.28}));grup.add(bitki('cayir',ot.slice(uzun),gz,{renk:oR,golge:false,kar:KR*.55,parlak:L.isik=='gece'||KR?1.2:1.95,kes:.3}));
  for(let i=0;i<(MOB?60:130);i++){const x=(r()-.5)*190,z=(r()-.5)*195;if(uzak(x,z))fil_.push([x,z,1.3+r()*1.7,r()*6,3+(r()*3|0)])}grup.add(bitki('cayir',fil_,gz,{renk:'#ffffff',kar:KR,golge:!MOB,parlak:1.15,kes:.3}));
  const tr_=kayaMat(kr?'#f2f6fa':'#cfcac0'),kd=[[],[],[],[]],kb_=[[],[],[],[]],koy=(x,z,q,b)=>kd[r()*4|0].push([x,z,q,r()*6,b*q,(r()-.5)*.35]);for(let i=0;i<150;i++)koy((r()-.5)*200,(r()-.5)*210,.12+r()*r()*.75,.1);
  for(const[x,z,q]of KY){kb_[r()*4|0].push([x,z,q*.95,r()*6,q*.32,0]);for(let i=0;i<9;i++){const t=r()*6.28,d=q*(.75+r()*.95);koy(x+Math.cos(t)*d,z+Math.sin(t)*d,q*(.12+r()*r()*.45),.2)}}if(L.nehir)for(let i=0;i<120;i++){const x=(r()-.5)*220,y=r()<.5?-1:1;koy(x,nz+Math.sin(x*.12)*1.4+y*(4.6+r()*4),.15+r()*.55,.1)}
@@ -279,7 +279,7 @@ function filmYonet(w,dt,mod){const T=uT.value;if(!FILM.ac&&!FILM.c?.kilit||mod!=
  for(const u of w.u){const m=!!u.mel&&u.n>0;if(m&&!u._cm&&!u.side){u._cm=T;const sv=u.type=='suvari'||u.mel.type=='suvari'||u.mel.type=='fil';if(w.t>1&&!FILM.dinle&&(T-FILM.son>(sv?6:9))&&!FILM.c)cekimBasla(w,{tip:'vurus',ids:[u.id],sure:sv?5:4.6,agir:sv?1.7:1.1,kes:1,yn:R()<.5?1:-1})}else if(!m&&u._cm&&T-u._cm>6)u._cm=0}
  if(!FILM.c&&!FILM.dinle&&KAM.oto&&T-FILM.son>17){const l=w.u.filter(u=>!u.side&&u.n>8&&u.mel);if(l.length){const u=l[R()*l.length|0];cekimBasla(w,{tip:'vurus',ids:[u.id],sure:4.4,kes:1,yn:R()<.5?1:-1})}else{const o=w.u.filter(u=>!u.side&&u.n>8&&w.t-(u.atesT??-9)<1);if(o.length)cekimBasla(w,{tip:'emir',ids:[o[R()*o.length|0].id],sure:4,kes:1,yn:R()<.5?1:-1});else FILM.son=T-9}}}
 // bütün birlikler kenardan taşmadan, ekranın boş yerini doldurarak sığar: her birliğin köşesi görüntüye izdüşürülür
-function sigdir(l,tx,ty,dik){const c=Math.cos(KAM.tp),s=Math.sin(KAM.tp),N=l.map(u=>{const b=['suvari','fil'].includes(u.type)?9.5:8;return[Math.max(6,Math.abs(u.x-50-KAM.tx)+b),u.y-65-5.5,u.y-65+5.5]});let d=60;
+function sigdir(l,tx,ty,dik){const c=Math.cos(KAM.tp),s=Math.sin(KAM.tp),N=l.map(u=>{const b=['suvari','fil'].includes(u.type)?12.5:8;return[Math.max(6,Math.abs(u.x-50-KAM.tx)+b),u.y-65-5.5,u.y-65+5.5]});let d=60;
  for(let q=0;q<6;q++){d=dik?40:32;for(const[x,a,b]of N)for(const z of[a-KAM.tz,b-KAM.tz])d=Math.max(d,x/(tx*.97)+z*c,Math.abs(z)*s/(ty*.86)+z*c);let ust=0,alt=0;for(const[,a,b]of N){ust=Math.max(ust,-(a-KAM.tz)*s/(d-(a-KAM.tz)*c));alt=Math.max(alt,(b-KAM.tz)*s/(d-(b-KAM.tz)*c))}KAM.tz+=(alt-ust)/2*d/s*.8}
  KAM.td=Math.min(dik?300:210,d)}
 function kamera(w,dt,mod){const dik=W<H,oy=1,gH=H-(ustB+altB)*oy,tan=Math.tan(cam.fov*Math.PI/360),tanG=tan*gH/H;kay_+=((altB-ustB)/2-kay_)*Math.min(1,dt*2.5);kayX+=(sagB/2-kayX)*Math.min(1,dt*2.5);cam.setViewOffset(W,H,kayX,kay_,W,H);if(KAM.mod!=mod){KAM.mod=mod;KAM.t0=0;KAM.oto=true}KAM.t0+=dt;

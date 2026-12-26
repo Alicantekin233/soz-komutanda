@@ -1,7 +1,7 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=41';
+import{indir,resim}from'./indir.js?v=42';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn}from'./doga.js?v=41';
+import{GURULTU,GOKF,gokUn}from'./doga.js?v=42';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='1';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
@@ -27,10 +27,10 @@ function malz(isk,l,s,taraf,olc){const un=()=>({kem:{value:HR[isk].t},olc:{value
  float d1=fb(vMapUv*vec2(420.,340.)+vK.z*31.);tx.rgb*=(.84+.3*fract(vK.z*7.3))*(.86+d1*.3);
  float cm=smoothstep(.95,.05,vYk+d1*.5-.1);tx.rgb=mix(tx.rgb,tx.rgb*.4+vec3(.045,.034,.022),cm*.75*step(-.5,vMt+step(.9,vYk)));
  float kn=vK.y*smoothstep(.62-.3*vK.y,.72,fb(vMapUv*vec2(150.,120.)+vK.z*17.));tx.rgb=mix(tx.rgb,vec3(.13,.012,.010),kn*.85);
- ${l?`tx.rgb=mix(tx.rgb,tR*(.18+dot(tx.rgb,vec3(.3,.59,.11))*1.3),${l>1?'.58':'.26'}*step(-.5,vMt)*step(.7,vYk));`:''}diffuseColor.rgb*=tx.rgb*1.12;float mt=max(0.,vMt)*(1.-kn);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.86,.30+d1*.25,step(.5,mt));').replace('#include <emissivemap_fragment>',`
+ ${l?`{float ku=1.-tx.a;tx.rgb=mix(tx.rgb,tR*(.26+dot(tx.rgb,vec3(.3,.59,.11))*1.05),min(.85,${isk!='b'?(l>1?'.10':'.03'):(l>1?'.52':'.34')}+ku*${l>1?'.6':'.45'})*step(-.5,vMt)*step(.7,vYk));}`:''}diffuseColor.rgb*=tx.rgb*1.12;float mt=max(0.,vMt)*(1.-kn);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.86,.30+d1*.25,step(.5,mt));').replace('#include <emissivemap_fragment>',`
  {vec3 wv=normalize(vViewPosition),L=normalize((viewMatrix*vec4(gunY,0.)).xyz);float nv=max(0.,dot(normal,wv)),fr=pow(1.-nv,3.4),ark=max(0.,dot(-wv,L)*.5+.5);totalEmissiveRadiance+=(gunR*ark*max(0.,dot(normal,L)*.5+.5)*.4+gokU*.12)*fr*(.3+diffuseColor.rgb*2.);
  if(mt>.5){vec3 ry=(vec4(reflect(-wv,normal),0.)*viewMatrix).xyz;totalEmissiveRadiance+=gok(ry)*diffuseColor.rgb*(.55+fr);}}`)};
- m.customProgramCacheKey=()=>'as'+l;
+ m.customProgramCacheKey=()=>'as'+l+(isk=='b'?'b':'');
  const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});d.onBeforeCompile=q=>{Object.assign(q.uniforms,un());q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(Math.max(1,l)).replace('varying vec4 vK;varying float vMt,vYk;','')).replace('#include <begin_vertex>','mat4 SK=dr();vec3 transformed=(SK*vec4(position*olc,1.)).xyz;')};d.customProgramCacheKey=()=>'ad'+Math.max(1,l);return[m,d]}
 const YR=MOB?17:25,OR=MOB?48:78;
 class Kit{constructor(ad,sah,kap,golge){this.ad=ad;this.isk=H.ag[ad].is_;this.kl=HR[this.isk].kl;const tr=ad=='kom'?0:+ad.at(-1);this.m=[0,1,2].map(l=>{const n=l?kap:Math.min(kap,H.ag[ad].is_=='b'?(MOB?70:180):(MOB?26:64)),g0=geo(ad,l),g=g0,[a,d]=malz(this.isk,l,g.userData.s,tr,g.userData.s);

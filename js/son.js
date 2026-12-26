@@ -27,13 +27,15 @@ export class Son{
    void main(){vec4 s=texture2D(tS,u);vec3 c=s.rgb;float d=texture2D(tD,u).r;vec3 p=goz(u);vec4 w=iV*vec4(p,1.);
    if(hiz>0.&&d<.99999){vec4 e=eVP*w;vec2 v=(u-(e.xy/e.w*.5+.5))*hiz;float l=length(v);v*=min(1.,.022/max(l,1e-5));if(l>.0012){float g=gur(gl_FragCoord.xy)-.5;c=vec3(0.);for(float i=0.;i<7.;i++)c+=min(texture2D(tS,u+v*((i+g)/6.-.5)).rgb,vec3(8.));c/=7.;}}
    if(dof>.05){float z=-p.z,cc=clamp((z-odak*1.35)/(odak*2.6),0.,1.);cc=max(cc,clamp((odak*.45-z)/(odak*.45),0.,1.)*.7)*dof;if(cc>.03){float g=gur(gl_FragCoord.xy)*6.283;vec3 t=c;float k=1.;for(float i=1.;i<12.;i++){float r=sqrt(i/12.)*cc*.0085;vec2 q=u+vec2(cos(g+i*2.39996),sin(g+i*2.39996)*P[1][1]/P[0][0])*r;float f=-goz(q).z;float a=step(min(z,odak*1.5)*.82,f);t+=min(texture2D(tS,q).rgb,vec3(6.))*a;k+=a;}c=t/k;}}
+   // keskinleştirme: küçük ayrıntı (asker, taş, ot) belirginleşir
+   if(dof<.05&&d<.99999){vec3 y=min(texture2D(tS,u+vec2(px.x,0.)).rgb,vec3(3.))+min(texture2D(tS,u-vec2(px.x,0.)).rgb,vec3(3.))+min(texture2D(tS,u+vec2(0.,px.y)).rgb,vec3(3.))+min(texture2D(tS,u-vec2(0.,px.y)).rgb,vec3(3.));vec3 f=c-y*.25;c=max(c+clamp(f*.55,-.12,.12),0.);}
    if(d<.99999){float a=0.,k=0.;for(float y=-1.5;y<2.;y++)for(float x=-1.5;x<2.;x++){vec2 q=u+ap*vec2(x,y);float z=goz(q).z,g=exp(-abs(z-p.z)*1.6)+1e-4;a+=texture2D(tA,q).r*g;k+=g;}a/=k;c*=mix(vec3(1.),vec3(a*.92+.08,a*.95+.05,a),.85);}
    float yn=1.-s.a;if(kal>1.5&&yn>.05&&d<.99999){vec2 q=w.xz;float e=.15,hh=vn(q*vec2(.7,1.4)+uT*.6);vec3 n=normalize(vec3((hh-vn((q+vec2(e,0.))*vec2(.7,1.4)+uT*.6))*.28,1.,(hh-vn((q+vec2(0.,e))*vec2(.7,1.4)+uT*.6))*.28));
     vec3 nv=normalize((Vw*vec4(n,0.)).xyz),g=normalize(p),r=reflect(g,nv);float F=.12+.88*pow(1.-max(0.,dot(nv,-g)),3.),t=.35+gur(gl_FragCoord.xy)*.08,on=0.;vec2 iz=vec2(0.);float bul=0.;
     for(float i=0.;i<22.;i++){vec3 a=p+r*t;vec4 b=P*vec4(a,1.);iz=b.xy/b.w*.5+.5;if(iz.x<0.||iz.x>1.||iz.y<0.||iz.y>1.||b.w<=0.)break;float f=goz(iz).z-a.z;if(f>0.&&f<(t-on)*1.6+.5){float x=on,y=t;for(int j=0;j<4;j++){float m=(x+y)*.5;vec3 a2=p+r*m;vec4 b2=P*vec4(a2,1.);vec2 z=b2.xy/b2.w*.5+.5;if(goz(z).z>a2.z){y=m;iz=z;}else x=m;}bul=1.;break;}on=t;t*=1.24;}
     if(bul>0.){vec2 k=smoothstep(vec2(0.),vec2(.08),iz)*smoothstep(vec2(0.),vec2(.08),1.-iz);c=mix(c,min(texture2D(tS,iz).rgb,vec3(4.)),clamp(F*1.5,0.,.8)*yn*k.x*k.y);}}
    c+=texture2D(tB,u).rgb*.16;
-   float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,gece>.5?.9:1.06);vec2 m=u-.5;c*=1.-dot(m,m)*.42;gl_FragColor=vec4(max(c,0.),1.);
+   float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,gece>.5?.92:1.13);if(gece<.5){c*=1.10;c=mix(c,c*c*(3.-2.*min(c,1.))*1.12,.22*step(max(c.r,max(c.g,c.b)),1.));}vec2 m=u-.5;c*=1.-dot(m,m)*.30;gl_FragColor=vec4(max(c,0.),1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
    gl_FragColor.rgb+=(gur(gl_FragCoord.xy+uT*7.)-.5)/180.;}`,{...T(),iV:v(new M4()),Vw:v(new M4()),eVP:v(new M4()),ap:v(new V2()),uT:v(0),kal:v(2),gece:v(0),hiz:v(0),dof:v(0),odak:v(20)},{toneMapped:true})}
