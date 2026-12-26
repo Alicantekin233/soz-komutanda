@@ -16,7 +16,7 @@ async def m():
       await r.fulfill(path=KOK+'/'+f,content_type={'js':'text/javascript','css':'text/css','html':'text/html','webp':'image/webp','mp3':'audio/mpeg','bin':'application/octet-stream'}[f.split('.')[-1]])
     await pg.add_init_script("window.RAF=[];window.requestAnimationFrame=f=>{RAF.push(f);return 1};window.SAAT=1000;window.ilerle=(s,ciz)=>{const S=Sahne._?.();const r=S?.son?.render;let n=Math.round(s*30);for(let i=0;i<n;i++){SAAT+=33.3;if(S)S.son.render=(i==n-1&&ciz)?r:()=>{};const q=RAF.splice(0);q.forEach(f=>f(SAAT));if(S)S.son.render=r}}")
     await pg.route('**/*',h);await pg.goto('http://localhost/');await pg.wait_for_function('window.OYUN&&window.SahneHazir',polling=200);await pg.wait_for_timeout(500)
-    lv=int(sys.argv[1]);await pg.evaluate(f"AY_=0;OYUN.S.lv={lv};OYUN.S.bolum=LV[{lv}].bolum;OYUN.S.olayLv={lv};OYUN.ordugah();document.getElementById('git').click()");await pg.evaluate('OYUN.planaGec()');await pg.evaluate("OYUN.baslat();document.getElementById('gorev').hidden=true;ilerle(.2)")
+    lv=int(sys.argv[1]);await pg.evaluate(f"AY_=0;OYUN.S.lv={lv};OYUN.S.bolum=LV[{lv}].bolum;OYUN.S.olayLv={lv};OYUN.S.katLv={lv};OYUN.ordugah();document.getElementById('git').click()");await pg.evaluate('OYUN.planaGec()');await pg.evaluate("OYUN.baslat();document.getElementById('gorev').hidden=true;ilerle(.2)")
     s=float(sys.argv[2])
     if s>0:await pg.evaluate("s=>{OYUN.emirVer('herkes saldırsın')}",s);await pg.evaluate("s=>ilerle(s)",s)
     if sys.argv[3]:await pg.evaluate("t=>OYUN.emirVer(t)",sys.argv[3])

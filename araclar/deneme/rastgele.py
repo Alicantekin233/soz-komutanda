@@ -18,7 +18,7 @@ async def m():
       await r.fulfill(path=KOK+'/'+f,content_type={'js':'text/javascript','css':'text/css','html':'text/html','webp':'image/webp','mp3':'audio/mpeg','bin':'application/octet-stream','glb':'model/gltf-binary'}[f.split('.')[-1]])
     await pg.add_init_script("window.RAF=[];window.requestAnimationFrame=f=>{RAF.push(f);return 1};window.SAAT=1e3;window.ilerle=n=>{const S=window.Sahne&&Sahne._?.(),r=S?.son?.render;for(let i=0;i<n;i++){SAAT+=40;if(r)S.son.render=i==n-1?r:()=>{};RAF.splice(0).forEach(f=>f(SAAT));if(r)S.son.render=r}}");await pg.route('**/*',h);await pg.goto('http://localhost/');await pg.wait_for_timeout(2000);await pg.evaluate("Muzik.ac()")
     for lv in LV_:
-      await pg.evaluate(f"OYUN.S.lv={lv};OYUN.S.bolum=LV[{lv}].bolum;OYUN.S.olayLv={lv};OYUN.ordugah();document.getElementById('git').click()");await pg.wait_for_timeout(300);await pg.evaluate("OYUN.planaGec()")
+      await pg.evaluate(f"OYUN.S.lv={lv};OYUN.S.bolum=LV[{lv}].bolum;OYUN.S.olayLv={lv};OYUN.S.katLv={lv};OYUN.ordugah();document.getElementById('git').click()");await pg.wait_for_timeout(300);await pg.evaluate("OYUN.planaGec()")
       for _ in range(3):await pg.evaluate("t=>OYUN.emirVer(t)",random.choice(B))
       await pg.evaluate("OYUN.baslat()")
       for _ in range(14):
