@@ -78,6 +78,10 @@ ormana girin|? git orman
 köprüyü tutun|? bekle kopru
 sıkışın|? bicim
 saf tutun|? bicim
+evin arkasına geçin|? git ev
+kayaların arkasına saklanın|? pusu kaya
+okçular evlerin önüne geçsin|okcu git ev
+süvariler sağdaki tepenin arkasından dolaşsın|suvari kusat sag tepe arka
 süvariler sağda arkaya dolansın|suvari kusat sag arka
 Yirmi atı orman da pusu ya yatsın|suvari pusu orman
 Hilal takti yapın|piyade sahte;okcu ates;suvari kusat sag arka;suvari kusat sol arka
