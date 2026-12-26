@@ -1,5 +1,5 @@
 :root{color-scheme:dark;--bg:#34121a;--koyu:#240b11;--ink:#fff3e2;--sol:#e2b9ad;--al:#d8322f;--pir:#f4c14a;--mavi:#3f66d6;--orta:#5a222d}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,label,summary{touch-action:manipulation}
 body{margin:0;background:var(--koyu);color:var(--ink);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font:800 34px/1.05 Alegreya,Georgia,serif;margin:0;text-wrap:balance}h2{font-size:25px}h3{font-size:20px}p{margin:0}
 button,input,select{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:var(--orta);cursor:pointer;font-weight:700}
@@ -71,3 +71,4 @@ body.film::before,body.film::after{height:7vh}#etiketler{transition:opacity .4s}
 #hud{display:flex}#perde{display:flex}#kayitp{display:grid}
 .ulke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ulke button{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:52px;text-align:left}.ulke canvas{width:48px;height:32px;border-radius:3px;flex:none}.ulke button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--pir)}@media(min-width:520px) and (max-height:520px){.ulke{grid-template-columns:repeat(5,minmax(0,1fr))}.ulke button{flex-direction:column;gap:4px}}
 #perde.ulkeler::before{flex:1 0 27vh}#perde.ulkeler #ic{padding-bottom:0}#perde.ulkeler .ulke button{min-height:46px;padding:6px 10px}#perde.ulkeler #ic>.dug{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+@media(max-height:480px){#perde::before{flex:1 0 14vh}#perde.giris::before{flex:1 0 10vh}#perde.giris h1{font-size:40px}#perde.giris .buyuk{font-size:16px}#ic{padding-top:14px;gap:10px}}

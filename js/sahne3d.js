@@ -1,7 +1,7 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=43';
-import{Son,acesTers}from'./son.js?v=43';
-import{yukle as askerYukle,ulkeYukle,hazirMi,Ordu}from'./asker.js?v=43';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=44';
+import{Son,acesTers}from'./son.js?v=44';
+import{yukle as askerYukle,ulkeYukle,hazirMi,Ordu}from'./asker.js?v=44';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -297,10 +297,14 @@ function girdi(el,tik){const P=new Map();let son=null,oy=0,tut=false,b0=null;con
  el.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});el.setPointerCapture(e.pointerId);if(tut&&P.size>1){tut=false;tik.iptal()}son=orta();if(P.size==1){oy=0;b0=[e.clientX,e.clientY];tut=!!(tik&&e.button!=2&&tik.bas(e.clientX,e.clientY))}else oy=99});
  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tut){if(oy>8||Math.hypot(e.clientX-b0[0],e.clientY-b0[1])>10){oy=99;tik.kay(e.clientX,e.clientY)}return}const o=orta();if(son&&son.n==o.n){const dx=o.x-son.x,dy=o.y-son.y;oy+=Math.abs(dx)+Math.abs(dy);if(oy>8&&['plan','savas'].includes(KAM.mod)){if(FILM.c){cekimBit();FILM.son=uT.value+8}if(KAM.oto){KAM.oto=false;KAM.ty=KAM.yaw}const k=KAM.d*2*Math.tan(cam.fov*Math.PI/360)/H;if(e.buttons==2||e.shiftKey){KAM.ty-=dx*.006;KAM.tp=Math.max(.22,Math.min(1.35,KAM.tp+dy*.005))}else{const c=Math.cos(KAM.yaw),s=Math.sin(KAM.yaw);KAM.tx-=(dx*c+dy*1.3*s)*k;KAM.tz-=(dy*1.3*c-dx*s)*k}if(o.d&&son.d)KAM.td=Math.max(9,Math.min(230,KAM.td*son.d/o.d));KAM.tx=Math.max(-80,Math.min(80,KAM.tx));KAM.tz=Math.max(-80,Math.min(88,KAM.tz))}}son=o});
  for(const t of['pointerup','pointercancel'])el.addEventListener(t,e=>{if(P.has(e.pointerId)&&P.size==1&&tik){const x=e.clientX,y=e.clientY;if(t=='pointercancel')tut&&tik.iptal();else if(tut)oy>8?tik.birak(x,y):tik.sec(x,y);else if(oy<=8)tik.yer(x,y)}tut=false;P.delete(e.pointerId);son=P.size?orta():null});el.addEventListener('wheel',e=>{e.preventDefault();if(!['plan','savas'].includes(KAM.mod))return;if(FILM.c)cekimBit();KAM.oto=false;KAM.td=Math.max(9,Math.min(230,KAM.td*Math.exp(e.deltaY*.0011)))},{passive:false});el.addEventListener('dblclick',()=>KAM.oto=true);el.addEventListener('contextmenu',e=>e.preventDefault())}
-function boyut(w,h){W=Math.max(2,w);H=Math.max(2,h);prMax=Math.min(devicePixelRatio||1,2);pr=Math.min(pr||Math.min(prMax,1.5),prMax);ren.setPixelRatio(pr);ren.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?50:42;cam.updateProjectionMatrix();noktalar.m.uniforms.o.value=H*ren.getPixelRatio()/2/Math.tan(cam.fov*Math.PI/360)}
-let pr=0,prMax=1,say=0,top_dt=0,iyi=0,kr=0;
-const PT=MOB?1.1:.85; // telefonda görüntü bundan daha fazla kabalaşmaz
-function ayarla(ham){if(Sahne.cekimde)return;if(ham>.3||ham<=0)return;top_dt+=ham;if(++say<50)return;const f=say/top_dt;say=0;top_dt=0;if(f<36){iyi=0;if(son.kal==2&&pr<=1.3)son.kal=1;else if(son.kal==1&&pr<=PT*1.06&&f<28)son.kal=0;else if(pr>PT){pr=Math.max(PT,pr*.84);boyut(W,H)}else if(!dusuk&&f<24){dusuk=true;gun.castShadow=false}}else if(f>54&&(pr<prMax)&&++iyi>5){iyi=0;pr=Math.min(prMax,pr*1.09);boyut(W,H)}}
+function boyut(w,h,yeni){W=Math.max(2,w);H=Math.max(2,h);prMax=Math.min(devicePixelRatio||1,2);if(yeni){pr=0;son.kal=2;say=top_dt=iyi=0;dene=null;kilit=0;bosla=1.5}pr=Math.min(pr||Math.min(prMax,1.5),prMax);ren.setPixelRatio(pr);ren.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?50:42;cam.updateProjectionMatrix();noktalar.m.uniforms.o.value=H*ren.getPixelRatio()/2/Math.tan(cam.fov*Math.PI/360)}
+let pr=0,prMax=1,say=0,top_dt=0,iyi=0,kr=0,dene=null,kilit=0,bosla=1;
+const PT=MOB?1.25:.85; // telefonda görüntü bundan daha fazla kabalaşmaz
+// Kalite ayarı. Pil azken telefon oyunu 30 kareye kilitler: kaliteyi düşürmek hız kazandırmıyorsa düşüş geri alınır.
+function ayarla(ham){if(Sahne.cekimde)return;if(ham>.3||ham<=0)return;if(bosla>0){bosla-=ham;return}kilit=Math.max(0,kilit-ham);top_dt+=ham;if(++say<50)return;const f=say/top_dt;say=0;top_dt=0;
+ if(dene){const d=dene;dene=null;if(f<d.f*1.12&&f>=24){son.kal=d.kal;pr=d.pr;boyut(W,H);kilit=60;return}}
+ if(f<36&&!(kilit>0&&f>=24)){iyi=0;const d={f,pr,kal:son.kal};if(son.kal==2&&pr<=1.3)son.kal=1;else if(pr>PT){pr=Math.max(PT,pr*.84);boyut(W,H)}else if(son.kal==1&&f<20)son.kal=0;else{if(!dusuk&&f<22){dusuk=true;gun.castShadow=false}return}dene=d}
+ else if(f>54&&++iyi>4){iyi=0;if(son.kal<2)son.kal++;else if(pr<prMax){pr=Math.min(prMax,pr*1.09);boyut(W,H)}}}
 // gölge haritası kameranın baktığı yere odaklanır: yakında keskin ve yumuşak kenarlı
 const gK={x:0,z:0,r:105},gv=new V(),gs=new V(),gt=new V();
 function golgeOdak(){const r=Math.max(38,Math.min(105,KAM.d*1.02)),k=r>100?1:Math.min(1,Math.max(0,(100-r)/25));if(Math.abs(r-gK.r)>gK.r*.12||Math.hypot(KAM.x-gK.x,KAM.z-gK.z)>gK.r*.1||r>=105&&gK.r<105){gK.r=r;gK.x=KAM.x*k;gK.z=KAM.z*k}
