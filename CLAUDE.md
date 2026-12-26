@@ -21,7 +21,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
 - Askerler ve subaylar sesli cevap verir, komutan konuşmaya başlayınca susar. Yeni replik eklenince ses paketi yeniden üretilir (`araclar/ses/konusma.py`).
 - Anlaşılmayan söz için "anlamadım", çağa aykırı istek için "kabul edilemez" yanıtı verilir. Düşman konuşması yalnız yazıyla.
-- Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner.
+- Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner. Kendiliğinden yakınlaşma yok: genel görünüm iki orduyu birden gösterir; sinematik kamera Ayarlar'dan açılır, başta kapalıdır.
 - Hücumda asker uzun ve değişik tonlarda "Hücuuum" diye bağırır. "Allah Allah" nidası kullanılmaz.
 - Görüntü gerçekçi olur, oyuncak gibi durmaz. Sis hiç yok; gece, gündüz, yağmur, kar olabilir.
 - Çoğunlukla roket öncesi çağlar, ileride Birinci Dünya Savaşı. Osmanlı temelli değil.

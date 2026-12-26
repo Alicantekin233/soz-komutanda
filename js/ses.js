@@ -16,13 +16,15 @@ const SesTonu=(()=>{let akis=null,ac=null,taban=null,seviye=0,oto=[];
  // kayıttan ölçüm (Float32, örnekleme hızı)
  function kayittan(pcm,sr,kelime){const N=Math.min(2048,sr*.046|0),ad=sr*.04|0,k=[];for(let i=0;i+N<=pcm.length;i+=ad){const b=pcm.subarray(i,i+N);let s=0;for(let j=0;j<N;j++)s+=b[j]*b[j];k.push({t:i/sr*1000,r:Math.sqrt(s/N),p:perde(b,sr)})}return olcum(k,kelime)}
  // açık mikrofon: bir kez açılır, susturulana dek dinler. Sözün başını ve sonunu ses seviyesinden kendisi bulur.
- const ON=.45,BASLA=.1,EN_AZ=.2,SUS=.75,EN_COK=15; // saniye: söz öncesi pay, başlama, en kısa söz, sözü bitiren sessizlik, en uzun söz
+ const ON=.35,BASLA=.08,EN_AZ=.17,ERKEN=.2,SUS=.45,EN_COK=15; // saniye: söz öncesi pay, başlama, en kısa söz, sesin yollandığı ilk duraksama, sözü bitiren sessizlik, en uzun söz
  let pay=1,payT=0,isl=null,vad=null,sira=0,kapali=true,acma=null;
- function sozBitti(){const v=vad,k=v.k,ses=v.ses;v.k=null;v.ust=v.ses=v.sus=v.top=0;v.cb.bitti(ses<EN_AZ?null:{pcm:birlestir(k),sr:ac.sampleRate,t0:v.t0,t1:performance.now()})}
+ function sozBitti(){const v=vad,k=v.k,ses=v.ses;v.k=null;v.er=0;v.ust=v.ses=v.sus=v.top=0;v.cb.bitti(ses<EN_AZ?null:{pcm:birlestir(k),sr:ac.sampleRate,t0:v.t0,t1:performance.now()})}
  function vadIsle(b,r){const v=vad,d=b.length/ac.sampleRate,z=v.zemin,g=z.length*d<.5?.002:z.slice().sort((x,y)=>x-y)[z.length*.15|0];
   if(!v.k){v.on.push(b);while(v.on.length*d>ON+d)v.on.shift();v.ust=r>Math.max(.007,g*3)*(performance.now()<payT?2:pay)?v.ust+d:Math.max(0,v.ust-d);
    if(v.ust>=BASLA){v.k=v.on;v.on=[];v.ses=v.ust;v.sus=0;v.t0=performance.now()-v.ust*1000;v.top=v.k.length*d;v.cb.basladi()}else{z.push(r);while(z.length*d>6)z.shift()}return}
-  v.k.push(b);v.top+=d;v.sev.push(r);if(r>Math.max(.005,g*1.8)){v.ses+=d;v.sus=0}else v.sus+=d;
+  v.k.push(b);v.top+=d;v.sev.push(r);if(r>Math.max(.005,g*1.8)){v.ses+=d;v.sus=0;if(v.er){v.er=0;v.cb.surdu?.()}}else v.sus+=d;
+  // kısa duraksamada ses hemen yollanır; komutan sürdürürse o istek bırakılır, bitirdiyse cevap çoktan yoldadır
+  if(!v.er&&v.sus>=ERKEN&&v.sus<SUS&&v.ses>=EN_AZ){v.er=1;v.cb.erken?.({pcm:birlestir(v.k),sr:ac.sampleRate})}
   if(v.sus>=SUS||v.top>=EN_COK){if(v.top>=EN_COK){const o=v.sev.sort((x,y)=>x-y)[v.sev.length*.3|0];v.zemin=Array(Math.ceil(3/d)).fill(o)}v.sev=[];sozBitti()}}
  const canli=()=>!!akis&&akis.getTracks()[0].readyState=='live'&&ac.state=='running';
  function kapat(){vad=null;akis?.getTracks().forEach(t=>t.stop());try{ac?.close()}catch(e){}akis=ac=null;seviye=0}
