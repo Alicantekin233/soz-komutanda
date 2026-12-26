@@ -1,6 +1,6 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=13';
-import{Son,acesTers}from'./son.js?v=13';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=14';
+import{Son,acesTers}from'./son.js?v=14';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -158,6 +158,9 @@ const ARA={piyade:[1.5,1.7],okcu:[1.8,1.9],suvari:[2.3,3.7],fil:[5.4,6],muhafiz:
 function slot(u,i,m){const t=u.atsiz?'piyade':u.type;if(t=='topcu'||t=='mitralyoz'){const gr=i/5|0,k=i%5,ng=Math.ceil(m/5);return[(gr-(ng-1)/2)*(t=='topcu'?5.2:4.4)+[-1.3,1.3,-1.5,1.5,0][k],[.2,-.2,-1.5,-1.7,-2.5][k]]}
  let[ax,az]=ARA[t];const d={dagin:1.7,sik:.72}[u.form]||1;ax*=d;az*=d;if(u.form=='kama'){const r=Math.floor((Math.sqrt(8*i+1)-1)/2),s=i-r*(r+1)/2;return[(s-r/2)*ax*1.1,-r*az]}
  if(u.form=='kare'){const k=Math.max(2,Math.ceil(m/8)),h=i%4,j=(i/4|0)%k,q=i/4/k|0,p=(j-(k-1)/2)*ax,e=(k/2)*ax+.5-q*1.5;return[[p,e],[e,-p],[-p,-e],[-e,p]][h]}
+ const jt=(k,b)=>{const v=Math.sin(i*k+u.id*7.3)*43758.5;return(v-Math.floor(v)-.5)*b};
+ if(u.form=='hilal'){const s4=Math.max(2,Math.min(4,Math.ceil(m/18))),k=Math.ceil(m/s4),q=i/s4|0,h=(k>1?q/(k-1)-.5:0)*2.5,Q=Math.max(7,k*ax/2.5)+i%s4*az;return[Math.sin(h)*Q+jt(12.9,ax*.8),-Math.cos(h)*Q+Math.max(7,k*ax/2.5)*.72+jt(78.2,az*.8)]}
+ if(u.form=='serpme'){const e=Math.max(3,Math.ceil(Math.sqrt(m*2.2))),q=i/e|0,p=i%e,b=Math.ceil(m/e);return[(p-(e-1)/2)*ax*1.12+jt(12.9,ax*1.5),-(q-(b-1)/2)*az*1.12+jt(78.2,az*1.5)]}
  const en=Math.min(t=='fil'?5:t=='suvari'?12:t=='muhafiz'?6:15,Math.ceil(Math.sqrt(m*(t=='suvari'?2.2:3)))),r=i/en|0,s=i%en,sa=Math.min(en,m-r*en);return[(s-(sa-1)/2)*ax+(r%2?ax*.25:0),-(r-(Math.ceil(m/en)-1)/2)*az]}
 const tmpC=new THREE.Color(),BR={piyade:C('#a32626'),okcu:C('#2f7a4c'),suvari:C('#b8741f'),topcu:C('#6c7780')},MAVI=C('#2b4488');
 let hazirK=false,yazS=0;
