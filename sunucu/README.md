@@ -4,16 +4,22 @@
 
 Oyun hangi servisi kullanacağını `ayar.js` içindeki adresten bilir. Servis yalnız `IZIN` listesindeki sitelere yanıt verir. Cloudflare'in günlük ücretsiz hakkı hesap başınadır.
 
-## Yayın
-`main` dalında bu klasör değişince `.github/workflows/sunucu.yml` servisi yayınlar. Bunun için depoda Settings > Secrets and variables > Actions altında iki gizli kayıt gerekir:
+## Nerede çalışıyor
+Aralık 2026'dan beri oyunun kendi Cloudflare hesabında, `soz-komutanda-ses` adıyla çalışır:
+`https://soz-komutanda-ses.soz-komutanda.workers.dev`
 
-- `CLOUDFLARE_ACCOUNT_ID`
-- `CLOUDFLARE_API_TOKEN` ("Edit Cloudflare Workers" şablonuyla, yalnız o hesap için)
+Ayarlar `wrangler.toml` içindedir: `AI` (yapay zekâ), `SINIR` (kişi başına dakikada 60 istek) ve açık workers.dev adresi. Adres tarayıcıda açılınca `{"hata":"izin yok"}` görünmesi doğrudur.
 
-Kayıtlar yoksa yayın atlanır, oyun eski servisle çalışmayı sürdürür.
+## Değiştirince
+Depoya göndermek servisi **kendiliğinden güncellemez**. Her değişiklikte ikisi birden yapılır:
 
-**Yalnız bu oyun için açılmış bir Cloudflare hesabı kullanın.** Anahtar, hesaptaki bütün Worker'ları değiştirebilir ve depoya yazabilen herkes onu dolaylı olarak kullanabilir. Anahtarı dosyaya, sohbete ya da Claude'a yazmayın; yalnız GitHub'daki gizli kayda yapıştırın.
-
-Yeni hesapta ilk yayından sonra servisin yeni adresini `ayar.js` içine yazın.
+1. Değişikliği `main` dalına gönder.
+2. Aynı `worker.js` dosyasını hesaba kur. Bunu hesap sahibinin Claude'u, Cloudflare bağlantısıyla yapar; anahtar gerekmez. Hesaba erişimi olmayan, hesap sahibine haber verir.
 
 Yayınlamadan denetlemek için: `cd sunucu && npx wrangler@4 deploy --dry-run`
+
+## Sorun çıkarsa
+Ses anlaşılmıyorsa `ayar.js` içine eski adresi geri koy (dosyada not edili) ve önbellek sürümünü artır. Eski servis başka bir hesaptadır, buradaki değişiklikler ona yansımaz.
+
+## GitHub'dan yayın (isteğe bağlı, şu an kapalı)
+`.github/workflows/sunucu.yml`, depoda `CLOUDFLARE_ACCOUNT_ID` ve `CLOUDFLARE_API_TOKEN` gizli kayıtları varsa servisi kendisi yayınlar; yoksa atlar. Şu an kayıt kullanılmıyor. Açılacaksa anahtar yalnız GitHub'daki gizli kayda yapıştırılır; dosyaya, sohbete ya da Claude'a yazılmaz. Depoya yazabilen herkes o anahtarı dolaylı olarak kullanabilir.
