@@ -7,8 +7,8 @@
 <meta property="og:title" content="Söz Komutanda"><meta property="og:description" content="Ordunu sesinle yönet. Bağır, fısılda, kışkırt: askerin seni duyuyor.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#240b11"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge/192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Söz Komutanda">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23240b11'/%3E%3Cpath d='M9 5v23' stroke='%23f4c14a' stroke-width='2.5'/%3E%3Cpath d='M10 6l15 4-15 6z' fill='%23d8322f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="stil.css?v=38"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<style>#hud,#perde,#kayitp{display:none}body{margin:0;background:#240b11}#yuk{position:fixed;inset:0;background:#240b11;display:grid;place-items:center;font:800 26px Alegreya,Georgia,serif;color:#f4c14a;text-align:center}.acma small{display:block;font:500 15px system-ui,sans-serif;color:#e2b9ad;margin-top:10px}</style></head><body>
 <canvas id="c" aria-label="Savaş meydanı"></canvas>
 <div id="etiketler" aria-hidden="true"></div>
 <div id="hud" hidden>
@@ -30,9 +30,24 @@
 window.ACMA={d:{},adim:function(k,t){this.d[k]=t},hata:goster,tamam:function(){bitti=true}};
 addEventListener('error',function(e){if(!h)h=e.message?e.message+' ('+String(e.filename||'').split('/').pop().split('?')[0]+':'+(e.lineno||0)+')':e.target&&(e.target.src||e.target.href)?'Dosya inmedi: '+String(e.target.src||e.target.href).split('/').pop().split('?')[0]:'';if(!bitti&&e.message)setTimeout(function(){goster('Sebep: '+h)},2500)},true);
 addEventListener('unhandledrejection',function(e){if(!h)h=String(e.reason&&e.reason.message||e.reason);if(!bitti)setTimeout(function(){goster('Sebep: '+h)},2500)});
-function durum(){var d=window.ACMA.d,a=[];for(var k in d)a.push(k+': '+d[k]);return a.join(', ')||'oyun kodu inmedi'}
-setTimeout(function yz(){if(bitti)return;var y=document.getElementById('yuk'),s=y.querySelector('small');if(!s){y.innerHTML='<div class="acma"><p>Sancak açılıyor</p><small></small></div>';s=y.querySelector('small')}s.textContent=durum();setTimeout(yz,700)},5000);
-setTimeout(function(){goster((h?'Sebep: '+h:'Dosyalar inmedi.')+' ('+durum()+')')},90000)})();
+function durum(){var d=window.ACMA.d,a=[];for(var k in d)a.push(k+': '+d[k]);return a.join(', ')||'başlıyor'}
+setTimeout(function yz(){if(bitti)return;var y=document.getElementById('yuk'),s=y.querySelector('small');if(!s){y.innerHTML='<div class="acma"><p>Sancak açılıyor</p><small></small></div>';s=y.querySelector('small')}s.textContent=durum();setTimeout(yz,700)},2500);
+setTimeout(function(){goster((h?'Sebep: '+h:'Dosyalar inmedi.')+' ('+durum()+')')},150000)})();
 </script>
-<script src="ayar.js?v=38"></script><script src="js/sim.js?v=38"></script><script src="js/sozluk.js?v=38"></script><script src="js/emir.js?v=38"></script><script src="js/veri.js?v=38"></script><script src="js/ses.js?v=38"></script><script src="js/muzik.js?v=38"></script><script src="js/konusma-veri.js?v=38"></script><script src="js/konusma.js?v=38"></script><script type="module" src="js/sahne3d.js?v=38"></script><script src="js/oyun.js?v=38" defer></script>
+<script>
+// Oyun kodu: her dosya ayrı iner, takılan yeniden denenir, inen cihazda saklanır. Hepsi hazır olunca inen metinden sırayla çalışır, ikinci kez istenmez.
+(function(){var V='?v=39',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/ses.js','js/muzik.js','js/konusma-veri.js','js/konusma.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
+function yaz(){ACMA.adim('oyun','%'+Math.round(bit/H.length*100))}yaz();
+function sure(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
+var depo=window.caches?sure(caches.open(DEPO),1500).catch(function(){return null}):Promise.resolve(null);
+function ag(u,i){var k=new AbortController(),z=0,p=[],co=new TextDecoder();function kur(){clearTimeout(z);z=setTimeout(function(){k.abort()},6000)}kur();
+ return fetch(u,{signal:k.signal,cache:i?'reload':'default'}).then(function(r){if(!r.ok)throw Error(r.status);var o=r.body.getReader();return function oku(){return o.read().then(function(d){if(d.done){clearTimeout(z);p.push(co.decode());return p.join('')}kur();p.push(co.decode(d.value,{stream:true}));return oku()})}()}).then(function(t){if(t.slice(0,15).toLowerCase().indexOf('<!doctype')==0)throw Error('yanlış dosya');depo.then(function(c){if(c)c.put(u,new Response(t)).catch(function(){})});return t},function(e){clearTimeout(z);throw e}).catch(function(e){if(i>=11)throw Error(u.split('/').pop().split('?')[0]+' inmedi');return new Promise(function(r){setTimeout(r,Math.min(2500,250*(i+1)))}).then(function(){return ag(u,i+1)})})}
+function al(f){var u=f.indexOf('three')>0?f:f+V;return depo.then(function(c){return c&&f!='ayar.js'?sure(c.match(new URL(u,location.href).href).then(function(r){return r?r.text():null}),1500).catch(function(){return null}):null}).then(function(t){return t||ag(u,0)}).then(function(t){T[f]=t;bit++;yaz();if(f=='stil.css'){var e=document.createElement('style');e.textContent=t;document.head.appendChild(e)}})}
+function calistir(){ACMA.adim('oyun','hazır');depo.then(function(c){if(c)c.keys().then(function(l){l.forEach(function(k){var m=k.url.match(/\?v=(\d+)$/);if(m&&/\.(js|css)\?/.test(k.url)&&m[0]!=V)c.delete(k)})}).catch(function(){})});
+ var B={};function bl(f){return URL.createObjectURL(new Blob([T[f]+'\n//# sourceURL='+f],{type:'text/javascript'}))}
+ M.forEach(function(f){T[f]=T[f].replace(/from\s*'([^']+)'/g,function(a,y){var ad=y.split('/').pop().split('?')[0];return B[ad]?"from'"+B[ad]+"'":a});B[f.split('/').pop()]=bl(f)});
+ function ek(src,m){var e=document.createElement('script');if(m)e.type='module';else e.async=false;e.src=src;document.body.appendChild(e)}
+ S.forEach(function(f){ek(bl(f))});ek(B['sahne3d.js'],1);ek(bl('js/oyun.js'))}
+Promise.all(H.map(al)).then(calistir,function(e){ACMA.hata('İnternet bağlantısı kesik kesik, oyun inmedi. ('+e.message+')')})})();
+</script>
 </body></html>

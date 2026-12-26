@@ -14,7 +14,10 @@ const SesTonu=(()=>{let akis=null,ac=null,taban=null,seviye=0,oto=[];
  function sinif2(o){const k=sinif(o);if(!k||!taban||!hirs||!o)return k;const R=o.r/taban.r,H=Math.max(1.15,hirs.r/taban.r),P=o.p&&taban.p?o.p/taban.p:1,HP=hirs.p&&taban.p?hirs.p/taban.p:1;const esik=Math.max(1.12,Math.sqrt(H));
   if(R>=esik)return{ad:R>H*1.35&&P>Math.max(1.2,HP*1.12)?'öfkeli':'gür',R};if(k.ad=='gür'||k.ad=='öfkeli')return{ad:P>1&&HP>1.12&&P>Math.sqrt(HP)*1.05?'gür':'normal',R};return k}
  // kayıttan ölçüm (Float32, örnekleme hızı)
- function kayittan(pcm,sr,kelime){const N=Math.min(2048,sr*.046|0),ad=sr*.04|0,k=[];for(let i=0;i+N<=pcm.length;i+=ad){const b=pcm.subarray(i,i+N);let s=0;for(let j=0;j<N;j++)s+=b[j]*b[j];k.push({t:i/sr*1000,r:Math.sqrt(s/N),p:perde(b,sr)})}return olcum(k,kelime)}
+ function kayittan(pcm,sr,kelime){
+  // telefonu takmasın diye önce seyreltilir
+  const s_=Math.max(1,Math.floor(sr/15000));if(s_>1){const q=new Float32Array(pcm.length/s_|0);for(let i=0;i<q.length;i++){let t=0;for(let j=0;j<s_;j++)t+=pcm[i*s_+j];q[i]=t/s_}pcm=q;sr/=s_}
+  const N=Math.min(2048,sr*.046|0),ad=sr*.04|0,k=[];for(let i=0;i+N<=pcm.length;i+=ad){const b=pcm.subarray(i,i+N);let s=0;for(let j=0;j<N;j++)s+=b[j]*b[j];k.push({t:i/sr*1000,r:Math.sqrt(s/N),p:perde(b,sr)})}return olcum(k,kelime)}
  // açık mikrofon: bir kez açılır, susturulana dek dinler. Sözün başını ve sonunu ses seviyesinden kendisi bulur.
  // bilgisayar mikrofonu telefondan çok daha kısık verir: duyma eşiği cihaza göre
  const TEL=/Android|iPhone|iPad/.test(navigator.userAgent),ESIK=TEL?.004:.0016;

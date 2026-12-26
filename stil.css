@@ -67,3 +67,5 @@ body.film::before,body.film::after{height:7vh}#etiketler{transition:opacity .4s}
 .olcer{height:18px;border-radius:9px;background:var(--koyu);overflow:hidden}.olcer i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fd45a,#f4c14a);border-radius:9px}select{width:100%;min-height:44px;border:0;border-radius:8px;background:var(--orta);padding:0 10px}
 .katil{display:flex;gap:14px;align-items:center}.katil svg{width:72px;height:84px;flex:none}.kirk{background:var(--koyu);border-left:4px solid var(--pir);border-radius:8px;padding:10px 12px}#gorev .ince{font-weight:500;font-size:14px;margin-top:3px}
 .acma{text-align:center;padding:24px;max-width:420px}.acma p{margin-bottom:10px}.acma small{display:block;font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--sol);margin-bottom:18px;overflow-wrap:anywhere}
+/* açılıştaki satır içi gizlemeyi geri alır */
+#hud{display:flex}#perde{display:flex}#kayitp{display:grid}
