@@ -15,20 +15,29 @@ const SesTonu=(()=>{let akis=null,ac=null,taban=null,seviye=0,oto=[];
   if(R>=esik)return{ad:R>H*1.35&&P>Math.max(1.2,HP*1.12)?'öfkeli':'gür',R};if(k.ad=='gür'||k.ad=='öfkeli')return{ad:P>1&&HP>1.12&&P>Math.sqrt(HP)*1.05?'gür':'normal',R};return k}
  // kayıttan ölçüm (Float32, örnekleme hızı)
  function kayittan(pcm,sr,kelime){const N=Math.min(2048,sr*.046|0),ad=sr*.04|0,k=[];for(let i=0;i+N<=pcm.length;i+=ad){const b=pcm.subarray(i,i+N);let s=0;for(let j=0;j<N;j++)s+=b[j]*b[j];k.push({t:i/sr*1000,r:Math.sqrt(s/N),p:perde(b,sr)})}return olcum(k,kelime)}
- // bas-konuş kaydedici: mikrofon bir kez açılır, basılı tutulduğu sürece kaydeder
- let isl=null,kayit=null,on=[],bitis=null;
- async function hazirla(){if(akis&&akis.getTracks()[0].readyState=='live'){if(ac.state!='running')await ac.resume();return}
+ // açık mikrofon: bir kez açılır, susturulana dek dinler. Sözün başını ve sonunu ses seviyesinden kendisi bulur.
+ const ON=.45,BASLA=.1,EN_AZ=.2,SUS=.75,EN_COK=15; // saniye: söz öncesi pay, başlama, en kısa söz, sözü bitiren sessizlik, en uzun söz
+ let isl=null,vad=null,sira=0,kapali=true,acma=null;
+ function sozBitti(){const v=vad,k=v.k,ses=v.ses;v.k=null;v.ust=v.ses=v.sus=v.top=0;v.cb.bitti(ses<EN_AZ?null:{pcm:birlestir(k),sr:ac.sampleRate})}
+ function vadIsle(b,r){const v=vad,d=b.length/ac.sampleRate,z=v.zemin,g=z.length*d<.5?.002:z.slice().sort((x,y)=>x-y)[z.length*.15|0];
+  if(!v.k){v.on.push(b);while(v.on.length*d>ON+d)v.on.shift();v.ust=r>Math.max(.007,g*3)?v.ust+d:Math.max(0,v.ust-d);
+   if(v.ust>=BASLA){v.k=v.on;v.on=[];v.ses=v.ust;v.sus=0;v.top=v.k.length*d;v.cb.basladi()}else{z.push(r);while(z.length*d>6)z.shift()}return}
+  v.k.push(b);v.top+=d;v.sev.push(r);if(r>Math.max(.005,g*1.8)){v.ses+=d;v.sus=0}else v.sus+=d;
+  if(v.sus>=SUS||v.top>=EN_COK){if(v.top>=EN_COK){const o=v.sev.sort((x,y)=>x-y)[v.sev.length*.3|0];v.zemin=Array(Math.ceil(3/d)).fill(o)}v.sev=[];sozBitti()}}
+ const canli=()=>!!akis&&akis.getTracks()[0].readyState=='live'&&ac.state=='running';
+ function kapat(){vad=null;akis?.getTracks().forEach(t=>t.stop());try{ac?.close()}catch(e){}akis=ac=null;seviye=0}
+ async function ac_(){if(akis&&akis.getTracks()[0].readyState=='live'){if(ac.state!='running')await ac.resume();return}
   if(ac)try{ac.close()}catch(e){}
-  ac=new(window.AudioContext||window.webkitAudioContext)();const devam=ac.resume();akis=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:true,echoCancellation:false,channelCount:1}});await devam;
-  const kay=ac.createMediaStreamSource(akis);isl=ac.createScriptProcessor(2048,1,1);isl.onaudioprocess=e=>{const b=new Float32Array(e.inputBuffer.getChannelData(0));let s=0;for(const x of b)s+=x*x;seviye=Math.sqrt(s/b.length);if(kayit)kayit.push(b);else{on.push(b);if(on.length>5)on.shift()}};kay.connect(isl);const sus=ac.createGain();sus.gain.value=0;isl.connect(sus);sus.connect(ac.destination)}
+  ac=new(window.AudioContext||window.webkitAudioContext)();const devam=ac.resume();akis=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:true,echoCancellation:true,channelCount:1}});await devam;
+  const kay=ac.createMediaStreamSource(akis);isl=ac.createScriptProcessor(2048,1,1);isl.onaudioprocess=e=>{const b=new Float32Array(e.inputBuffer.getChannelData(0));let s=0;for(const x of b)s+=x*x;seviye=Math.sqrt(s/b.length);if(vad)vadIsle(b,seviye)};kay.connect(isl);const sus=ac.createGain();sus.gain.value=0;isl.connect(sus);sus.connect(ac.destination)}
+ const hazirla=()=>acma||(acma=ac_().finally(()=>{acma=null}));
  const birlestir=a=>{const r=new Float32Array(a.reduce((s,b)=>s+b.length,0));let i=0;for(const b of a){r.set(b,i);i+=b.length}return r};
  function wav(p,sr){const o=16000,n=Math.floor(p.length*o/sr),v=new DataView(new ArrayBuffer(44+n*2)),y=(i,t)=>[...t].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt()));let tepe=.05;for(const x of p)tepe=Math.max(tepe,Math.abs(x));const kz=Math.min(6,.9/tepe);
   y(0,'RIFF');v.setUint32(4,36+n*2,true);y(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,o,true);v.setUint32(28,o*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);y(36,'data');v.setUint32(40,n*2,true);
   const or=sr/o;for(let i=0;i<n;i++){const a=i*or|0,b=Math.min(p.length,Math.max(a+1,(i+1)*or|0));let s=0;for(let j=a;j<b;j++)s+=p[j];v.setInt16(44+i*2,Math.max(-1,Math.min(1,s/(b-a)*kz))*32767,true)}return new Blob([v],{type:'audio/wav'})}
  return{get acik(){return!!akis},get tanindi(){return!!taban},get hirsli(){return!!hirs},get seviye(){return seviye},olcum,kayittan,sinif:sinif2,wav,
-  hazirla,
-  async basla(){await hazirla();kayit=on.slice();on=[]},
-  async bitir(){if(!kayit)return null;await new Promise(r=>setTimeout(r,320));const p=birlestir(kayit);kayit=null;return{pcm:p,sr:ac.sampleRate}},
-  birak(){kayit=null},
-  kapat(){kayit=null;akis?.getTracks().forEach(t=>t.stop());try{ac?.close()}catch(e){}akis=ac=null;seviye=0;on=[]},
+  get canli(){return canli()},
+  async dinle(cb){const n=++sira;kapali=false;try{await hazirla()}catch(e){if(n==sira)kapat();throw e}if(n!=sira){if(kapali)kapat();return false}vad={cb,k:null,on:[],zemin:[],sev:[],ust:0,ses:0,sus:0,top:0};return true},
+  // susturunca yarım kalan söz gönderilir (at: gönderme), mikrofon gerçekten kapanır
+  sustur(at){sira++;kapali=true;if(vad?.k)at?vad.cb.bitti(null):sozBitti();if(!acma)kapat()},
   tanit(o,h){if(h){hirs=o}else{taban=o;hirs=null;try{localStorage.removeItem('sozkomutanda-hirs')}catch(e){}}try{localStorage.setItem(h?'sozkomutanda-hirs':'sozkomutanda-ses',JSON.stringify(o))}catch(e){}}}})();

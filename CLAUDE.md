@@ -16,7 +16,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 
 ## Oyunun değişmez istekleri
 - Tek kişilik. Elle yönlendirme yok; oyuncu yalnız sözle komuta eder. Taktik kazandırır, kuvvetler birbirine yakındır.
-- Bas konuş, bırakınca gönderilir. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
+- Mikrofon bir dokunuşla açılır, susturulana kadar dinler; basılı tutmak gerekmez. Söz bitince kendiliğinden gönderilir. Zaman yalnız konuşurken ağırlaşır. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
 - Emir kesindir ve hemen uygulanır. "Ateş" ateş, "dur" dur demektir; asker itiraz etmez, geciktirmez.
 - Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
 - Anlaşılmayan söz için "anlamadım", çağa aykırı istek için "kabul edilemez" yanıtı verilir. Düşman konuşması yalnız yazıyla.
