@@ -1,7 +1,7 @@
 // Askerlerin sesli cevapları: ses/konus.bin (araclar/ses/konusma.py üretir), listesi js/konusma-veri.js.
 // Kaydı olmayan emir cevabı yerine asker kısa bir onay haykırır (genel); kaydı olmayan başka söz yalnız yazıyla kalır. Düşman konuşması da yalnız yazıyla.
 const Konusma=(()=>{let buf=null,yuk=null,kuy=[],simdi=null,no=0,acik=true;const son=[];
- const YOL='ses/konus.bin'+(typeof document=='undefined'?'':new URL(document.currentScript.src).search);
+ const YOL='ses/konus.bin'+(typeof KONUS_S=='undefined'?'':'?s='+KONUS_S);
  // sayılı ya da uzun haberin sesli hali kısadır
  const KISA=[[/^(.+) göründü, (sağdan|soldan|karşıdan) geliyor, .*$/,'$1 $2 geliyor komutanım!'],[/^(.+) göründü, .*$/,'$1 göründü komutanım!'],[/^(\S+) dağılmak üzere\. .*$/,'$1 dağılmak üzere.'],[/^.+ çabuk parlar\. (.*)$/,'Düşman komutanı çabuk parlar. $1'],[/^.+ düştü! Düşman başsız kaldı!$/,'Düşman komutanı düştü! Düşman başsız kaldı!'],[/^.+ mevzisine bombayı bıraktım!$/,'Bombayı bıraktım!'],[/^\S+ \S+ birliğimiz yok komutanım\..*$/,'Öyle bir birliğimiz yok komutanım.'],[/^\S+ \S+ birliği dağıldı komutanım\..*$/,'O birlik dağıldı komutanım.'],[/^Az kaldı, \d+ .*$/,'Az kaldı komutanım.'],[/^Bu havada kimseyi seçemiyorum\. .*$/,'Bu havada kimseyi seçemiyorum.']];
  // yalnız davranış anlatan "(...)" sözler ve zaten haykırılanlar okunmaz
@@ -9,7 +9,7 @@ const Konusma=(()=>{let buf=null,yuk=null,kuy=[],simdi=null,no=0,acik=true;const
   for(const[r,y]of KISA)if(r.test(t)){t=t.replace(r,y);break}
   if(t==t.toLocaleUpperCase('tr'))t=t.toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'));return{t,f:f?1:0,k:(f?'~':'')+t.toLocaleLowerCase('tr').replace(/[^a-zçğıöşüâîû0-9 ]/g,'').replace(/\s+/g,' ').trim()}}
  // önce kendi sesi, yoksa benzer ses (hiz: sesi hafif inceltir ya da kalınlaştırır)
- const YEDEK={Askerler:[['Demir',1],['Boran',1]],Demir:[['Boran',.95]],Boran:[['Demir',1.05]],Elif:[['Boran',1.04],['Demir',1.05]],'Kâzım Usta':[['Yaver Can',.93],['Demir',.93]],'Yaver Can':[],'Çağrı':[['Boran',1.05],['Demir',1.06]],'Gözcü':[['Boran',1],['Yaver Can',1]],'Pilot Sare':[]};
+ const YEDEK={Askerler:[['Demir',1],['Boran',1]],Demir:[['Boran',.95]],Boran:[['Demir',1.05]],Elif:[],'Kâzım Usta':[['Yaver Can',.93],['Demir',.93]],'Yaver Can':[],'Çağrı':[['Boran',1.05],['Demir',1.06]],'Gözcü':[['Boran',1],['Yaver Can',1]],'Pilot Sare':[]};
  const ONAY_=['emredersin komutanım','anlaşıldı'];
  function bul(ad,k,genel){const V=typeof KONUS=='undefined'?{}:KONUS,S=[[ad,1],...(YEDEK[ad]||[])];for(const q of genel?[k,...(Math.random()<.7?ONAY_:ONAY_.slice().reverse())]:[k])for(const[a,h]of S)if(V[a]?.[q])return[V[a][q],h,q];return null}
  function yukle(){if(buf||yuk)return yuk;return yuk=(window.INDIR?INDIR(YOL,'ses').then(b=>b.arrayBuffer()):fetch(YOL).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})).then(b=>{buf=b}).catch(()=>{}).finally(()=>{yuk=null})}

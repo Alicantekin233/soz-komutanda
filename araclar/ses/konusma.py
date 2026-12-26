@@ -1,6 +1,6 @@
 # Askerlerin sesli cevapları: araclar/ses/gercek/ içindeki uzun kayıtları sözlere böler, ses/konus.bin ve js/konusma-veri.js yazar.
 # Her <ad>.mp3 yanında <ad>.json: {"ses":"Demir","sozler":[["söz",başlangıç,bitiş],...]} (saniye). Kayıtlar ElevenLabs ile üretildi.
-import json,glob,os,re,subprocess,numpy as np
+import json,glob,hashlib,os,re,subprocess,numpy as np
 K=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..');D=K+'/araclar/ses/gercek/';FS=44100
 anahtar=lambda t:re.sub(r'\s+',' ',re.sub(r'[^a-zçğıöşüâîû0-9 ]','',t.replace('I','ı').replace('İ','i').lower())).strip()
 V={};b=bytearray();sn=0
@@ -16,5 +16,5 @@ for f in sorted(glob.glob(D+'*.json')):
         m=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(FS),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','72k','-write_xing','0','-id3v2_version','0','-f','mp3','-'],input=y.astype('<f4').tobytes(),capture_output=True,check=True).stdout
         for ad in j['ses'] if isinstance(j['ses'],list) else [j['ses']]:V.setdefault(ad,{})[anahtar(t)]=[len(b),len(m)]
         b+=m;sn+=len(y)/FS
-open(K+'/ses/konus.bin','wb').write(b);open(K+'/js/konusma-veri.js','w').write('// araclar/ses/konusma.py üretir, elle değiştirme: konuşan > söz > [başlangıç, uzunluk]\nconst KONUS='+json.dumps(V,ensure_ascii=False,separators=(',',':'))+';\n')
+open(K+'/ses/konus.bin','wb').write(b);open(K+'/js/konusma-veri.js','w').write('// araclar/ses/konusma.py üretir, elle değiştirme: konuşan > söz > [başlangıç, uzunluk]\nconst KONUS='+json.dumps(V,ensure_ascii=False,separators=(',',':'))+',KONUS_S="'+hashlib.sha1(b).hexdigest()[:8]+'"; // dosyanın özeti: değişince telefonlar yenisini indirir\n')
 print({a:len(z) for a,z in V.items()},round(sn),'sn',len(b)//1024,'KB')

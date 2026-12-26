@@ -25,7 +25,7 @@ Mikrofonu bir kez aç, emirlerini söyle; susturana kadar dinler. Ne dediğin ka
 - `ses/efekt.mp3`, `ses/ortam.mp3`, `ses/davul.mp3`: 0 A.D. oyununun ses kayıtları, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Kesildi, seviyeleri eşitlendi ve birleştirildi; bu dosyalar da aynı lisansla paylaşılır.
 - `ses/nida.mp3`: 0 A.D. insan sesi kayıtlarından kurulmuş kalabalık kükremesi, CC BY-SA 3.0. “Hücum” haykırışları Piper Türkçe seslerinden (fahrettin ve fettah, veri kümesi CC0) üretildi.
 - `ses/muzik.mp3`: oyunun özgün müziği, `araclar/ses/muzik.py` ile FluidR3 GM ses bankasından (MIT lisansı, Frank Wen) üretildi.
-- `ses/konus.bin`, `araclar/ses/gercek/`: asker cevapları [ElevenLabs](https://elevenlabs.io) ile üretildi (ücretsiz plan: ticari kullanım yok, kaynak gösterilir). `araclar/ses/konusma.py` ile bölünür.
+- `ses/konus.bin`, `araclar/ses/gercek/`: asker cevapları (Demir, Boran, Yaver Can, Elif) [ElevenLabs](https://elevenlabs.io) ile üretildi (ücretsiz plan: ticari kullanım yok, kaynak gösterilir). `araclar/ses/konusma.py` ile bölünür.
 - `araclar/ses/ham/`: aynı kaynaklardan ara kayıtlar, aynı lisans.
 
 ## Asker modelleri
