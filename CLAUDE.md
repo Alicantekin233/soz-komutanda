@@ -4,7 +4,12 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 
 ## Birlikte çalışma
 - İşe başlarken `git pull` ile son sürümü al.
-- `main` dalına doğrudan yazma: her birleştirme canlı oyuna hemen yansır. Yeni dal aç (`komut-...`, `harita-...`, `ses-...`), bitince birleştirme isteği (pull request) aç, ne değiştiğini iki üç cümleyle yaz. Diğer kişi bakınca birleştirilir.
+- İki kişi de onay beklemeden yayınlar; diğerinin bakması gerekmez. `main` dalına giren her şey canlı oyuna hemen yansır, o yüzden sıra şöyle:
+  1. Yeni dalda çalış (`komut-...`, `harita-...`, `ses-...`).
+  2. Bitince `main` dalının son halini kendi dalına al, çakışma varsa iki tarafın işini de koruyarak çöz.
+  3. Aşağıdaki "Birleştirmeden önce" denetimlerini yap. Sınav kalıyorsa birleştirme.
+  4. Kendin `main` dalına birleştir ve gönder, ne değiştiğini kayıt notuna kısaca yaz.
+- `main` geçmişini silme, zorla gönderme (`--force`) yapma. Yayın bozulursa `git revert` ile son değişikliği geri al.
 - Dallar küçük ve kısa ömürlü olsun. `js/sahne3d.js` ve `js/oyun.js` satırları çok uzun; aynı anda iki kişi değiştirirse çakışır. Kimin hangi dosyada çalıştığını konuşun.
 - Kişisel tercihleri bu dosyaya yazma, burası ortak kurallar için.
 - Depo herkese açık: şifre, anahtar, kişisel bilgi koyma.
