@@ -50,7 +50,7 @@ const KALIP=[
  [/(^| )(at(tan|lardan|inizdan|larinizdan)( asagi)? in\w*|in\w* at(tan|lardan)|yaya dovus\w*)/g,'attanin'],[/(^| )(at(a|lara|iniza|lariniza) (geri )?(bin|atla)\w*|bin\w* at(a|lara))/g,'atabin'],
  [/(^| )kalkan\w* (indir|birak|kapat|asagi)\w*/g,'kalkanin'],[/(^| )kalkan\w*( (kaldir|duvar|ac|havaya|yukari|birlestir|or|kur|yap|tut)\w*)*/g,'kalkan'],
  [/(^| )(siper\w* (kaz|ac|yap)\w*|hendek\w*( (kaz|ac)\w*)?|toprag\w* kaz\w*|kazin|mevzi kaz\w*)/g,'siperkaz'],[/(^| )(kazik\w*( (cak|dik|yerlestir|kur)\w*)?|barikat\w*( (kur|yap)\w*)?|engel (kur|koy|yap)\w*)/g,'kazik'],
- [/(^| )(yere yat\w*|yat(in|sin) yere|toprag\w* yat\w*|yuzustu\w*( yat\w*)?|surun\w*|yere kapan\w*|yat asagi)/g,'yat'],
+ [/(^| )(yere yat\w*|yat(in|sin) yere|toprag\w* yat\w*|yuzustu\w*( yat\w*)?|surun\w*|yere kapan\w*|yat asagi|yat(in|sin|iniz|sinlar)?(?= |$))/g,'yat'],
  [/(^| )(diz(ler\w*)?( ustu\w*)? cok\w*|comel\w*|egil\w*|bas\w* (eg|asagi|indir)\w*|kafa\w* (eg|asagi|indir)\w*|alcal\w*|siper al\w*|tam siper|sipere( gir\w*)?|sinin|sinsin\w*|cokun)/g,'comel'],
  [/(^| )(ayaga( kalk\w*)?|kalk(in|sin|iniz|sinlar)?( ayaga)?|dogrul\w*|dik dur\w*|dikil\w*)(?= |$)/g,'kalk'],
  [/(^| )((sizi |bizi |kimse )*(gormesin\w*|gorunme\w*|gormeden|fark ?et(me|tir?me|mesin)\w*|caktirma\w*|gizlice|gizli gizli|belli etme\w*|sinsice|sinsi sinsi|yakalanma\w*|saklanarak|gorulme\w*|gorunmeden|farkettirmeden))/g,'gizli'],
@@ -82,7 +82,7 @@ const SORU=[
  ['hazir',/hazir mi(yiz|siniz|sin)?|hazirmisiniz|hazir misin/],['moral',/(moral\w*) nasil|korku(yor)? ?mu|korktunuz mu|korkuyor musun/],['duy',/duyuyor mu|beni duy|orada misi|kimse var mi|ses ver/],
  ['kim',/kimsin|adin ne|adiniz ne|sen kim|kimsiniz/],['hava',/hava nasil|hava ne|yagmur mu/],['nasil',/nasilsin|naber|iyi misin|nasil gidiyor/],
  ['ozur',/ozur|kusura bakma|affed|pisman|haksizlik ettim/],['tesekkur',/tesekkur|(^| )sag ?ol(un)?( |$)|eline saglik|elinize saglik/],['ovgu',/aferin|bravo|helal|harikasin|mukemmel|cok iyi(ydi|siniz)|gurur duy/],['selam',/(^| )(selam|merhaba|gunaydin|iyi aksamlar|selamun)/]];
-function kalipla(s){s=s.replace(/ geri bas\w*/g,' geri cekilin').replace(/ (sag|sol) (kanat|cenah)(?= )/g,' $1daki birlik').replace(/ (merkez|orta)(?= (dur|ileri|bekle|git|saldir|cekil|kal|ates)\w*)/g,' ortadaki birlik').replace(/ kanatlar(?= )/g,' kanatdaki birlik');for(const[r,k]of KALIP)s=s.replace(r,(m,...a)=>{const y=(m.match(/ (sag|sol)\w*/)||[])[1];return ' x'+k+(y&&k=='yak'?' '+y:'')});return s.replace(/\s+/g,' ')}
+function kalipla(s){s=s.replace(/(^| )ateskes(?= |$)/g,'$1ates kes').replace(/ geri bas\w*/g,' geri cekilin').replace(/ (sag|sol) (kanat|cenah)(?= )/g,' $1daki birlik').replace(/ (merkez|orta)(?= (dur|ileri|bekle|git|saldir|cekil|kal|ates)\w*)/g,' ortadaki birlik').replace(/ kanatlar(?= )/g,' kanatdaki birlik');for(const[r,k]of KALIP)s=s.replace(r,(m,...a)=>{const y=(m.match(/ (sag|sol)\w*/)||[])[1];return ' x'+k+(y&&k=='yak'?' '+y:'')});return s.replace(/\s+/g,' ')}
 function coz(ham,son){let s=' '+nor(ham)+' ';const out=[];let taninan=0,top=0,sira=0,tasi=0;
  for(const[r,m] of ABSURT)if(r.test(s))return{emir:[],red:m,guven:1};
  const duz=s.replace(/[.,;!?]/g,' ').replace(/\s+/g,' ');let soru=null;for(const[n,q]of SORU)if(q.test(duz)){soru=n;break}

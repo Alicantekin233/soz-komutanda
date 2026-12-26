@@ -169,5 +169,9 @@ aferin size|S ovgu
 selam askerler|S selam
 nasılsınız|S nasil
 teslim olun|R
-uçun|R`.split('\n');
+uçun|R
+yatın|? yat
+piyadeler yatsın|piyade yat
+ateşkes|? ateskes
+okçular ateşkes|okcu ateskes`.split('\n');
 let y=0;for(const b of B){const[s,e]=b.split('|'),r=X.coz(s),g=r.soru?'S '+r.soru:r.red?'R':r.emir.map(o=>[o.ayni?'?':o.u.join(),o.act,o.yer].filter((v,i)=>v||!i).join(' ')).join(';');if(g!=e||r.guven<.72){y++;console.log('X',s,'| bek:',e,'| çık:',g,r.guven.toFixed(2),JSON.stringify(r.emir))}}console.log(B.length,'emir, sorun',y)
