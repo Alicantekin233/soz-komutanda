@@ -22,7 +22,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Askerler ve subaylar sesli cevap verir, komutan konuşmaya başlayınca susar. Sesler gerçek ve canlı olmalı, robot sesi kullanılmaz; kaydı olmayan emir cevabında kısa onay haykırılır (`araclar/ses/konusma.py`).
 - Anlaşılmayan söz için "anlamadım", çağa aykırı istek için "kabul edilemez" yanıtı verilir. Düşman konuşması yalnız yazıyla.
 - Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner. Kendiliğinden yakınlaşma yok: genel görünüm iki orduyu birden gösterir; sinematik kamera Ayarlar'dan açılır, başta kapalıdır.
-- Savaşta ekran temiz kalır: konuşmalar yalnız kayda yazılır, ekranda yalnız uyarı ve sorulan sorunun cevabı kısa süre görünür.
+- Savaşta ekran temiz kalır, mikrofon sağ altta küçük yuvarlak bir simgedir: konuşmalar yalnız kayda yazılır, ekranda yalnız uyarı ve sorulan sorunun cevabı kısa süre görünür.
 - Savaş boyunca hafif, epik ve özgün gerilim müziği çalar. İstenince hücum marşı ve borusu her sesin üstüne çıkar. Kuş ve böcek sesi kullanılmaz.
 - Hücumda asker uzun ve değişik tonlarda "Hücuuum" diye bağırır. "Allah Allah" nidası kullanılmaz.
 - Görüntü gerçekçi olur, oyuncak gibi durmaz. Sis hiç yok; gece, gündüz, yağmur, kar olabilir.
