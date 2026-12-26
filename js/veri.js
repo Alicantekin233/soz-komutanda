@@ -5,11 +5,13 @@ const SUBAY={
  suvari:{ad:'Boran',is:'Süvari kaptanı',renk:'#e08a1e',huy:'Sabırsız ve gözü kara. Bekletilmeyi sevmez.'},
  topcu:{ad:'Kâzım Usta',is:'Topçubaşı',renk:'#6b7a86',huy:'Yavaş konuşur, yavaş yürür, az ıskalar.'},
  Yaver:{ad:'Yaver Can',is:'Yaver',renk:'#f4c14a'},'Borazancı':{ad:'Çağrı',is:'Borazancı',renk:'#8a4fa3',huy:'Ordunun en genci, en gür nefeslisi. Boru, marş ve düşmana seslenmek onun işi.'},'Gözcü':{ad:'Gözcü',is:'Gözcü',renk:'#5aa7b8'},Pilot:{ad:'Pilot Sare',is:'Pilot',renk:'#5aa7b8'},Askerler:{ad:'Askerler',is:'',renk:'#c4252b'}};
+// Kurgu tek cümle: Mavi Taht toprağını aldı, on iki savaşta geri alacaksın. Sancakta adlar miras kalır, çağ değişse de subay adları sürer.
+const HIKAYE='Mavi Taht toprağını aldı. On iki savaşta geri al.';
 const BOLUM=[
- {ad:'Mızrak çağı',yazi:'Küçük bir sancak, büyük bir komşu. Mavi Taht haraç istedi, sen askerini topladın. Elinde mızrak, yay ve sesin var.'},
- {ad:'Gece ve taş',yazi:'Sancağın adı duyuldu. Mavi Taht artık seni ciddiye alıyor: kamplar kuruyor, geçitleri tutuyor, uzaklardan canavarlar getiriyor.'},
- {ad:'Barut çağı',yazi:'Yıllar geçti, sancak torununun elinde. Ok yerini tüfeğe bıraktı ama emir hâlâ aynı yerden çıkıyor: komutanın ağzından.'},
- {ad:'Demir çağı',yazi:'Büyük savaş. Siper, makineli tüfek ve gökyüzünde ilk uçaklar. Aynı sancak, son kez açılıyor.'}];
+ {ad:'Köyünü geri al',yazi:'Mavi Taht köyüne girdi. Bir sancak, biraz asker ve sesin var. Bu yeter.'},
+ {ad:'Nehri geç',yazi:'Köy kurtuldu, sıra nehrin ötesinde. Düşman artık seni ciddiye alıyor.'},
+ {ad:'Şehirleri al',yazi:'Yetmiş yıl geçti, savaş bitmedi. Sancakta adlar miras kalır: yeni Demir, yeni Elif, yeni Boran. Artık tüfekleri ve topları var.'},
+ {ad:'Taht’a yürü',yazi:'Son yürüyüş. Karşıda siper ve makineli tüfek, arkanda dedelerinin sancağı.'}];
 const LV=[
  {ad:'İlk çarpışma',bolum:0,hava:'acik',isik:'sabah',yer:'İki tepe arasında dar bir düzlük. Ortada iki kerpiç ev, çevrede kayalar ve ağaçlar.',orman:[[91,88,8],[9,90,7]],tepe:[[19,60,15],[81,58,16]],calilik:[[36,84,6]],ev:[[43,69,.3],[58,63,-.5]],kaya:[[33,76,3],[67,78,3.5],[50,48,3]],plan:'hat',sk:.92,e:{piyade:318,okcu:143,suvari:117},kom:{ad:'Bey Karun',ofke:.6,huy:'kibirli'},not:'Düzlükten üzerimize yürüyecekler. Tepelerin arkasını göremezler.',ipucu:'Piyade evlerin önünde tutsun, atlılar sağdaki tepenin arkasından dolansın.',odul:150},
  {ad:'Orman geçidi',yol:0,tema:'yesil',bolum:0,hava:'acik',isik:'oglen',yer:'Sık ormanın ortasında dar bir açıklık. İki yan ağaçlarla kapalı.',ev:[],kaya:[[34,70,3],[70,72,3]],orman:[[14,64,14],[86,58,14]],tepe:[],calilik:[[50,76,9]],plan:'hat',e:{piyade:372,okcu:166,suvari:134},kom:{ad:'Bey Karun',ofke:.7,huy:'kibirli'},not:'Ovadan üzerimize geliyorlar. Ormanın içini göremezler.',ipucu:'Atlıları ormana sakla, düşman geçerken yandan vursunlar.',odul:170},
@@ -28,6 +30,20 @@ function genislet(L,no){const r=tohum('yan'+no),d=(a,b)=>+(a+r()*(b-a)).toFixed(
  L.orman=[...L.orman,[d(-14,-8),ok(d(30,58)),9],[d(108,115),ok(d(26,54)),9],[d(-16,-8),d(104,118),8]];L.tepe=[...L.tepe,[d(106,112),d(84,94),13],...(n?[]:[[d(-12,-6),d(76,86),13]])];
  L.ev=[...(L.ev||[]),[d(112,118),d(112,120),d(-.6,.6)]];L.kaya=[...(L.kaya||[]),[d(-4,4),ok(d(60,68)),3.5],[d(94,99),ok(d(60,68)),3.5],[d(28,72),d(98,104),3]];L.calilik=[...(L.calilik||[]),[d(10,24),d(98,104),8],[d(98,108),d(66,72),7]];return L}
 LV.forEach(genislet);
+// her savaşın görevi ve öğrettiği tek söz: [görev, söz, neden, tanıyan]
+const GOREV=[
+ ['Köyü geri al','Süvariler sağdan dolanıp arkadan vursun','Mızrak önden geçilmez, arkadan geçilir.',/dolan|arka|kusat/],
+ ['Ormandan geç','Süvariler ormana saklansın','Ormanın içini göremezler. Düşman geçerken yandan vurursun.',/sakla|gizlen|pusu/],
+ ['Tepeyi al','Düşmana meydan okuyun','Tepeye yürüme. Hatun Mehlika çabuk parlar, kızdır da insin.',/meydan oku|alay|kiskir|tahrik/],
+ ['Köprüyü geç','Süvariler geçitten karşıya geçsin','Köprüde oyala, sağdaki sığ geçitten arkalarına çık.',/gecit/],
+ ['Uyuyan kampı bas','Herkes çömelerek sessizce ilerlesin','Koşarsan uyanırlar. Yaklaşınca hep birden saldır.',/sessiz|comel|gizli/],
+ ['Filleri durdur','Okçular ateşli ok atsın','Fil ateşten ürker, kendi askerini ezer.',/atesli|alev/],
+ ['Köyü pusudan temizle','Gözcü gönderin','Ormanlar fazla sessiz. Önce bak, sonra yürü.',/gozcu|yak/],
+ ['Çamurda tutun','Piyadeler kazık çaksın','Barut ıslak, at yavaş. Bırak onlar gelsin.',/kazik/],
+ ['Destek gelene kadar dayan','Piyadeler tepeye çıkıp siper kazsın','Kazanman gerekmez. Üç dakika ayakta kal.',/siper|kare/],
+ ['Kar geçidini aç','Piyadeler yalandan kaçsın','Peşinden gelirlerse yerlerini bırakırlar. Sonra dön, vur.',/yalandan|sahte/],
+ ['Siperleri aş','Herkes yerde sürünerek ilerlesin','Makineli tüfek ayakta koşanı biçer.',/surun|yerde|yat/],
+ ['Sancağı dik','Süvariler dolanıp düşman komutanına saldırsın','Hükümdar düşerse ordusu dağılır.',/komutan|hukumdar/]];
 const sec=a=>Array.isArray(a)?a[Math.random()*a.length|0]:a;
 // birlik replikleri
 const REP={
@@ -84,9 +100,9 @@ const GUN_ORDU={piyade:360,okcu:190,suvari:150,topcu:25};
 
 // Savaşlar arasında ordugâhta yaşananlar. Etki: a altın, g güven, m sonraki savaşa moral, k kişi (tip,sayı)
 const OLAY=[
- {ad:'Kaçak',yazi:'Nöbetçiler gece kaçmaya çalışan genç bir asker yakaladı. “Annem hasta” diyor.',s:[['Evine yolla, yanına para ver',{a:-20,g:9},'Haber kampı dolaştı. Kimse bir şey demedi ama herkes sana biraz daha dik baktı.'],['Kurallar herkese aynı, nöbete dönsün',{g:-3,m:2},'Asker nöbetine döndü. Kimse kaçmayı bir daha denemedi.']]},
+ {ad:'Kaçak',iz:'kacak',yazi:'Nöbetçiler gece kaçmaya çalışan genç bir asker yakaladı. “Annem hasta” diyor.',s:[['Evine yolla, yanına para ver',{a:-20,g:9},'Haber kampı dolaştı. Kimse bir şey demedi ama herkes sana biraz daha dik baktı.'],['Kurallar herkese aynı, nöbete dönsün',{g:-3,m:2},'Asker nöbetine döndü. Kimse kaçmayı bir daha denemedi.']]},
  {ad:'Boran sabırsız',yazi:'Boran çadırına dalıyor: “Atlar şişti komutanım! Bu gece bırak, düşmanın erzakını yakalım.”',s:[['Git, ama sessiz ol',{a:45,k:['suvari',-3],b:['suvari',8]},'Şafakta kahkahalarla döndüler. Birkaç eyer boştu.'],['Bekle, vakti gelecek',{b:['suvari',-5],m:3},'Dişlerini sıktı ama bekledi. Atlar dinlendi.']]},
- {ad:'Köylüler',yazi:'Yol üstündeki köylüler ekmek getirdi. Karşılığında birkaç askerin tarlada yardım etmesini istiyorlar.',s:[['Yardım edin',{g:6,k:['piyade',8]},'Akşam sekiz köylü mızrağını alıp geldi: “Biz de varız.”'],['Vaktimiz yok, yola devam',{a:15},'Zaman kazandınız. Demir yol boyunca arkasına baktı.']]},
+ {ad:'Köylüler',iz:'koylu',yazi:'Yol üstündeki köylüler ekmek getirdi. Karşılığında birkaç askerin tarlada yardım etmesini istiyorlar.',s:[['Yardım edin',{g:6,k:['piyade',8]},'Akşam sekiz köylü mızrağını alıp geldi: “Biz de varız.”'],['Vaktimiz yok, yola devam',{a:15},'Zaman kazandınız. Demir yol boyunca arkasına baktı.']]},
  {ad:'Elif’in önerisi',yazi:'Elif masana bir çizim bırakıyor: “Yayları yeniden bağlarsak daha uzağa atarız. Bana malzeme lazım.”',s:[['Al, ne lazımsa yap',{a:-40,t:['okcu',.1],b:['okcu',7]},'İki gün sonra oklar tarlanın öbür ucuna saplanıyordu.'],['Şimdi olmaz',{b:['okcu',-4]},'Çizimi katlayıp cebine koydu. “Söylemiş olayım.”']]},
  {ad:'Kâzım Usta’nın dizi',yazi:'Kâzım Usta topların başında topallıyor. “Bir şeyim yok” diyor ama var.',s:[['Bugün dinlen, emir bu',{g:4,b:['topcu',9]},'Homurdanarak yattı. Sabah toplar her zamankinden temizdi.'],['Sana güveniyorum, devam et',{m:2,b:['topcu',2]},'Doğruldu, sakalını sıvazladı. Topallaması azalmış gibiydi.']]},
  {ad:'Kumar',yazi:'Askerler ateş başında zar atıyor. Birinin bütün parası gitmiş.',s:[['Otur, bir el de sen at',{g:5,a:-10,m:3},'Kaybettin. Kahkahalar kampın öbür ucundan duyuldu.'],['Zarları topla, herkes parasını geri alsın',{g:2},'Kaybeden sevindi, kazanan somurttu.']]},

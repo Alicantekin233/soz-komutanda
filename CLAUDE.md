@@ -16,6 +16,8 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 
 ## Oyunun değişmez istekleri
 - Tek kişilik. Asıl komuta sözledir. Dokunarak da yönetilir: birliğe dokunup gideceği yere dokunulur ya da birlikten sürüklenip yolu çizilir; düşmana bırakılırsa saldırır. Taktik kazandırır, kuvvetler birbirine yakındır.
+- Kurgu basittir: "Mavi Taht toprağını aldı, on iki savaşta geri al." Her savaşın bir görevi ve öğrettiği tek söz vardır (`GOREV`, `js/veri.js`). Yenilgi asker götürür ama seferi bitirmez.
+- Ses, dokunmanın yapamadığını yapar: "Kaçmayın, yanınızdayım!" sözü dağılan birliği döndürür. Savaşta en çok üç kriz sorusu çıkar, cevap sesle ya da düğmeyle verilir.
 - Mikrofon bir dokunuşla açılır, susturulana kadar dinler; basılı tutmak gerekmez. Söz bitince kendiliğinden gönderilir. Zaman yalnız konuşurken ağırlaşır. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
 - Emir kesindir ve hemen uygulanır. "Ateş" ateş, "dur" dur demektir; asker itiraz etmez, geciktirmez.
 - Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
