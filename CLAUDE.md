@@ -15,7 +15,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Depo herkese açık: şifre, anahtar, kişisel bilgi koyma.
 
 ## Oyunun değişmez istekleri
-- Tek kişilik. Elle yönlendirme yok; oyuncu yalnız sözle komuta eder. Taktik kazandırır, kuvvetler birbirine yakındır.
+- Tek kişilik. Asıl komuta sözledir. Dokunarak da yönetilir: birliğe dokunup gideceği yere dokunulur ya da birlikten sürüklenip yolu çizilir; düşmana bırakılırsa saldırır. Taktik kazandırır, kuvvetler birbirine yakındır.
 - Mikrofon bir dokunuşla açılır, susturulana kadar dinler; basılı tutmak gerekmez. Söz bitince kendiliğinden gönderilir. Zaman yalnız konuşurken ağırlaşır. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
 - Emir kesindir ve hemen uygulanır. "Ateş" ateş, "dur" dur demektir; asker itiraz etmez, geciktirmez.
 - Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
@@ -24,6 +24,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner. Kendiliğinden yakınlaşma yok: genel görünüm iki orduyu birden gösterir; sinematik kamera Ayarlar'dan açılır, başta kapalıdır.
 - Savaşta ekran temiz kalır, mikrofon sağ altta küçük yuvarlak bir simgedir: konuşmalar yalnız kayda yazılır, ekranda yalnız uyarı ve sorulan sorunun cevabı kısa süre görünür.
 - Savaş boyunca hafif, epik ve özgün gerilim müziği çalar. İstenince hücum marşı ve borusu her sesin üstüne çıkar. Kuş ve böcek sesi kullanılmaz.
+- Asker arada argo konuşur; Ayarlar'dan kapanır. Komutanın emre kattığı küfür emri bozmaz.
 - Hücumda asker uzun ve değişik tonlarda "Hücuuum" diye bağırır. "Allah Allah" nidası kullanılmaz.
 - Görüntü gerçekçi olur, oyuncak gibi durmaz. Sis hiç yok; gece, gündüz, yağmur, kar olabilir.
 - Çoğunlukla roket öncesi çağlar, ileride Birinci Dünya Savaşı. Osmanlı temelli değil.

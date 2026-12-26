@@ -206,6 +206,8 @@ function coz(ham,son){let s=' '+nor(ham)+' ';const out=[];let taninan=0,top=0,si
  {const a=out.filter(z=>!z.haber);if(a.length&&a.length<out.length)out.splice(0,out.length,...a);out.forEach(z=>delete z.haber)}
  return{emir:out,guven:karisik?0:top?taninan/top:0,son:onceki,eksik:bekleyen&&!out.length?bekleyen.u[0]:null}}
 
+// coşkuyla edilen küfür emri bozmaz: "saldırın amına koyayım" -> "saldırın". Geriye söz kalmıyorsa dokunulmaz, asker alınır.
+function argoSil(t){const y=t.replace(/(^|[\s,])(am[ıi]na\s+(koy\S*|koduğum\S*|kodumun\S*)|amk|aq|mk|lan|ulan|ula|anas[ıi]n[ıi]\s+s\S+|s[ıi]kt[ıi]r\S*|hass?iktir\S*)(?=[\s,.!?]|$)/gi,'$1').replace(/orospu\s*çocuk?ğ?\S*lar[ıi]na/gi,'düşmana').replace(/orospu\s*çocu\S*/gi,'').replace(/\s+/g,' ').replace(/^[\s,.!]+/,'').trim();return /[a-zçğıöşü]{2}/i.test(y)?y:t}
 // ---------- borazancı Çağrı'ya adıyla seslenme: "Çağrı, boruyu çal". Ad sözden çıkarılır, kalanı emirdir.
 // "teslim çağrısı yapın", "çağrı yapın" gibi sözlerdeki çağrı ad değildir.
 function cagriBul(ham){const W=ham.trim().split(/\s+/),k=W.map(t=>nor(t).replace(/[^a-z0-9]/g,'')),yok={ad:false,t:ham};let i=/^(hey|haydi|hadi|bak)$/.test(k[0])?1:0;

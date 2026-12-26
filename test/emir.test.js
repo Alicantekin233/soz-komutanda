@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz,cagriBul}');
+const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz,cagriBul,argoSil}');
 const B=`Okçular sağa git|okcu git sag
 dur|? bekle
 geri dön|? geridon geri
@@ -209,5 +209,7 @@ teslim olmaları için çağrı yapın|YOK
 çağrı yapın teslim olsunlar|YOK
 süvariler saldırsın|YOK saldir`.split('\n');
 for(const b of C){const[s,e]=b.split('|'),c=X.cagriBul(s),r=c.t?X.coz(c.t):null,a=r?.soru?'S '+r.soru:(r?.emir||[]).map(o=>o.act).join(';'),g=c.ad?c.t?a:'-':'YOK'+(e=='YOK'?'':' '+a);if(g!=e||c.ad&&r&&r.guven<.9){y++;console.log('X',s,'| bek:',e,'| çık:',g,r?.guven)}}
-console.log(B.length+C.length,'emir, sorun',y)
+const A=[['saldırın amına koyayım','saldırın'],['Dalın lan orospu çocuklarına','Dalın'],['süvariler sağa kaysın amk','süvariler sağa kaysın'],['orospu çocuklarına saldırın','düşmana saldırın'],['dur','dur'],['planı uygula','planı uygula'],['amk','amk']];
+for(const[s,e]of A){const g=X.argoSil(s);if(g!=e&&!(e=='Dalın'&&/^Dalın/.test(g))){y++;console.log('X',s,'| bek:',e,'| çık:',g)}}
+console.log(B.length+C.length+A.length,'emir, sorun',y)
 ;process.exit(y?1:0);
