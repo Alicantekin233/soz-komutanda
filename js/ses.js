@@ -19,7 +19,7 @@ const SesTonu=(()=>{let akis=null,ac=null,taban=null,seviye=0,oto=[];
  let isl=null,kayit=null,on=[],bitis=null;
  async function hazirla(){if(akis&&akis.getTracks()[0].readyState=='live'){if(ac.state!='running')await ac.resume();return}
   if(ac)try{ac.close()}catch(e){}
-  ac=new(window.AudioContext||window.webkitAudioContext)();const devam=ac.resume();akis=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false,channelCount:1}});await devam;
+  ac=new(window.AudioContext||window.webkitAudioContext)();const devam=ac.resume();akis=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:true,echoCancellation:false,channelCount:1}});await devam;
   const kay=ac.createMediaStreamSource(akis);isl=ac.createScriptProcessor(2048,1,1);isl.onaudioprocess=e=>{const b=new Float32Array(e.inputBuffer.getChannelData(0));let s=0;for(const x of b)s+=x*x;seviye=Math.sqrt(s/b.length);if(kayit)kayit.push(b);else{on.push(b);if(on.length>5)on.shift()}};kay.connect(isl);const sus=ac.createGain();sus.gain.value=0;isl.connect(sus);sus.connect(ac.destination)}
  const birlestir=a=>{const r=new Float32Array(a.reduce((s,b)=>s+b.length,0));let i=0;for(const b of a){r.set(b,i);i+=b.length}return r};
  function wav(p,sr){const o=16000,n=Math.floor(p.length*o/sr),v=new DataView(new ArrayBuffer(44+n*2)),y=(i,t)=>[...t].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt()));let tepe=.05;for(const x of p)tepe=Math.max(tepe,Math.abs(x));const kz=Math.min(6,.9/tepe);
@@ -28,7 +28,7 @@ const SesTonu=(()=>{let akis=null,ac=null,taban=null,seviye=0,oto=[];
  return{get acik(){return!!akis},get tanindi(){return!!taban},get hirsli(){return!!hirs},get seviye(){return seviye},olcum,kayittan,sinif:sinif2,wav,
   hazirla,
   async basla(){await hazirla();kayit=on.slice();on=[]},
-  async bitir(){if(!kayit)return null;await new Promise(r=>setTimeout(r,180));const p=birlestir(kayit);kayit=null;return{pcm:p,sr:ac.sampleRate}},
+  async bitir(){if(!kayit)return null;await new Promise(r=>setTimeout(r,320));const p=birlestir(kayit);kayit=null;return{pcm:p,sr:ac.sampleRate}},
   birak(){kayit=null},
   kapat(){kayit=null;akis?.getTracks().forEach(t=>t.stop());try{ac?.close()}catch(e){}akis=ac=null;seviye=0;on=[]},
   tanit(o,h){if(h){hirs=o}else{taban=o;hirs=null;try{localStorage.removeItem('sozkomutanda-hirs')}catch(e){}}try{localStorage.setItem(h?'sozkomutanda-hirs':'sozkomutanda-ses',JSON.stringify(o))}catch(e){}}}})();

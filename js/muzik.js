@@ -24,7 +24,7 @@ const Muzik=(()=>{let c=null,ana,efk,muz,gur,ort=null,acik=true,mars=null,sonK={
   else if(k=='mit')gurul(t,'bandpass',1100,.9,.2,.001,.07,400);
   else if(k=='top'){nota(t,'sine',95,.9,.003,.65,30);gurul(t,'lowpass',1300,.5,.55,.002,.5,120)}
   else if(k=='patla'){nota(t,'sine',70,.8,.003,.8,26);gurul(t,'lowpass',900,.5,.6,.002,.9,80)}
-  else if(k=='boru')boru(t);else if(k=='nara')nara(t,1);else if(k=='mars')marsBas(38);else if(k=='sus')marsSus();
+  else if(k=='boru')boru(t);else if(k=='nara')nara(t,1);else if(k=='mars')marsBas(76);else if(k=='sus')marsSus();
   else if(k=='zafer'){for(const[d,f]of[[0,293.7],[.18,370],[.36,440],[.54,587.3]])for(const m of[1,1.005,.5])nota(t+d,'sawtooth',f*m,.12,.03,d>.5?1.6:.3,null,efk,1900);davul(t,.8);davul(t+.54,1);nara(t+.7,.9)}
   else if(k=='yenilgi'){for(const[d,f]of[[0,220],[.5,207],[1,185],[1.6,146.8]])nota(t+d,'sawtooth',f,.12,.08,.7,null,efk,700);davul(t,.6);davul(t+1.6,.7)}
   else if(k=='tik')nota(t,'sine',660,.1,.004,.08,880);else if(k=='birak')nota(t,'sine',880,.1,.004,.1,560);
