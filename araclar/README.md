@@ -13,6 +13,7 @@ export OYUN_0AD=$PWD
 ## Ses (`araclar/ses` içinde)
 - `python3 paket.py`: `ses/*.mp3` dosyalarını ve `js/muzik.js` içindeki dizini yeniler. Gerekenler: ffmpeg, numpy, scipy, soundfile.
 - `ham/`: hazır haykırışlar. `kukre.py` ve `tek.py` kükremeyi, `hucum_b.py` "Hücuuum" seslerini üretir. Bunlar için ek olarak pyworld, onnxruntime ve `tts/fahrettin/`, `tts/fettah/` altına açılmış Piper Türkçe sesleri gerekir (sherpa-onnx `tts-models` sayfası, `vits-piper-tr_TR-...-medium`).
+- `SF=FluidR3_GM.sf2 python3 muzik.py`: özgün müziği (`ses/muzik.mp3`) üretir; yazdırdığı yerler `js/muzik.js` içindeki `muzik` dizinine girer.
 - `python3 konusma.py`: `gercek/` içindeki uzun kayıtları sözlere böler, `ses/konus.bin` ve `js/konusma-veri.js` dosyalarını yazar. Gerekenler: numpy, ffmpeg.
 - `dinle.py`: üretilen sesin anlaşılıp anlaşılmadığına bakar (sherpa-onnx whisper-base).
 

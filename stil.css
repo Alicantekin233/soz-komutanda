@@ -47,3 +47,8 @@ details{border-top:1px solid var(--orta)}summary{min-height:44px;padding:10px 0;
 #etiketler{z-index:1}#hud{z-index:2}#perde,#kayitp,#yuk{z-index:3}
 body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#050203;pointer-events:none;transition:height .55s cubic-bezier(.3,.7,.2,1)}body::before{top:0}body::after{bottom:0}
 body.film::before,body.film::after{height:7vh}#etiketler{transition:opacity .4s}body.film #etiketler .et{opacity:.0}body.film #ustd,body.film #guc{opacity:.55}#ustd,#guc{transition:opacity .4s}
+
+/* savaşta sade ekran */
+.et{font-size:12px;padding:0 5px 2px;opacity:.86}.et i{height:2px}#altyazi{justify-items:center}#altyazi p{font-size:15px;padding:3px 11px;background:rgba(28,7,12,.66)}
+#ustd{flex-direction:row!important}#ustd button{min-height:36px;padding:4px 10px;font-size:14px;background:rgba(36,11,17,.62)}#guc{background:rgba(36,11,17,.62)!important}#hud #mik{min-height:56px}
+@media(max-width:760px){.et{font-size:10.5px}#guc #ad{display:none}#ust{align-items:start}#hud #mik{min-height:54px;font-size:17px}#gorev{font-size:15px;padding:7px 12px}}

@@ -183,7 +183,11 @@ sola kaysınlar|? git sol
 askerler dursun|hepsi bekle
 sağdan hücum|? saldir sag
 soldan hücum edin|? saldir sol
-okçulara hücum|? saldir`.split('\n');
+okçulara hücum|? saldir
+hücum borusu çal| boru
+hücum borusunu çalın| boru
+hücum marşı çal| mars
+savaş müziği çal| mars`.split('\n');
 let y=0;for(const b of B){const[s,e]=b.split('|'),r=X.coz(s),g=r.soru?'S '+r.soru:r.red?'R':r.emir.map(o=>[o.ayni?'?':o.u.join(),o.act,o.yer].filter((v,i)=>v||!i).join(' ')).join(';');if(g!=e||r.guven<.72){y++;console.log('X',s,'| bek:',e,'| çık:',g,r.guven.toFixed(2),JSON.stringify(r.emir))}}// borazancı Çağrı: ad | kalan emir (YOK: ad değil, - : yalnız adı söylendi)
 const C=`Çağrı|-
 Çağrı!|-

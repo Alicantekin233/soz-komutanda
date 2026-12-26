@@ -20,7 +20,7 @@ const SesTonu=(()=>{let akis=null,ac=null,taban=null,seviye=0,oto=[];
  let pay=1,payT=0,isl=null,vad=null,sira=0,kapali=true,acma=null;
  function sozBitti(){const v=vad,k=v.k,ses=v.ses;v.k=null;v.er=0;v.ust=v.ses=v.sus=v.top=0;v.cb.bitti(ses<EN_AZ?null:{pcm:birlestir(k),sr:ac.sampleRate,t0:v.t0,t1:performance.now()})}
  function vadIsle(b,r){const v=vad,d=b.length/ac.sampleRate,z=v.zemin,g=z.length*d<.5?.002:z.slice().sort((x,y)=>x-y)[z.length*.15|0];
-  if(!v.k){v.on.push(b);while(v.on.length*d>ON+d)v.on.shift();v.ust=r>Math.max(.007,g*3)*(performance.now()<payT?2:pay)?v.ust+d:Math.max(0,v.ust-d);
+  if(!v.k){v.on.push(b);while(v.on.length*d>ON+d)v.on.shift();v.ust=r>Math.max(.007,g*3)*Math.max(performance.now()<payT?2:pay,typeof Muzik!='undefined'&&Muzik.gur?1.7:1)?v.ust+d:Math.max(0,v.ust-d);
    if(v.ust>=BASLA){v.k=v.on;v.on=[];v.ses=v.ust;v.sus=0;v.t0=performance.now()-v.ust*1000;v.top=v.k.length*d;v.cb.basladi()}else{z.push(r);while(z.length*d>6)z.shift()}return}
   v.k.push(b);v.top+=d;v.sev.push(r);if(r>Math.max(.005,g*1.8)){v.ses+=d;v.sus=0;if(v.er){v.er=0;v.cb.surdu?.()}}else v.sus+=d;
   // kısa duraksamada ses hemen yollanır; komutan sürdürürse o istek bırakılır, bitirdiyse cevap çoktan yoldadır
