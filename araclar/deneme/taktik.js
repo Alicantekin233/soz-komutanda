@@ -1,8 +1,8 @@
 // Taktikleri savaş savaş kıyaslar: node araclar/deneme/taktik.js 10 0,1,2 cephe gizli (sayı: tekrar, '-': bütün savaşlar). Çıkan: kazanma yüzdesi (süre)
 const fs=require('fs'),vm=require('vm'),J=__dirname+'/../../js/';vm.runInThisContext(['sim','emir','veri'].map(f=>fs.readFileSync(J+f+'.js','utf8')).join('\n')+';globalThis.X={dunya,step,uygula,coz,LV,guc,canli}');
 const ORD=[[3,2,2,1],[3,2,2,1],[4,2,2,1],[4,2,2,1],[4,3,2,1],[4,3,2,1],[5,3,2,1],[5,3,2,1],[5,3,3,1],[5,3,3,1],[5,4,3,1],[6,4,3,1]];
-const ordu=l=>ORD[l].flatMap((k,i)=>i==3&&X.LV[l].topsuz?[]:Array.from({length:k},(_,q)=>({id:i*10+q,tip:['piyade','okcu','suvari','topcu'][i],n:[95,90,72,20][i],tal:1+l*.025,ad:'x'})));
-const P={hic:[],cephe:[[0,'herkes saldırsın']],
+const ordu=l=>ORD[l].flatMap((k,i)=>i==3&&!X.LV[l].barut?[]:Array.from({length:k},(_,q)=>({id:i*10+q,tip:['piyade','okcu','suvari','topcu'][i],n:[95,90,72,20][i],tal:1+l*.025,ad:'x'})));
+const P={hic:[],ikisoz:[[0,'okçular ateş etsin'],[25,'herkes saldırsın']],ikikanat:[[0,'okçular ateş etsin'],[20,'süvariler sağdan dolanıp arkadan vursun'],[35,'piyadeler saldırsın']],cephe:[[0,'herkes saldırsın']],
 klasik:[[0,'okçular ateş etsin. topçular ateş etsin. piyadeler düşman yaklaşınca saldırsın. süvariler 12 saniye sonra sağdan düşmanın arkasına dolansın']],
 kademe:[[0,'topçular ileri gitsin. okçular 30 saniye sonra ileri gitsin. piyadeler 60 saniye sonra saldırsın. süvariler 70 saniye sonra soldan düşmanın arkasına dolansın'],[20,'uçak bomba bıraksın']],
 kiskirt:[[0,'piyadeler kazık çakın. okçular ateş etsin'],[3,'düşmana meydan okuyun'],[13,'düşmanla alay edin'],[23,'düşmanı kışkırtın'],[33,'düşmana meydan okuyun'],[43,'düşmana meydan okuyun'],[50,'süvariler çarpışma başlayınca sağdan arkaya dolansın'],[53,'düşmana meydan okuyun'],[80,'piyadeler saldırsın']],

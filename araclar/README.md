@@ -26,7 +26,7 @@ Python denemeleri playwright ister, görüntüler `cikti/` klasörüne yazılır
 - `python3 araclar/deneme/kamera.py 0`: kamera sözlerini sırayla dener.
 - `python3 araclar/deneme/rastgele.py "(0,3,6)"`: bölümleri rastgele emirlerle oynatır, `hata set()` yazmalı.
 - `python3 araclar/deneme/ses_kaydi.py`: oyunun seslerini kaydeder.
-- `node araclar/deneme/taktik.js 10 - hic cephe gizli`: taktiklerin savaş savaş kazanma yüzdesi. Hiç emir vermeyen kazanmamalı, tek taktik her savaşı almamalı.
+- `node araclar/deneme/taktik.js 10 - hic cephe gizli`: taktiklerin savaş savaş kazanma yüzdesi. Hiç emir vermeyen kazanmamalı, tek taktik her savaşı almamalı, `ikisoz` (okçular ateş, sonra herkes saldırsın) çoğu savaşı kaybetmeli.
 - `node araclar/deneme/duyma.js`: bozuk duyulmuş 200 emirde doğru anlama sayısı.
 - `node araclar/deneme/kamera_soz.js`: kamera sözlerinin çözümü.
 - `python3 araclar/deneme/sozluk.py`: `js/sozluk.js` dosyasını yeniler.
