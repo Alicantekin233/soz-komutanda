@@ -19,6 +19,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Mikrofon bir dokunuşla açılır, susturulana kadar dinler; basılı tutmak gerekmez. Söz bitince kendiliğinden gönderilir. Zaman yalnız konuşurken ağırlaşır. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
 - Emir kesindir ve hemen uygulanır. "Ateş" ateş, "dur" dur demektir; asker itiraz etmez, geciktirmez.
 - Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
+- Askerler ve subaylar sesli cevap verir, komutan konuşmaya başlayınca susar. Yeni replik eklenince ses paketi yeniden üretilir (`araclar/ses/konusma.py`).
 - Anlaşılmayan söz için "anlamadım", çağa aykırı istek için "kabul edilemez" yanıtı verilir. Düşman konuşması yalnız yazıyla.
 - Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner.
 - Hücumda asker uzun ve değişik tonlarda "Hücuuum" diye bağırır. "Allah Allah" nidası kullanılmaz.
@@ -30,7 +31,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - `js/emir.js` Türkçe emir çözücü, birlik adı (`birlikBul`), yanlış duyulan sözü onarma (`onar`), kamera sözü (`kameraSoz`); `js/sozluk.js` onarma sözlüğü (elle değiştirme, `araclar/deneme/sozluk.py` üretir)
 - `js/sim.js` savaş motoru, `js/veri.js` savaşlar ve replikler, `js/oyun.js` ekranlar ve akış (`emirVer`)
 - `js/sahne3d.js` sahne, kamera, efekt; `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri
-- `js/ses.js` mikrofon, `js/muzik.js` oyun sesleri
+- `js/ses.js` mikrofon, `js/muzik.js` oyun sesleri, `js/konusma.js` askerlerin sesli cevapları (`js/konusma-veri.js` üretilir, elle değiştirme)
 - `sunucu/` konuşmayı yazıya ve emre çeviren Cloudflare servisi (`sunucu/README.md`)
 - `araclar/ses`, `araclar/model` ses ve asker dosyalarını üretir; `araclar/deneme` deneme araçları (`araclar/README.md`)
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript. three.js `lib/` içinde.

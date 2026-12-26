@@ -13,7 +13,7 @@ const HAVA={acik:{g:200,ad:'açık hava'},sis:{g:34,ad:'sis'},gece:{g:30,ad:'gec
 const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 let RND=Math.random;const zar=()=>RND();
 function tohum(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,h|1);h^=h+Math.imul(h^h>>>7,h|61);return((h^h>>>14)>>>0)/4294967296}}
-const TEMPO=.5,YIP=.62,OKY=.74; // yıpranma payları: savaş uzun sürsün diye darbeler hafif // savaş saati, gerçek saatin yarısı hızında akar
+const TEMPO=.85,YIP=.62,OKY=.74; // yıpranma payları: savaş uzun sürsün diye darbeler hafif // TEMPO: savaş saatinin gerçek saate oranı, oyunun hızı buradan ayarlanır
 let UID=1;
 const tt=u=>u.atsiz?'piyade':u.type;
 function birim(side,type,n,x,y,skill=1){return{id:UID++,side,type,n,n0:n,x,y,px:x,py:y,hx:x,hy:y,face:side?Math.PI/2:-Math.PI/2,mor:70,fat:0,skill,o:{k:'hold'},q:[],mom:0,amm:type=='topcu'?75:95,kill:0,gor:-99,tah:.75+zar()*.5,form:'hat',dur:'ayakta',atis:'serbest'}}

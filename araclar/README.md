@@ -13,6 +13,7 @@ export OYUN_0AD=$PWD
 ## Ses (`araclar/ses` içinde)
 - `python3 paket.py`: `ses/*.mp3` dosyalarını ve `js/muzik.js` içindeki dizini yeniler. Gerekenler: ffmpeg, numpy, scipy, soundfile.
 - `ham/`: hazır haykırışlar. `kukre.py` ve `tek.py` kükremeyi, `hucum_b.py` "Hücuuum" seslerini üretir. Bunlar için ek olarak pyworld, onnxruntime ve `tts/fahrettin/`, `tts/fettah/` altına açılmış Piper Türkçe sesleri gerekir (sherpa-onnx `tts-models` sayfası, `vits-piper-tr_TR-...-medium`).
+- `python3 konusma.py`: askerlerin sesli cevaplarını (`ses/konus.bin`, `js/konusma-veri.js`) baştan üretir. Gerekenler: piper-tts, pyworld, scipy, ffmpeg ve `tts/` altındaki sesler. `js/veri.js` içine replik ekleyince yeniden çalıştır; kaydı olmayan söz telefonun kendi sesiyle okunur.
 - `dinle.py`: üretilen sesin anlaşılıp anlaşılmadığına bakar (sherpa-onnx whisper-base).
 
 ## Asker modelleri (`araclar/model` içinde)
