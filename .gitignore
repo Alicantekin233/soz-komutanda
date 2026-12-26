@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+cikti/
+.wrangler/
+.env*
+.dev.vars*
+*.pkl
+gecici.wav
+araclar/ses/tts/
+araclar/ses/sherpa-*/
+araclar/ses/dizin.json
+araclar/model/src/
+araclar/model/lod_*.json
+araclar/model/atlas.png

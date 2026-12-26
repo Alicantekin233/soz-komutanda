@@ -1,0 +1,25 @@
+name: Konuşma servisini yayınla
+# main dalında sunucu/ değişince çalışır. Gizli anahtarlar girilmemişse yayını atlar.
+on:
+  push:
+    branches: [main]
+    paths: ['sunucu/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  yayin:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VAR: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v6
+      - if: env.VAR != 'true'
+        run: echo "::notice::Cloudflare anahtarları girilmemiş, servis yayınlanmadı. sunucu/README.md dosyasına bak."
+      - if: env.VAR == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: sunucu

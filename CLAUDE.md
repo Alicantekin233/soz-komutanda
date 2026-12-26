@@ -1,0 +1,41 @@
+# Söz Komutanda: çalışma kuralları
+
+Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, kendi Claude'uyla geliştiriyor. Yanıtlar Türkçe, kısa ve sade olsun; ekip telefondan da okuyor.
+
+## Birlikte çalışma
+- İşe başlarken `git pull` ile son sürümü al.
+- `main` dalına doğrudan yazma: her birleştirme canlı oyuna hemen yansır. Yeni dal aç (`komut-...`, `harita-...`, `ses-...`), bitince birleştirme isteği (pull request) aç, ne değiştiğini iki üç cümleyle yaz. Diğer kişi bakınca birleştirilir.
+- Dallar küçük ve kısa ömürlü olsun. `js/sahne3d.js` ve `js/oyun.js` satırları çok uzun; aynı anda iki kişi değiştirirse çakışır. Kimin hangi dosyada çalıştığını konuşun.
+- Kişisel tercihleri bu dosyaya yazma, burası ortak kurallar için.
+- Depo herkese açık: şifre, anahtar, kişisel bilgi koyma.
+
+## Oyunun değişmez istekleri
+- Tek kişilik. Elle yönlendirme yok; oyuncu yalnız sözle komuta eder. Taktik kazandırır, kuvvetler birbirine yakındır.
+- Bas konuş, bırakınca gönderilir. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
+- Emir kesindir ve hemen uygulanır. "Ateş" ateş, "dur" dur demektir; asker itiraz etmez, geciktirmez.
+- Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
+- Anlaşılmayan söz için "anlamadım", çağa aykırı istek için "kabul edilemez" yanıtı verilir. Düşman konuşması yalnız yazıyla.
+- Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner.
+- Hücumda asker uzun ve değişik tonlarda "Hücuuum" diye bağırır. "Allah Allah" nidası kullanılmaz.
+- Görüntü gerçekçi olur, oyuncak gibi durmaz. Sis hiç yok; gece, gündüz, yağmur, kar olabilir.
+- Çoğunlukla roket öncesi çağlar, ileride Birinci Dünya Savaşı. Osmanlı temelli değil.
+- Telefonda çalışmalı.
+
+## Dosyalar
+- `js/emir.js` Türkçe emir çözücü, birlik adı (`birlikBul`), yanlış duyulan sözü onarma (`onar`), kamera sözü (`kameraSoz`); `js/sozluk.js` onarma sözlüğü (elle değiştirme, `araclar/deneme/sozluk.py` üretir)
+- `js/sim.js` savaş motoru, `js/veri.js` savaşlar ve replikler, `js/oyun.js` ekranlar ve akış (`emirVer`)
+- `js/sahne3d.js` sahne, kamera, efekt; `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri
+- `js/ses.js` mikrofon, `js/muzik.js` oyun sesleri
+- `sunucu/` konuşmayı yazıya ve emre çeviren Cloudflare servisi (`sunucu/README.md`)
+- `araclar/ses`, `araclar/model` ses ve asker dosyalarını üretir; `araclar/deneme` deneme araçları (`araclar/README.md`)
+- Kurulum ya da derleme adımı yok, düz HTML ve JavaScript. three.js `lib/` içinde.
+- Klasik betikler aynı genel alanı paylaşır; `sahne3d`, `asker`, `doga`, `son` modüldür.
+
+## Birleştirmeden önce
+1. `node test/emir.test.js` ve `node test/birlik.test.js` sorunsuz bitmeli. Yeni söz eklediysen sınava da ekle.
+2. `sim.js` değiştiyse `node test/denge.js 20` ile dengeye bak.
+3. Görüntü ya da akış değiştiyse `araclar/deneme` ile tarayıcıda dene.
+4. JavaScript ya da veri değiştiyse önbellek sürümünü artır, yoksa telefonlar eskisini gösterir: `index.html` ve `js/*.js` içindeki `?v=17` sayısını her yerde aynı anda bir artır. Çakışırsa büyük olanın bir fazlasını yaz.
+5. Yeni ses, model ya da doku eklersen kaynağını ve lisansını README'ye yaz. 0 A.D. dosyaları CC BY-SA 3.0'dır.
+
+Yayın GitHub Pages üzerinden kendiliğinden olur, bir iki dakika sürer.

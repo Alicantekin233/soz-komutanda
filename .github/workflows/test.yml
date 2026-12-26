@@ -1,0 +1,14 @@
+name: Sınavlar
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: for f in js/*.js; do case $f in js/sahne3d.js|js/doga.js|js/son.js|js/asker.js) cp $f /tmp/m.mjs; node --check /tmp/m.mjs;; *) node --check $f;; esac || exit 1; done
+      - run: node test/emir.test.js
+      - run: node test/birlik.test.js

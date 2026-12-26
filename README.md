@@ -11,7 +11,9 @@ Tuşu basılı tut, emrini söyle, bırak. Ne dediğin kadar nasıl dediğin de 
 - `js/muzik.js`: kodla üretilen sesler
 - `js/sahne3d.js`: three.js ile 3 boyutlu sahne (`lib/` içinde, MIT)
 - `js/oyun.js`: ekranlar ve oyun akışı
-- Ses ve anlama servisi Cloudflare üzerinde `soz-komutanda-ses` adıyla çalışır, güncel kodu oradadır
+- `sunucu/`: sesi yazıya ve emre çeviren Cloudflare servisi
+- `araclar/`: ses, model ve sözlük üretimi ile deneme araçları
+- Geliştirme kuralları: `CLAUDE.md`
 - `test/`: `node test/emir.test.js` emir sınavı, `node test/denge.js 20` savaş dengesi
 
 ## Görsel kaynaklar
@@ -20,7 +22,8 @@ Tuşu basılı tut, emrini söyle, bırak. Ne dediğin kadar nasıl dediğin de 
 
 ## Ses kaynakları
 - `ses/efekt.mp3`, `ses/ortam.mp3`, `ses/davul.mp3`: 0 A.D. oyununun ses kayıtları, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Kesildi, seviyeleri eşitlendi ve birleştirildi; bu dosyalar da aynı lisansla paylaşılır.
-- `ses/nida.mp3`: 0 A.D. insan sesi kayıtlarından kurulmuş kalabalık kükremesi, CC BY-SA 3.0.
+- `ses/nida.mp3`: 0 A.D. insan sesi kayıtlarından kurulmuş kalabalık kükremesi, CC BY-SA 3.0. “Hücum” haykırışları Piper Türkçe seslerinden (fahrettin ve fettah, veri kümesi CC0) üretildi.
+- `araclar/ses/ham/`: aynı kaynaklardan ara kayıtlar, aynı lisans.
 
 ## Asker modelleri
 - `model/asker.bin`, `model/asker-*.webp`: 0 A.D. oyununun insan, at, fil, zırh ve silah modelleri ile hareketleri, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Birleştirildi, sadeleştirildi, tek doku atlasına toplandı; bu dosyalar da aynı lisansla paylaşılır. Tüfek, şako ve miğferler bu projede çizildi.

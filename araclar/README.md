@@ -1,0 +1,29 @@
+# Araçlar
+
+Oyunu çalıştırmak için gerekmez; ses, asker ve sözlük dosyalarını yeniden üretmek ve denemek içindir.
+
+Ses ve model için 0 A.D. deposu gerekir (yalnız ses klasörü açılır, modeller git geçmişinden okunur):
+
+```
+git clone --depth 1 --filter=blob:none --sparse https://github.com/0ad/0ad
+cd 0ad && git sparse-checkout set binaries/data/mods/public/audio
+export OYUN_0AD=$PWD
+```
+
+## Ses (`araclar/ses` içinde)
+- `python3 paket.py`: `ses/*.mp3` dosyalarını ve `js/muzik.js` içindeki dizini yeniler. Gerekenler: ffmpeg, numpy, scipy, soundfile.
+- `ham/`: hazır haykırışlar. `kukre.py` ve `tek.py` kükremeyi, `hucum_b.py` "Hücuuum" seslerini üretir. Bunlar için ek olarak pyworld, onnxruntime ve `tts/fahrettin/`, `tts/fettah/` altına açılmış Piper Türkçe sesleri gerekir (sherpa-onnx `tts-models` sayfası, `vits-piper-tr_TR-...-medium`).
+- `dinle.py`: üretilen sesin anlaşılıp anlaşılmadığına bakar (sherpa-onnx whisper-base).
+
+## Asker modelleri (`araclar/model` içinde)
+`npm ci`, sonra `python3 pisir.py && python3 yaz.py`: `model/` klasörünü yeniler. Gerekenler: numpy, lxml, Pillow.
+
+## Denemeler (proje kökünden)
+Python denemeleri playwright ister, görüntüler `cikti/` klasörüne yazılır.
+- `python3 araclar/deneme/kare.py 0 20 "herkes hücum" "1,3" ad`: savaş 0'da 20 saniye geçirir, emri verir, 1. ve 3. saniyede görüntü alır. Sona `m` eklenirse telefon ekranı.
+- `python3 araclar/deneme/kamera.py 0`: kamera sözlerini sırayla dener.
+- `python3 araclar/deneme/rastgele.py "(0,3,6)"`: bölümleri rastgele emirlerle oynatır, `hata set()` yazmalı.
+- `python3 araclar/deneme/ses_kaydi.py`: oyunun seslerini kaydeder.
+- `node araclar/deneme/duyma.js`: bozuk duyulmuş 200 emirde doğru anlama sayısı.
+- `node araclar/deneme/kamera_soz.js`: kamera sözlerinin çözümü.
+- `python3 araclar/deneme/sozluk.py`: `js/sozluk.js` dosyasını yeniler.
