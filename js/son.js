@@ -1,0 +1,53 @@
+// Son görüntü katmanı: ortam gölgesi, ekran uzayı yansıması, kamera hareket bulanıklığı, ışık taşması, ACES film tonu.
+import * as THREE from '../lib/three.module.min.js';
+const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V2=THREE.Vector2,M4=THREE.Matrix4;
+const VS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const ORT=`varying vec2 u;uniform sampler2D tS,tD,tA,tB;uniform mat4 iP,P;uniform vec2 px;
+vec3 goz(vec2 q){vec4 a=iP*vec4(q*2.-1.,texture2D(tD,q).r*2.-1.,1.);return a.xyz/a.w;}
+float gur(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}`;
+const mat=(fs,un,o={})=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:fs,uniforms:un,depthTest:false,depthWrite:false,toneMapped:false,...o});
+export class Son{
+ constructor(ren){this.ren=ren;const gl=ren.getContext();this.var=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));this.kal=2;this.n=0;this.on=null;
+  this.kam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.kare=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);this.kare.frustumCulled=false;this.sah=new THREE.Scene();this.sah.add(this.kare);
+  const rt=(o={})=>new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,depthBuffer:false,generateMipmaps:false,...o});
+  const dt=new THREE.DepthTexture(4,4);dt.type=THREE.UnsignedIntType;dt.minFilter=dt.magFilter=THREE.NearestFilter;
+  this.S=rt({samples:MOB?2:4,depthBuffer:true,depthTexture:dt});this.A=rt({type:THREE.UnsignedByteType});this.B=[0,1,2,3,4].map(()=>rt());this.Y=[0,1,2,3].map(()=>rt());
+  const v=x=>({value:x}),T=()=>({tS:v(this.S.texture),tD:v(dt),tA:v(this.A.texture),tB:v(this.Y[0].texture),iP:v(new M4()),P:v(new M4()),px:v(new V2())});
+  // ortam gölgesi: her noktanın çevresi ne kadar kapalı
+  this.mA=mat(ORT+`uniform float N;void main(){float d=texture2D(tD,u).r;if(d>=.99999){gl_FragColor=vec4(1.);return;}vec3 p=goz(u);
+   vec3 r=goz(u+vec2(px.x,0.))-p,l=p-goz(u-vec2(px.x,0.)),t=goz(u+vec2(0.,px.y))-p,b=p-goz(u-vec2(0.,px.y));vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(t.z)<abs(b.z)?t:b));
+   float R=1.7,sr=min(.12,R*P[1][1]*.5/-p.z),a=gur(gl_FragCoord.xy)*6.283,o=0.;for(float i=0.;i<16.;i++){if(i>=N)break;float k=(i+.5)/N,w=a+i*2.39996;vec2 q=u+vec2(cos(w)*P[0][0]/P[1][1],sin(w))*sr*sqrt(k);vec3 v=goz(q)-p;float L=dot(v,v);o+=max(0.,dot(n,v)-.03+p.z*.0006)/(L+.12)*step(L,R*R*2.2);}
+   gl_FragColor=vec4(clamp(1.-o*1.4/N*smoothstep(190.,110.,-p.z),0.,1.));}`,{...T(),N:v(MOB?8:14)});
+  // ışık taşması: yalnızca gerçekten parlak yerler
+  this.mE=mat(`varying vec2 u;uniform sampler2D tS;uniform vec2 px;vec3 al(vec2 q){vec3 c=min(texture2D(tS,q).rgb,vec3(24.));float m=max(c.r,max(c.g,c.b));return c*max(0.,m-1.25)/max(m,.001)/(1.+m*.12);}void main(){gl_FragColor=vec4((al(u+px*vec2(1.,1.))+al(u+px*vec2(-1.,1.))+al(u+px*vec2(1.,-1.))+al(u-px))*.25,1.);}`,{tS:v(this.S.texture),px:v(new V2())});
+  this.mK=mat(`varying vec2 u;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(t,u).rgb*4.;c+=texture2D(t,u+px).rgb+texture2D(t,u-px).rgb+texture2D(t,u+px*vec2(1.,-1.)).rgb+texture2D(t,u+px*vec2(-1.,1.)).rgb;gl_FragColor=vec4(c/8.,1.);}`,{t:v(null),px:v(new V2())});
+  this.mY=mat(`varying vec2 u;uniform sampler2D t,b;uniform vec2 px;uniform float g;void main(){vec3 c=vec3(0.);for(float y=-1.;y<2.;y++)for(float x=-1.;x<2.;x++)c+=texture2D(t,u+px*vec2(x,y)).rgb*(2.-abs(x))*(2.-abs(y));gl_FragColor=vec4(texture2D(b,u).rgb+c/16.*g,1.);}`,{t:v(null),b:v(null),px:v(new V2()),g:v(.85)});
+  this.mS=mat(ORT+`uniform mat4 iV,Vw,eVP;uniform vec2 ap;uniform float uT,kal,gece,hiz;
+   float h2(vec2 p){p=fract(p*vec2(.1031,.103));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+   void main(){vec4 s=texture2D(tS,u);vec3 c=s.rgb;float d=texture2D(tD,u).r;vec3 p=goz(u);vec4 w=iV*vec4(p,1.);
+   if(hiz>0.&&d<.99999){vec4 e=eVP*w;vec2 v=(u-(e.xy/e.w*.5+.5))*hiz;float l=length(v);v*=min(1.,.022/max(l,1e-5));if(l>.0012){float g=gur(gl_FragCoord.xy)-.5;c=vec3(0.);for(float i=0.;i<7.;i++)c+=min(texture2D(tS,u+v*((i+g)/6.-.5)).rgb,vec3(8.));c/=7.;}}
+   if(d<.99999){float a=0.,k=0.;for(float y=-1.5;y<2.;y++)for(float x=-1.5;x<2.;x++){vec2 q=u+ap*vec2(x,y);float z=goz(q).z,g=exp(-abs(z-p.z)*1.6)+1e-4;a+=texture2D(tA,q).r*g;k+=g;}a/=k;c*=mix(vec3(1.),vec3(a*.92+.08,a*.95+.05,a),.85);}
+   float yn=1.-s.a;if(kal>1.5&&yn>.05&&d<.99999){vec2 q=w.xz;float e=.15,hh=vn(q*vec2(.7,1.4)+uT*.6);vec3 n=normalize(vec3((hh-vn((q+vec2(e,0.))*vec2(.7,1.4)+uT*.6))*.28,1.,(hh-vn((q+vec2(0.,e))*vec2(.7,1.4)+uT*.6))*.28));
+    vec3 nv=normalize((Vw*vec4(n,0.)).xyz),g=normalize(p),r=reflect(g,nv);float F=.12+.88*pow(1.-max(0.,dot(nv,-g)),3.),t=.35+gur(gl_FragCoord.xy)*.08,on=0.;vec2 iz=vec2(0.);float bul=0.;
+    for(float i=0.;i<22.;i++){vec3 a=p+r*t;vec4 b=P*vec4(a,1.);iz=b.xy/b.w*.5+.5;if(iz.x<0.||iz.x>1.||iz.y<0.||iz.y>1.||b.w<=0.)break;float f=goz(iz).z-a.z;if(f>0.&&f<(t-on)*1.6+.5){float x=on,y=t;for(int j=0;j<4;j++){float m=(x+y)*.5;vec3 a2=p+r*m;vec4 b2=P*vec4(a2,1.);vec2 z=b2.xy/b2.w*.5+.5;if(goz(z).z>a2.z){y=m;iz=z;}else x=m;}bul=1.;break;}on=t;t*=1.24;}
+    if(bul>0.){vec2 k=smoothstep(vec2(0.),vec2(.08),iz)*smoothstep(vec2(0.),vec2(.08),1.-iz);c=mix(c,min(texture2D(tS,iz).rgb,vec3(4.)),clamp(F*1.5,0.,.8)*yn*k.x*k.y);}}
+   c+=texture2D(tB,u).rgb*.16;
+   float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,gece>.5?.9:1.06);vec2 m=u-.5;c*=1.-dot(m,m)*.42;gl_FragColor=vec4(max(c,0.),1.);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+   gl_FragColor.rgb+=(gur(gl_FragCoord.xy+uT*7.)-.5)/180.;}`,{...T(),iV:v(new M4()),Vw:v(new M4()),eVP:v(new M4()),ap:v(new V2()),uT:v(0),kal:v(2),gece:v(0),hiz:v(0)},{toneMapped:true})}
+ boyut(){const b=this.ren.getDrawingBufferSize(new V2()),w=b.x,h=b.y;if(this.w==w&&this.h==h)return;this.w=w;this.h=h;const k=(n)=>[Math.max(2,Math.round(w/n)),Math.max(2,Math.round(h/n))];this.S.setSize(w,h);this.A.setSize(...k(2));this.B.forEach((t,i)=>t.setSize(...k(4<<i)));this.Y.forEach((t,i)=>t.setSize(...k(4<<i)));this.on=null}
+ ciz(m,h){this.kare.material=m;this.ren.setRenderTarget(h);this.ren.render(this.sah,this.kam)}
+ // ilk karelerde sonuç okunur: cihaz bu yolu çizemiyorsa sade yola dönülür
+ bak(){const gl=this.ren.getContext(),a=new Uint8Array(4);let t=0;for(let i=1;i<6;i++)for(let j=1;j<4;j++){gl.readPixels(gl.drawingBufferWidth*i/6|0,gl.drawingBufferHeight*j/4|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);t+=a[0]+a[1]+a[2]}if(t<12){this.var=false;console.info('son katman kapalı')}}
+ render(sc,cam,{uT=0,dt=.016,gece=false}={}){const R=this.ren;if(!this.var||!this.kal){R.setRenderTarget(null);R.render(sc,cam);return}this.boyut();R.setRenderTarget(this.S);R.render(sc,cam);const oto=R.shadowMap.enabled;
+  const vp=new M4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);for(const m of[this.mA,this.mS]){const q=m.uniforms;q.P.value.copy(cam.projectionMatrix);q.iP.value.copy(cam.projectionMatrixInverse);q.px.value.set(1/this.w,1/this.h)}
+  this.ciz(this.mA,this.A);this.mE.uniforms.px.value.set(1/this.w,1/this.h);this.ciz(this.mE,this.B[0]);
+  for(let i=1;i<5;i++){const a=this.B[i-1];this.mK.uniforms.t.value=a.texture;this.mK.uniforms.px.value.set(1/a.width,1/a.height);this.ciz(this.mK,this.B[i])}
+  for(let i=3;i>=0;i--){const a=i==3?this.B[4]:this.Y[i+1],q=this.mY.uniforms;q.t.value=a.texture;q.b.value=this.B[i].texture;q.px.value.set(1/a.width,1/a.height);this.ciz(this.mY,this.Y[i])}
+  const q=this.mS.uniforms;q.iV.value.copy(cam.matrixWorld);q.Vw.value.copy(cam.matrixWorldInverse);q.hiz.value=this.on&&this.kal>1?Math.min(1.4,.012/Math.max(.004,dt)):0;q.eVP.value.copy(this.on||vp);q.ap.value.set(1/this.A.width,1/this.A.height);q.uT.value=uT%1000;q.kal.value=this.kal;q.gece.value=gece?1:0;this.ciz(this.mS,null);this.on=vp;if(++this.n==4||this.n==40)this.bak()}
+}
+// Ekranda istenen rengi ACES'ten önceki parlaklığa çevirir (gökyüzü tonu bozulmasın diye)
+const mm=(m,c)=>[0,1,2].map(i=>m[i*3]*c[0]+m[i*3+1]*c[1]+m[i*3+2]*c[2]);
+const aces=(c,e)=>{let v=mm([.59719,.35458,.04823,.076,.90834,.01566,.0284,.13383,.83777],c.map(x=>x*e/.6)).map(x=>(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081));return mm([1.60475,-.53108,-.07367,-.10208,1.10813,-.00605,-.00327,-.07276,1.07602],v)};
+export const acesTers=(k,e)=>{const h=[k.r,k.g,k.b].map(x=>Math.min(.93,Math.max(.002,x)));let x=[...h];for(let i=0;i<90;i++){const o=aces(x,e);x=x.map((v,j)=>Math.min(6,Math.max(.0004,v*Math.pow(h[j]/Math.max(.0015,o[j]),.6))))}return new THREE.Color(...x)};
