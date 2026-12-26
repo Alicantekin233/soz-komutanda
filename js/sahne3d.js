@@ -1,5 +1,5 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU}from'./doga.js?v=11';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU}from'./doga.js?v=12';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -229,7 +229,7 @@ function ayarla(ham){if(ham>.3||ham<=0)return;top_dt+=ham;if(++say<50)return;con
 function kare(w,dt,mod,ham){if(!w)return;if(dunyaL!==w)yukle(w);uT.value+=dt;guncelle(dt);ayarla(ham||dt);if(++kr%(MOB?3:2)==0)ren.shadowMap.needsUpdate=true;
  cizBirlik(w,dt,mod=='plan'||mod=='giris'||mod=='gosteri');efekt(w,dt);halka(w,dt);kamera(w,dt,mod);ren.render(sc,cam)}
 const pv=new V();
-window.Sahne={bagirti(v){bagirti=Math.max(bagirti,Math.min(1,v))},kenar(u,a,s=0){ustB=u;altB=Math.min(a,H*.62);sagB=s},kur,boyut,kare,girdi,otoKamera(){KAM.oto=true},get oto(){return KAM.oto},sesBagla(f){sesF=f},sars(k){sars=Math.max(sars,k)},yukle,
+window.Sahne={bagirti(v){bagirti=Math.max(bagirti,Math.min(1,v))},kenar(u,a,s=0){ustB=u;altB=Math.min(a,H*.62);sagB=s},kur,boyut,kare,girdi,otoKamera(){KAM.oto=true},get oto(){return KAM.oto},get uzaklik(){return KAM.d},sesBagla(f){sesF=f},sars(k){sars=Math.max(sars,k)},yukle,
  ekran(x,y,h=0){pv.set(x-50,gz(x-50,y-65)+h,y-65);const uz=pv.distanceTo(cam.position);pv.project(cam);return{x:(pv.x+1)/2*W,y:(1-pv.y)/2*H,z:pv.z,uz}},
  bagir(w,ids){for(const u of w.u)if(!u.side&&(!ids||ids.includes(u.id)))u._bag=uT.value+1.6},_:()=>({ren,sc,cam,KAM,figs,surular,cesetler,oklar})};
 hazirla().then(()=>window.SahneHazir=window.dispatchEvent(new Event('sahne-hazir')));

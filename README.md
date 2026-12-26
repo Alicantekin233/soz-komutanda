@@ -17,3 +17,7 @@ Tuşu basılı tut, emrini söyle, bırak. Ne dediğin kadar nasıl dediğin de 
 ## Görsel kaynaklar
 - Ağaç, ot, eğrelti, orman zemini ve çakıl: Poly Haven “Pine Forest” (CC0 1.0). Görüntü atlasları bu modellerden üretildi.
 - `zemin-ot`, `zemin-kuru`, `duman` dokuları: Babylon.js Assets (https://github.com/BabylonJS/Assets), CC BY 4.0. Boyutları ve sıkıştırmaları değiştirildi.
+
+## Ses kaynakları
+- `ses/efekt.mp3`, `ses/ortam.mp3`, `ses/davul.mp3`: 0 A.D. oyununun ses kayıtları, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Kesildi, seviyeleri eşitlendi ve birleştirildi; bu dosyalar da aynı lisansla paylaşılır.
+- `ses/nida.mp3`: Piper “fahrettin” Türkçe sesinden (CC0) üretilmiş kalabalık nidası.
