@@ -29,10 +29,10 @@ const SesTonu=(()=>{let akis=null,ac=null,taban=null,seviye=0,oto=[];
   if(!v.er&&v.sus>=ERKEN&&v.sus<SUS&&v.ses>=EN_AZ){v.er=1;v.cb.erken?.({pcm:birlestir(v.k),sr:ac.sampleRate})}
   if(v.sus>=SUS||v.top>=EN_COK){if(v.top>=EN_COK){const o=v.sev.sort((x,y)=>x-y)[v.sev.length*.3|0];v.zemin=Array(Math.ceil(3/d)).fill(o)}v.sev=[];sozBitti()}}
  const canli=()=>!!akis&&akis.getTracks()[0].readyState=='live'&&ac.state=='running';
- function kapat(){vad=null;akis?.getTracks().forEach(t=>t.stop());try{ac?.close()}catch(e){}akis=ac=null;seviye=0}
+ function kapat(){vad=null;akis?.getTracks().forEach(t=>t.stop());try{ac?.close()}catch(e){}akis=ac=null;seviye=0;window.SES_OTURUM?.(false)}
  async function ac_(){if(akis&&akis.getTracks()[0].readyState=='live'){if(ac.state!='running')await ac.resume();return}
   if(ac)try{ac.close()}catch(e){}
-  ac=new(window.AudioContext||window.webkitAudioContext)();const devam=ac.resume();akis=await navigator.mediaDevices.getUserMedia({audio:{...(window.MIK_ID?{deviceId:{ideal:window.MIK_ID}}:{}),autoGainControl:false,noiseSuppression:true,echoCancellation:true,channelCount:1}});await devam;
+  ac=new(window.AudioContext||window.webkitAudioContext)();const devam=ac.resume();window.SES_OTURUM?.(true);akis=await navigator.mediaDevices.getUserMedia({audio:{...(window.MIK_ID?{deviceId:{ideal:window.MIK_ID}}:{}),autoGainControl:false,noiseSuppression:true,echoCancellation:true,channelCount:1}});await devam;
   const kay=ac.createMediaStreamSource(akis);isl=ac.createScriptProcessor(2048,1,1);isl.onaudioprocess=e=>{const b=new Float32Array(e.inputBuffer.getChannelData(0));let s=0;for(const x of b)s+=x*x;seviye=Math.sqrt(s/b.length);if(vad)vadIsle(b,seviye)};kay.connect(isl);const sus=ac.createGain();sus.gain.value=0;isl.connect(sus);sus.connect(ac.destination)}
  const hazirla=()=>acma||(acma=ac_().finally(()=>{acma=null}));
  const birlestir=a=>{const r=new Float32Array(a.reduce((s,b)=>s+b.length,0));let i=0;for(const b of a){r.set(b,i);i+=b.length}return r};

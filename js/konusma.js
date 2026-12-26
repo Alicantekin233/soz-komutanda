@@ -12,7 +12,7 @@ const Konusma=(()=>{let buf=null,yuk=null,kuy=[],simdi=null,no=0,acik=true;const
  const YEDEK={Askerler:[['Demir',1],['Boran',1]],Demir:[['Boran',.95]],Boran:[['Demir',1.05]],Elif:[['Boran',1.04],['Demir',1.05]],'Kâzım Usta':[['Yaver Can',.93],['Demir',.93]],'Yaver Can':[],'Çağrı':[['Boran',1.05],['Demir',1.06]],'Gözcü':[['Boran',1],['Yaver Can',1]],'Pilot Sare':[]};
  const ONAY_=['emredersin komutanım','anlaşıldı'];
  function bul(ad,k,genel){const V=typeof KONUS=='undefined'?{}:KONUS,S=[[ad,1],...(YEDEK[ad]||[])];for(const q of genel?[k,...(Math.random()<.7?ONAY_:ONAY_.slice().reverse())]:[k])for(const[a,h]of S)if(V[a]?.[q])return[V[a][q],h,q];return null}
- function yukle(){if(buf||yuk)return yuk;return yuk=fetch(YOL).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{buf=b}).catch(()=>{}).finally(()=>{yuk=null})}
+ function yukle(){if(buf||yuk)return yuk;return yuk=(window.INDIR?INDIR(YOL,'ses').then(b=>b.arrayBuffer()):fetch(YOL).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})).then(b=>{buf=b}).catch(()=>{}).finally(()=>{yuk=null})}
  function bitti(n){if(n!=no)return;if(simdi)simdi.t1=performance.now();simdi=null;Muzik.konusuyor(false);typeof SesTonu!='undefined'&&SesTonu.pay(1);sirala()}
  async function sirala(){if(simdi)return;let z;while((z=kuy.shift())&&performance.now()-z.an>4500);if(!z)return;const n=++no;simdi={k:z.y[2],t0:performance.now(),t1:Infinity};son.push(simdi);if(son.length>6)son.shift();
   const y=z.y[0];SesTonu.pay(2);
