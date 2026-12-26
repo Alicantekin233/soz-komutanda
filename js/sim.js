@@ -92,6 +92,7 @@ function dusman(w,u){const L=w.L,ben=canli(w,0);if(!ben.length)return;const yaki
  if(cek&&u.rol!='pusu'){if(u.o.k=='attack'&&!u.mel)u.o={k:'hold'};return}
  if(u.rol=='pusu'){const i=L.orman.findIndex(c=>icinde(c,u,2));if(d<24||w.t>75||i>=0&&w.orm[i].s==1)u.o={k:'attack'};return}
  if(u.rol=='kanat'){if(!u.bas&&w.t>3){u.bas=1;const s=u.x>50?Math.max(97,u.x):Math.min(3,u.x);u.o={k:'flank',pts:[[s,70],[s,102]]}}else if(d<13)u.o={k:'attack'};return}
+ if(u.rol=='bekci'){if(d<24)u.o={k:'attack',id:yakin.id};else{u.o={k:'hold'};if(yakin)u.face=Math.atan2(yakin.y-u.y,yakin.x-u.x)}return}
  if(u.rol=='gec'){if(w.t>45||d<16)u.o={k:'attack'};return}
  if(u.rol=='karsi'){if(d<30||aktif)u.o={k:'attack'};return}
  if(u.rol=='yedek'){const c=w.u.find(o=>o.side&&o.type=='okcu'&&o.n>0&&!o.kac);if(d<20)u.o={k:'attack',id:yakin.id};else if(aktif&&w.t>14)u.o={k:'attack'};else if(c&&L.plan=='hat')u.o={k:'move',pts:[[c.x,c.y-6]]};return}
@@ -104,7 +105,7 @@ function dusman(w,u){const L=w.L,ben=canli(w,0);if(!ben.length)return;const yaki
 const DUVAR={al:.5,ver:1.35,bozan:12};
 function niyetOku(w){if(w.duvar){if(w.duvar.k>DUVAR.bozan||w.kizgin||w.t>w.duvar.t+110){w.duvar=null;w.okuSon=w.t;olay(w,'Gözcü','Safları bozuldu! Mızrak duvarı dağılıyor!','z')}return}
  if(!w.basla||w.kizgin||w.L.plan=='uyku'&&(!w.alarm||w.t-w.alarmT<25)||w.okuSon!=null&&w.t-w.okuSon<30)return;
- let at=0,top=0;for(const u of canli(w,0)){if(u.o.k=='flank'||u.o.k=='hide'||u.o.feint||u.yuro&&u.sessiz&&gizli(u)){w.dolanT=w.t;u.dolan=w.t}const p=tt(u);if(p!='piyade'&&p!='suvari')continue;top+=u.n;if(u.o.k=='attack')at+=u.n}
+ let at=0,top=0;for(const u of canli(w,0)){if(u.o.k=='flank'||u.o.k=='hide'||u.o.feint||u.yuro&&u.sessiz&&gizli(u)){w.dolanT=w.t;u.dolan=w.t;if(u.o.k=='flank'&&!w.kanatYon&&u.o.pts?.[0])w.kanatYon=u.o.pts[0][0]>50?'sag':'sol'}const p=tt(u);if(p!='piyade'&&p!='suvari')continue;top+=u.n;if(u.o.k=='attack')at+=u.n}
  if(!top||at<top*.8||w.dolanT!=null&&w.t-w.dolanT<60||guc(w,1)<guc(w,0)*.55){w.yuklen=0;return}
  if((w.yuklen=(w.yuklen||0)+.25)<1.5)return;w.duvar={t:w.t,k:0};w.yuklen=0;
  olay(w,'Gözcü','Niyetimizi okudular! Cephe mızrak duvarı, kanattan dolanalım!','k');
@@ -163,6 +164,8 @@ function step(w,dt){if(w.bitti)return;w.t+=dt;if(w.intikal>0)w.intikal-=dt;const
  if(!b)w.bitti='zafer';else if(w.L.amac=='dayan'&&w.t>w.L.sure&&a)w.bitti='zafer',w.dayandi=true;
  else if(!a){w.yokt=(w.yokt||0)+dt;if(w.yokt>7||!w.u.some(u=>!u.side&&u.kac&&u.n>0))w.bitti='yenilgi'}else w.yokt=0;
  if(!w.bitti&&w.t>(w.L.sure||470)){w.bitti=w.L.plan=='hat'&&guc(w,0)/w.guc0[0]>guc(w,1)/w.guc0[1]+.3?'zafer':'yenilgi';w.aksam=true}}
+// Düşman komutanı tanır: iki savaş üst üste aynı yandan dolanana karşı yedek mızrakçılar o yanı tutar.
+function bekciKur(w,yon){if(['uyku','kusatma'].includes(w.L.plan))return false;const l=w.u.filter(u=>u.side&&u.type=='piyade'),u=l.find(u=>u.rol=='yedek')||l[l.length-1];if(!u||l.length<2)return false;const yy=w.L.ey??30;u.rol='bekci';u.x=u.hx=u.px=yon=='sag'?94:6;u.y=u.hy=u.py=yy+8;u.o={k:'hold'};u.kazik=1;u.face=Math.PI/2;return true}
 // Sesle toparlama: dağılan ve sarsılan birlikler komutanın sesini duyunca döner. Dokunarak yapılamaz.
 function toparla(w,gur){const son=w.topT??-99;if(w.t-son<18)return{r:'erken',l:[]};const l=w.u.filter(u=>!u.side&&u.n>=4&&(u.kac&&!u.gitti||!u.kac&&u.mor<45)&&D(u,w.kom)<(gur?170:95)).sort((a,b)=>(b.kac?1:0)-(a.kac?1:0)||a.mor-b.mor).slice(0,gur?3:2);if(!l.length)return{r:'yok',l};w.topT=w.t;
  for(const u of l){if(u.kac){u.kac=false;u.n0=Math.max(u.n,u.n0*.75);u.o={k:'hold'};u.q=[];u.face=-Math.PI/2}u.mor=Math.max(u.mor,gur?62:52)}return{r:'dondu',l}}
