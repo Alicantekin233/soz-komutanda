@@ -9,7 +9,7 @@ const Konusma=(()=>{let buf=null,yuk=null,kuy=[],simdi=null,no=0,acik=true;const
   for(const[r,y]of KISA)if(r.test(t)){t=t.replace(r,y);break}
   if(t==t.toLocaleUpperCase('tr'))t=t.toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'));return{t,f:f?1:0,k:(f?'~':'')+t.toLocaleLowerCase('tr').replace(/[^a-zçğıöşüâîû0-9 ]/g,'').replace(/\s+/g,' ').trim()}}
  // önce kendi sesi, yoksa benzer ses (hiz: sesi hafif inceltir ya da kalınlaştırır)
- const YEDEK={Askerler:[['Demir',1]],Demir:[['Boran',.95]],Boran:[['Demir',1.05]],Elif:[['Boran',1.04],['Demir',1.05]],'Kâzım Usta':[['Yaver Can',.93],['Demir',.93]],'Yaver Can':[],'Çağrı':[['Boran',1.05],['Demir',1.06]],'Gözcü':[['Boran',1],['Yaver Can',1]],'Pilot Sare':[]};
+ const YEDEK={Askerler:[['Demir',1],['Boran',1]],Demir:[['Boran',.95]],Boran:[['Demir',1.05]],Elif:[['Boran',1.04],['Demir',1.05]],'Kâzım Usta':[['Yaver Can',.93],['Demir',.93]],'Yaver Can':[],'Çağrı':[['Boran',1.05],['Demir',1.06]],'Gözcü':[['Boran',1],['Yaver Can',1]],'Pilot Sare':[]};
  const ONAY_=['emredersin komutanım','anlaşıldı'];
  function bul(ad,k,genel){const V=typeof KONUS=='undefined'?{}:KONUS,S=[[ad,1],...(YEDEK[ad]||[])];for(const q of genel?[k,...(Math.random()<.7?ONAY_:ONAY_.slice().reverse())]:[k])for(const[a,h]of S)if(V[a]?.[q])return[V[a][q],h,q];return null}
  function yukle(){if(buf||yuk)return yuk;return yuk=fetch(YOL).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{buf=b}).catch(()=>{}).finally(()=>{yuk=null})}
@@ -18,7 +18,7 @@ const Konusma=(()=>{let buf=null,yuk=null,kuy=[],simdi=null,no=0,acik=true;const
   const y=z.y[0];SesTonu.pay(2);
   try{if(buf){const c=Muzik.baglam,b=await new Promise((k,h)=>c.decodeAudioData(buf.slice(y[0],y[0]+y[1]),k,h));if(n!=no)return;const q=c.createBufferSource(),g=c.createGain();q.buffer=b;q.playbackRate.value=z.hiz*z.y[1];q.connect(g);g.connect(Muzik.cikis);Muzik.konusuyor(true);simdi.dur=()=>{g.gain.setTargetAtTime(0,c.currentTime,.03);q.stop(c.currentTime+.15)};q.onended=()=>bitti(n);q.start();return}}catch(e){}
   bitti(n)}
- return{genel:false,yukle,get acik(){return acik},set acik(v){acik=v;if(!v)this.sus()},
+ return{genel:false,var(ad,t){const s=soylenis(t);return!!s&&!!bul(ad,s.k)},yukle,get acik(){return acik},set acik(v){acik=v;if(!v)this.sus()},
   // ad: konuşanın adı, no_: birlik (aynı subayın birlikleri hafif farklı duyulur)
   soyle(ad,t,no_=0){if(!acik||!Muzik.acik||Muzik.baglam?.state!='running')return;const s=soylenis(t);if(!s)return;const y=bul(ad,s.k,this.genel);if(!y)return;if(kuy.length>1)kuy.shift();kuy.push({y,an:performance.now(),hiz:1+((no_%3)-1)*.035});sirala()},
   sus(){kuy=[];if(!simdi)return;const d=simdi.dur;const n=no;simdi.dur=null;try{d?.()}catch(e){}bitti(n);no++},
