@@ -1,0 +1,71 @@
+// Gerçek taramalardan ve fotoğraflardan çevre: zemin, ağaç, ot, kaya, kerpiç, duman, su.
+import * as THREE from '../lib/three.module.min.js';
+import{BITKI}from'./doga-veri.js?v=11';
+const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),SUR='1',V=THREE.Vector3;
+export const ortak={uT:{value:0},bulut:{value:1}};
+const yukl=new THREE.TextureLoader(),dk=(ad,o={})=>{const t=yukl.load('doku/'+ad+'?v='+SUR);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=o.tek?THREE.ClampToEdgeWrapping:THREE.RepeatWrapping;t.anisotropy=o.an??(MOB?2:6);if(o.ters)t.flipY=false;return t};
+export const DK={ot:dk('zemin-ot.webp'),kuru:dk('zemin-kuru.webp'),orman:dk('zemin-orman.webp'),tas:dk('zemin-tas.webp'),duman:dk('duman.webp',{tek:1,an:1}),cam:dk('cam.webp',{tek:1}),cayir:dk('cayir.webp',{tek:1})};
+export const hazirla=()=>new Promise(r=>{let b=0;const son=()=>{if(!b){b=1;r()}};setTimeout(son,15000);const bak=()=>Object.values(DK).every(t=>t.image?.complete)?son():setTimeout(bak,80);bak()});
+const GUR=`float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return vn(p)*.55+vn(p*2.13+7.)*.3+vn(p*4.31+3.)*.15;}
+float blt(vec2 p,float t){return smoothstep(.38,.66,fb(p*.011+vec2(t*.0035,t*.0012)));}`;
+// ---- zemin
+const CN=256;let ct=null,cv=null,kirli=false,ctZ=0,BO=[380,390];
+export function zemin(boy,{agirlik,ton,kuruluk=0,kar=0,cag}){BO=boy;cv=new Uint8Array(CN*CN*4);for(let j=0;j<CN;j++)for(let i=0;i<CN;i++){const a=agirlik((i+.5)/CN*boy[0]-boy[0]/2,(j+.5)/CN*boy[1]-boy[1]/2),k=(j*CN+i)*4;for(let q=0;q<4;q++)cv[k+q]=Math.max(0,Math.min(255,a[q]*255))}
+ ct?.dispose();ct=new THREE.DataTexture(cv,CN,CN);ct.magFilter=ct.minFilter=THREE.LinearFilter;ct.needsUpdate=true;
+ const m=new THREE.MeshLambertMaterial();m.onBeforeCompile=s=>{Object.assign(s.uniforms,{tO:{value:DK.ot},tK:{value:DK.kuru},tF:{value:DK.orman},tT:{value:DK.tas},tM:{value:ct},ton:{value:new THREE.Color(ton)},kuruluk:{value:kuruluk},kar:{value:kar},boy:{value:new THREE.Vector2(...boy)},uT:ortak.uT,blk:ortak.bulut});
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 wP;varying float eg;').replace('#include <begin_vertex>','#include <begin_vertex>\nwP=position;eg=normal.y;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 wP;varying float eg;uniform sampler2D tO,tK,tF,tT,tM;uniform vec3 ton;uniform float kuruluk,kar,uT,blk;uniform vec2 boy;${GUR}
+float YK;const mat2 DN=mat2(.79,-.61,.61,.79);
+vec3 ck(sampler2D t,vec2 p,float n){return mix(texture2D(t,p).rgb,texture2D(t,DN*p*.41+.37).rgb,n);}
+float lm(vec3 c){return dot(c,vec3(.3,.59,.11));}`).replace('#include <map_fragment>',`
+ vec2 P=wP.xz;float n1=fb(P*.055),n2=fb(P*.31+9.),n3=vn(P*1.7),kr=smoothstep(.3,.7,vn(P*.16+4.));vec4 M=texture2D(tM,P/boy+.5);
+ vec3 o=ck(tO,P*.13,kr),k=ck(tK,P*.085,kr),f=ck(tF,P*.12,kr),t=ck(tT,P*.1,kr);
+ float lo=lm(o);o=mix(vec3(lo),o,.60)*ton*2.0;float ls=mix(lo,.2,.45);vec3 sm=vec3(1.02,.86,.52)*(ls*1.75+.03);o=mix(o,sm,clamp(smoothstep(.46,.74,n1+kuruluk*.42+(n2-.5)*.35)*.7+kuruluk*.3,0.,1.));
+ k=mix(vec3(lm(k)),k,.52)*vec3(1.,.93,.84)*1.25;f=mix(vec3(lm(f)),f,.6)*vec3(.95,.92,.78);t=mix(vec3(lm(t)),t,.7)*.95;
+ float g=(n2-.5)*.75+(n3-.5)*.28;
+ float wK=smoothstep(.36,.62,M.r+g*.62+(.42-lm(k))*.3),wF=smoothstep(.32,.68,M.g+g*.5),wT=smoothstep(.36,.62,M.b+g*.55+(1.-eg)*1.1);
+ vec3 c=mix(o,f,wF);c=mix(c,t,wT);c=mix(c,k,wK);c*=mix(1.,.52,smoothstep(.25,.9,M.a+(n2-.5)*.4));
+ if(kar>0.){float ks=clamp(kar*1.25-wK*.55-wF*.25+(n2-.5)*.6-(1.-eg)*1.3,0.,1.);c=mix(c*.8,vec3(.52,.565,.63)*(.80+.16*n3+.22*n1+(n2-.5)*.18),smoothstep(.28,.6,ks));}
+ c*=.80+.42*n1;c*=mix(1.,mix(.66,1.06,blt(P,uT)),blk);YK=lm(c);diffuseColor.rgb=c;`).replace('#include <normal_fragment_maps>',MOB?'':`
+ {float dd=length(vViewPosition),kk=.22*smoothstep(190.,25.,dd);vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gr=sign(dt)*(dFdx(YK)*r1+dFdy(YK)*r2)*kk;normal=normalize(abs(dt)*normal+gr);}`)};return m}
+// savaş toprağı çiğner: otlar çamura döner
+export function cigne(x,z,r,k){if(!cv)return;const i0=(x/BO[0]+.5)*CN,j0=(z/BO[1]+.5)*CN,q=r/BO[0]*CN;for(let j=Math.max(0,Math.floor(j0-q));j<=Math.min(CN-1,j0+q);j++)for(let i=Math.max(0,Math.floor(i0-q));i<=Math.min(CN-1,i0+q);i++){const d=Math.hypot(i+.5-i0,j+.5-j0)/q;if(d<1){const a=(j*CN+i)*4;cv[a]=Math.min(225,cv[a]+k*(1-d)*255);cv[a+3]=Math.min(120,cv[a+3]+k*.35*(1-d)*255)}}kirli=true}
+export function guncelle(dt){ortak.uT.value+=dt;ctZ-=dt;if(kirli&&ctZ<0){ct.needsUpdate=true;kirli=false;ctZ=.8}}
+// ---- bitkiler: gerçek modelin sekiz yönden, üç yükseklikten çekilmiş görüntüsü
+const KARE=new THREE.PlaneGeometry(2,2);
+function bmat(set,{renk='#fff',kes=.36,golge=false,sal=1,parlak=1,kar=0}={}){const B=BITKI[set],n=B.tur.length,ub=B.tur.flatMap(t=>[t[0],t[1]]),kod=`
+attribute float iT;varying vec2 vU;varying vec3 vNw,vPw;uniform float uT;uniform vec2 uB[${n}];
+vec3 yer(){vec3 c=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float s=length(instanceMatrix[1].xyz);int ti=int(iT+.5);vec2 b=uB[ti]*s;vec3 m=c+vec3(0.,b.y,0.);
+ vec3 D=${golge?'vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2])':'normalize(cameraPosition-m)'};float th=atan(instanceMatrix[2][0],instanceMatrix[2][2]),ya=atan(D.x,D.z)-th,sut=mod(floor(ya/6.28318*8.+.5),8.),el=asin(clamp(D.y,-1.,1.)),sat=el<.436?0.:el<.89?1.:2.;
+ vec3 sg=normalize(cross(vec3(0.,1.,0.),D)),yk=cross(D,sg);vec2 q=position.xy;vU=vec2((sut+.5+q.x*.492)/8.,1.-(iT*3.+sat+.5-q.y*.492)/${(n*3).toFixed(1)});
+ vNw=normalize(sg*q.x*.9+yk*(q.y*.6+.25)+D*.55+vec3(0.,.45,0.));float ru=(q.y*.5+.5);vec3 p=m+(sg*q.x+yk*q.y)*b.x;p+=sg*sin(uT*1.3+c.x*.21+c.z*.17)*b.x*.022*ru*ru*${sal.toFixed(2)};vPw=c;return p;}`;
+ const m=golge?new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}):new THREE.MeshLambertMaterial({color:renk});m.side=THREE.DoubleSide;
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{tA:{value:DK[set]},uT:ortak.uT,blk:ortak.bulut,uB:{value:ub}});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>'+kod).replace('#include <project_vertex>','vec4 mvPosition=viewMatrix*vec4(yer(),1.);gl_Position=projectionMatrix*mvPosition;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec2 vU;varying vec3 vNw,vPw;uniform sampler2D tA;uniform float uT,blk;${GUR}`).replace('#include <map_fragment>',golge?'if(texture2D(tA,vU).a<.34)discard;':`vec4 ta=texture2D(tA,vU,-.75);if(ta.a<${kes.toFixed(2)})discard;diffuseColor.rgb*=ta.rgb*${parlak.toFixed(2)}*(.82+.36*hs(floor(vPw.xz*3.)))*mix(1.,mix(.7,1.06,blt(vPw.xz,uT)),blk);${kar?`diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.67,.74),smoothstep(.35,.85,vNw.y*.75+(vn(vU*vec2(190.,300.)+vPw.xz)*.6+vn(vU*vec2(420.,660.))*.4)*.55-.12)*${kar.toFixed(2)});`:''}`);
+  if(!golge)s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','float faceDirection=1.;vec3 normal=normalize((viewMatrix*vec4(vNw,0.)).xyz);vec3 nonPerturbedNormal=normal;')};
+ m.customProgramCacheKey=()=>[set,golge,kes,sal,parlak,kar].join();return m}
+// liste: [x,z,ölçek,dönüş,tür]
+export function bitki(set,liste,gz,{golge=true,...o}={}){const n=Math.max(1,liste.length),g=KARE.clone(),it=new Float32Array(n),m=new THREE.InstancedMesh(g,bmat(set,o),n),d=new THREE.Object3D();liste.forEach(([x,z,s,r,t],i)=>{d.position.set(x,gz(x,z)-.06*s,z);d.rotation.set(0,r,0);d.scale.setScalar(s);d.updateMatrix();m.setMatrixAt(i,d.matrix);it[i]=t});g.setAttribute('iT',new THREE.InstancedBufferAttribute(it,1));m.count=liste.length;m.frustumCulled=false;m.castShadow=golge;m.receiveShadow=false;if(golge)m.customDepthMaterial=bmat(set,{...o,golge:true});return m}
+// ---- kaya
+const hk=(x,y,z)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1440662683)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296},g3=(x,y,z)=>{const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),f=t=>t*t*(3-2*t),a=f(x-i),b=f(y-j),c=f(z-k),L=(p,q,t)=>p+(q-p)*t;return L(L(L(hk(i,j,k),hk(i+1,j,k),a),L(hk(i,j+1,k),hk(i+1,j+1,k),a),b),L(L(hk(i,j,k+1),hk(i+1,j,k+1),a),L(hk(i,j+1,k+1),hk(i+1,j+1,k+1),a),b),c)};
+// kırık yüzeyli taş: rastgele düzlemlerle kesilmiş, sonra aşınmış küre
+const tasYap=(no,ay)=>{const g=new THREE.IcosahedronGeometry(1,ay),p=g.attributes.position,v=new V(),D=[];for(let i=0;i<13;i++){const a=hk(i,no,1)*6.283,y=hk(i,no,2)*1.7-.6,k=Math.sqrt(Math.max(0,1-y*y));D.push([new V(Math.cos(a)*k,Math.min(1,y),Math.sin(a)*k),.58+hk(i,no,3)*.32])}
+ const sx=[1.15,1,.85,1.3][no],sy=[.8,1.1,1.35,.65][no],c=new Float32Array(p.count*3),uv=g.attributes.uv;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let r=1.05;for(const[n,d]of D){const t=v.dot(n);if(t>.01)r=Math.min(r,d/t)}const o=no*31,a=g3(v.x*2.6+o,v.y*2.6,v.z*2.6),b=g3(v.x*7+o,v.y*7,v.z*7),e=g3(v.x*17+o,v.y*17,v.z*17);r*=.9+a*.16+(b-.5)*.09+(e-.5)*.035;const X=v.x*r*sx,Y=v.y*r*sy,Z=v.z*r,ko=.62+.34*Math.min(1,Math.max(0,Y+.75))+(b-.5)*.5+(e-.5)*.35;p.setXYZ(i,X,Y,Z);const yo=Math.max(0,Math.min(1,(v.y-.25)*1.5+(a-.5)*2.4))*.55;c.set([ko*(1-yo*.32),ko*(1-yo*.1),ko*(1-yo*.5)],i*3);const ax=Math.abs(v.x),ay=Math.abs(v.y),az=Math.abs(v.z);uv.setXY(i,(ax>ay&&ax>az?Z:X)*.42,(ay>ax&&ay>az?Z:Y)*.42)}g.setAttribute('color',new THREE.BufferAttribute(c,3));
+ // yumuşak ama kırıkları belli normaller
+ const h=new Map(),n=new Float32Array(p.count*3),a=new V(),b=new V(),e=new V(),key=i=>[p.getX(i),p.getY(i),p.getZ(i)].map(t=>Math.round(t*900)).join();for(let i=0;i<p.count;i+=3){a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1).sub(a);e.fromBufferAttribute(p,i+2).sub(a);b.cross(e);for(let q=0;q<3;q++){const k=key(i+q),t=h.get(k)||[0,0,0];t[0]+=b.x;t[1]+=b.y;t[2]+=b.z;h.set(k,t)}}for(let i=0;i<p.count;i++){const t=h.get(key(i)),l=Math.hypot(...t)||1;n.set([t[0]/l,t[1]/l,t[2]/l],i*3)}g.setAttribute('normal',new THREE.BufferAttribute(n,3));return g};
+export const kayaGeo=[0,1,2,3].map(n=>tasYap(n,MOB?5:8)),tasGeo=[0,1,2,3].map(n=>tasYap(n,1));
+export const kayaMat=renk=>{const m=new THREE.MeshLambertMaterial({map:DK.kuru,color:renk,vertexColors:true});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','vec3 a_=texture2D(map,vMapUv).rgb,b_=texture2D(map,vMapUv*2.7+.2).rgb;float l_=dot(a_*.6+b_*.4,vec3(.3,.59,.11));diffuseColor.rgb*=mix(vec3(l_),a_,.18)*(.6+l_*2.)*2.05;')};return m};
+// ---- kerpiç
+export const kerpicMat=()=>{const m=new THREE.MeshLambertMaterial({vertexColors:true,map:DK.kuru});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','vec3 a_=texture2D(map,vMapUv).rgb,b_=texture2D(map,vMapUv*.31+.2).rgb;float l_=dot(a_,vec3(.33));vec3 e_=mix(a_,b_,.4);diffuseColor.rgb*=mix(vec3(dot(e_,vec3(.3,.59,.11))),e_,.6)*(1.1+l_*1.3)*2.1;')};return m};
+// ---- su
+export function suMat({ust,alt,gunes,yon,koyu}){return new THREE.ShaderMaterial({transparent:true,uniforms:{uT:ortak.uT,a:{value:new THREE.Color(ust)},b:{value:new THREE.Color(alt)},s:{value:new THREE.Color(gunes)},y:{value:new V(...yon).normalize()},d:{value:new THREE.Color(koyu)}},vertexShader:'varying vec3 w;varying vec2 u;void main(){u=uv;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`varying vec3 w;varying vec2 u;uniform float uT;uniform vec3 a,b,s,y,d;${GUR}
+ float H(vec2 p){return vn(p*vec2(.55,1.5)+vec2(uT*.55,0.))*.6+vn(p*vec2(1.6,3.2)+vec2(uT*1.1,uT*.2))*.3+vn(p*vec2(4.,6.)+vec2(uT*1.7,0.))*.12;}
+ void main(){vec2 p=w.xz;float h=H(p),e=.12;vec3 n=normalize(vec3(h-H(p+vec2(e,0.)),e*5.5,h-H(p+vec2(0.,e))));vec3 v=normalize(cameraPosition-w),r=reflect(-v,n);float f=.05+.95*pow(1.-max(0.,dot(n,v)),4.);vec3 g=mix(b,a,clamp(r.y*1.4,0.,1.));vec3 c=mix(d*(.8+h*.5),g,clamp(f*1.1+.10,0.,.62))+s*pow(max(0.,dot(r,y)),90.)*.55;float k=abs(u.y-.5)*2.;c=mix(c,vec3(.62,.63,.58),smoothstep(.74,.95,k+(vn(p*2.+vec2(uT*.7,0.))-.5)*.35)*.4);gl_FragColor=vec4(c,smoothstep(1.,.8,k)*.93);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`})}
+// ---- gökyüzü bulutu için ortak gürültü
+export const GURULTU=GUR;
