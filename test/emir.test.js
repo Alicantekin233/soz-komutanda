@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz}');
+const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz,cagriBul}');
 const B=`Okçular sağa git|okcu git sag
 dur|? bekle
 geri dön|? geridon geri
@@ -174,5 +174,26 @@ yatın|? yat
 piyadeler yatsın|piyade yat
 ateşkes|? ateskes
 okçular ateşkes|okcu ateskes`.split('\n');
-let y=0;for(const b of B){const[s,e]=b.split('|'),r=X.coz(s),g=r.soru?'S '+r.soru:r.red?'R':r.emir.map(o=>[o.ayni?'?':o.u.join(),o.act,o.yer].filter((v,i)=>v||!i).join(' ')).join(';');if(g!=e||r.guven<.72){y++;console.log('X',s,'| bek:',e,'| çık:',g,r.guven.toFixed(2),JSON.stringify(r.emir))}}console.log(B.length,'emir, sorun',y)
+let y=0;for(const b of B){const[s,e]=b.split('|'),r=X.coz(s),g=r.soru?'S '+r.soru:r.red?'R':r.emir.map(o=>[o.ayni?'?':o.u.join(),o.act,o.yer].filter((v,i)=>v||!i).join(' ')).join(';');if(g!=e||r.guven<.72){y++;console.log('X',s,'| bek:',e,'| çık:',g,r.guven.toFixed(2),JSON.stringify(r.emir))}}// borazancı Çağrı: ad | kalan emir (YOK: ad değil, - : yalnız adı söylendi)
+const C=`Çağrı|-
+Çağrı!|-
+hey Çağrı|-
+Çağrı, boruyu çal|boru
+Çağrı boruları çalsın|boru
+boruyu çal Çağrı|boru
+ÇAĞRI BORUYU ÇAL|boru
+Çağrı çal|boru
+Çağrı hücum marşı çal|mars
+Çağrı'ya söyle marş çalsın|mars
+Çağrı sus|marssus
+Çağrı, teslim olun diye seslen|cagri
+Çağrı okçular ateş etsin|ates
+Çağrı nasılsın|S nasil
+Çağrı kimsin|S kim
+teslim çağrısı yapın|YOK cagri
+teslim olmaları için çağrı yapın|YOK
+çağrı yapın teslim olsunlar|YOK
+süvariler saldırsın|YOK saldir`.split('\n');
+for(const b of C){const[s,e]=b.split('|'),c=X.cagriBul(s),r=c.t?X.coz(c.t):null,a=r?.soru?'S '+r.soru:(r?.emir||[]).map(o=>o.act).join(';'),g=c.ad?c.t?a:'-':'YOK'+(e=='YOK'?'':' '+a);if(g!=e||c.ad&&r&&r.guven<.9){y++;console.log('X',s,'| bek:',e,'| çık:',g,r?.guven)}}
+console.log(B.length+C.length,'emir, sorun',y)
 ;process.exit(y?1:0);

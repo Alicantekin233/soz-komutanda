@@ -206,6 +206,15 @@ function coz(ham,son){let s=' '+nor(ham)+' ';const out=[];let taninan=0,top=0,si
  {const a=out.filter(z=>!z.haber);if(a.length&&a.length<out.length)out.splice(0,out.length,...a);out.forEach(z=>delete z.haber)}
  return{emir:out,guven:karisik?0:top?taninan/top:0,son:onceki,eksik:bekleyen&&!out.length?bekleyen.u[0]:null}}
 
+// ---------- borazancı Çağrı'ya adıyla seslenme: "Çağrı, boruyu çal". Ad sözden çıkarılır, kalanı emirdir.
+// "teslim çağrısı yapın", "çağrı yapın" gibi sözlerdeki çağrı ad değildir.
+function cagriBul(ham){const W=ham.trim().split(/\s+/),k=W.map(t=>nor(t).replace(/[^a-z0-9]/g,'')),yok={ad:false,t:ham};let i=/^(hey|haydi|hadi|bak)$/.test(k[0])?1:0;
+ if(/^cagri(ya)?$/.test(k[i]||'')&&!/^(yap|et|edin|gonder|yolla|cikar)/.test(k[i+1]||''))W.splice(i,/ya$/.test(k[i])&&/^(soyle|emret)/.test(k[i+1]||'')?2:1);
+ else if(k.length>1&&k.at(-1)=='cagri'&&!k.some(t=>/^(teslim|bir$)/.test(t)))W.pop();else return yok;
+ let t=W.join(' ').replace(/^[\s,;.!?]+/,'');const n=nor(t).replace(/[.,;!?]/g,'').trim();
+ if(/^((hey|hadi|haydi|bak) ?)?$/.test(n))return{ad:true,t:''};
+ if(/^((hadi|haydi) )?(cal|ufle|ottur)\w*$/.test(n))t='boruları çal';else if(/^(sus|kes|yeter)\w*$/.test(n))t='marşı durdur';else if(/teslim .*(seslen|bagir|haykir|soyle)$/.test(n))t='düşmana teslim olun diye seslenin';
+ return{ad:true,t}}
 // ---------- hangi birlik? "1. okçu", "ikinci süvari birliği", "okçu 2", "Boz Kurtlar" sözde bulunur ve kesin işarete (qbs12okcu) çevrilir.
 // rol: s emri alan, d yanında/önünde durulan, l birlikte gidilen
 const SIRA={birinci:1,ilk:1,ikinci:2,ucuncu:3,dorduncu:4,besinci:5,altinci:6,yedinci:7,sekizinci:8,dokuzuncu:9,onuncu:10};
