@@ -19,7 +19,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Mikrofon bir dokunuşla açılır, susturulana kadar dinler; basılı tutmak gerekmez. Söz bitince kendiliğinden gönderilir. Zaman yalnız konuşurken ağırlaşır. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
 - Emir kesindir ve hemen uygulanır. "Ateş" ateş, "dur" dur demektir; asker itiraz etmez, geciktirmez.
 - Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
-- Askerler ve subaylar sesli cevap verir, komutan konuşmaya başlayınca susar. Yeni replik eklenince ses paketi yeniden üretilir (`araclar/ses/konusma.py`).
+- Askerler ve subaylar sesli cevap verir, komutan konuşmaya başlayınca susar. Sesler gerçek ve canlı olmalı, robot sesi kullanılmaz; kaydı olmayan emir cevabında kısa onay haykırılır (`araclar/ses/konusma.py`).
 - Anlaşılmayan söz için "anlamadım", çağa aykırı istek için "kabul edilemez" yanıtı verilir. Düşman konuşması yalnız yazıyla.
 - Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner. Kendiliğinden yakınlaşma yok: genel görünüm iki orduyu birden gösterir; sinematik kamera Ayarlar'dan açılır, başta kapalıdır.
 - Hücumda asker uzun ve değişik tonlarda "Hücuuum" diye bağırır. "Allah Allah" nidası kullanılmaz.
