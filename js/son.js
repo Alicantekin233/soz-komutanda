@@ -22,10 +22,11 @@ export class Son{
   this.mE=mat(`varying vec2 u;uniform sampler2D tS;uniform vec2 px;vec3 al(vec2 q){vec3 c=min(texture2D(tS,q).rgb,vec3(24.));float m=max(c.r,max(c.g,c.b));return c*max(0.,m-1.25)/max(m,.001)/(1.+m*.12);}void main(){gl_FragColor=vec4((al(u+px*vec2(1.,1.))+al(u+px*vec2(-1.,1.))+al(u+px*vec2(1.,-1.))+al(u-px))*.25,1.);}`,{tS:v(this.S.texture),px:v(new V2())});
   this.mK=mat(`varying vec2 u;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(t,u).rgb*4.;c+=texture2D(t,u+px).rgb+texture2D(t,u-px).rgb+texture2D(t,u+px*vec2(1.,-1.)).rgb+texture2D(t,u+px*vec2(-1.,1.)).rgb;gl_FragColor=vec4(c/8.,1.);}`,{t:v(null),px:v(new V2())});
   this.mY=mat(`varying vec2 u;uniform sampler2D t,b;uniform vec2 px;uniform float g;void main(){vec3 c=vec3(0.);for(float y=-1.;y<2.;y++)for(float x=-1.;x<2.;x++)c+=texture2D(t,u+px*vec2(x,y)).rgb*(2.-abs(x))*(2.-abs(y));gl_FragColor=vec4(texture2D(b,u).rgb+c/16.*g,1.);}`,{t:v(null),b:v(null),px:v(new V2()),g:v(.85)});
-  this.mS=mat(ORT+`uniform mat4 iV,Vw,eVP;uniform vec2 ap;uniform float uT,kal,gece,hiz;
+  this.mS=mat(ORT+`uniform mat4 iV,Vw,eVP;uniform vec2 ap;uniform float uT,kal,gece,hiz,dof,odak;
    float h2(vec2 p){p=fract(p*vec2(.1031,.103));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
    void main(){vec4 s=texture2D(tS,u);vec3 c=s.rgb;float d=texture2D(tD,u).r;vec3 p=goz(u);vec4 w=iV*vec4(p,1.);
    if(hiz>0.&&d<.99999){vec4 e=eVP*w;vec2 v=(u-(e.xy/e.w*.5+.5))*hiz;float l=length(v);v*=min(1.,.022/max(l,1e-5));if(l>.0012){float g=gur(gl_FragCoord.xy)-.5;c=vec3(0.);for(float i=0.;i<7.;i++)c+=min(texture2D(tS,u+v*((i+g)/6.-.5)).rgb,vec3(8.));c/=7.;}}
+   if(dof>.05){float z=-p.z,cc=clamp((z-odak*1.35)/(odak*2.6),0.,1.);cc=max(cc,clamp((odak*.45-z)/(odak*.45),0.,1.)*.7)*dof;if(cc>.03){float g=gur(gl_FragCoord.xy)*6.283;vec3 t=c;float k=1.;for(float i=1.;i<12.;i++){float r=sqrt(i/12.)*cc*.0085;vec2 q=u+vec2(cos(g+i*2.39996),sin(g+i*2.39996)*P[1][1]/P[0][0])*r;float f=-goz(q).z;float a=step(min(z,odak*1.5)*.82,f);t+=min(texture2D(tS,q).rgb,vec3(6.))*a;k+=a;}c=t/k;}}
    if(d<.99999){float a=0.,k=0.;for(float y=-1.5;y<2.;y++)for(float x=-1.5;x<2.;x++){vec2 q=u+ap*vec2(x,y);float z=goz(q).z,g=exp(-abs(z-p.z)*1.6)+1e-4;a+=texture2D(tA,q).r*g;k+=g;}a/=k;c*=mix(vec3(1.),vec3(a*.92+.08,a*.95+.05,a),.85);}
    float yn=1.-s.a;if(kal>1.5&&yn>.05&&d<.99999){vec2 q=w.xz;float e=.15,hh=vn(q*vec2(.7,1.4)+uT*.6);vec3 n=normalize(vec3((hh-vn((q+vec2(e,0.))*vec2(.7,1.4)+uT*.6))*.28,1.,(hh-vn((q+vec2(0.,e))*vec2(.7,1.4)+uT*.6))*.28));
     vec3 nv=normalize((Vw*vec4(n,0.)).xyz),g=normalize(p),r=reflect(g,nv);float F=.12+.88*pow(1.-max(0.,dot(nv,-g)),3.),t=.35+gur(gl_FragCoord.xy)*.08,on=0.;vec2 iz=vec2(0.);float bul=0.;
@@ -35,17 +36,17 @@ export class Son{
    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,gece>.5?.9:1.06);vec2 m=u-.5;c*=1.-dot(m,m)*.42;gl_FragColor=vec4(max(c,0.),1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
-   gl_FragColor.rgb+=(gur(gl_FragCoord.xy+uT*7.)-.5)/180.;}`,{...T(),iV:v(new M4()),Vw:v(new M4()),eVP:v(new M4()),ap:v(new V2()),uT:v(0),kal:v(2),gece:v(0),hiz:v(0)},{toneMapped:true})}
+   gl_FragColor.rgb+=(gur(gl_FragCoord.xy+uT*7.)-.5)/180.;}`,{...T(),iV:v(new M4()),Vw:v(new M4()),eVP:v(new M4()),ap:v(new V2()),uT:v(0),kal:v(2),gece:v(0),hiz:v(0),dof:v(0),odak:v(20)},{toneMapped:true})}
  boyut(){const b=this.ren.getDrawingBufferSize(new V2()),w=b.x,h=b.y;if(this.w==w&&this.h==h)return;this.w=w;this.h=h;const k=(n)=>[Math.max(2,Math.round(w/n)),Math.max(2,Math.round(h/n))];this.S.setSize(w,h);this.A.setSize(...k(2));this.B.forEach((t,i)=>t.setSize(...k(4<<i)));this.Y.forEach((t,i)=>t.setSize(...k(4<<i)));this.on=null}
  ciz(m,h){this.kare.material=m;this.ren.setRenderTarget(h);this.ren.render(this.sah,this.kam)}
  // ilk karelerde sonuç okunur: cihaz bu yolu çizemiyorsa sade yola dönülür
  bak(){const gl=this.ren.getContext(),a=new Uint8Array(4);let t=0;for(let i=1;i<6;i++)for(let j=1;j<4;j++){gl.readPixels(gl.drawingBufferWidth*i/6|0,gl.drawingBufferHeight*j/4|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);t+=a[0]+a[1]+a[2]}if(t<12){this.var=false;console.info('son katman kapalı')}}
- render(sc,cam,{uT=0,dt=.016,gece=false}={}){const R=this.ren;if(!this.var||!this.kal){R.setRenderTarget(null);R.render(sc,cam);return}this.boyut();R.setRenderTarget(this.S);R.render(sc,cam);const oto=R.shadowMap.enabled;
+ render(sc,cam,{uT=0,dt=.016,gece=false,dof=0,odak=20}={}){const R=this.ren;if(!this.var||!this.kal){R.setRenderTarget(null);R.render(sc,cam);return}this.boyut();R.setRenderTarget(this.S);R.render(sc,cam);const oto=R.shadowMap.enabled;
   const vp=new M4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);for(const m of[this.mA,this.mS]){const q=m.uniforms;q.P.value.copy(cam.projectionMatrix);q.iP.value.copy(cam.projectionMatrixInverse);q.px.value.set(1/this.w,1/this.h)}
   this.ciz(this.mA,this.A);this.mE.uniforms.px.value.set(1/this.w,1/this.h);this.ciz(this.mE,this.B[0]);
   for(let i=1;i<5;i++){const a=this.B[i-1];this.mK.uniforms.t.value=a.texture;this.mK.uniforms.px.value.set(1/a.width,1/a.height);this.ciz(this.mK,this.B[i])}
   for(let i=3;i>=0;i--){const a=i==3?this.B[4]:this.Y[i+1],q=this.mY.uniforms;q.t.value=a.texture;q.b.value=this.B[i].texture;q.px.value.set(1/a.width,1/a.height);this.ciz(this.mY,this.Y[i])}
-  const q=this.mS.uniforms;q.iV.value.copy(cam.matrixWorld);q.Vw.value.copy(cam.matrixWorldInverse);q.hiz.value=this.on&&this.kal>1?Math.min(1.4,.012/Math.max(.004,dt)):0;q.eVP.value.copy(this.on||vp);q.ap.value.set(1/this.A.width,1/this.A.height);q.uT.value=uT%1000;q.kal.value=this.kal;q.gece.value=gece?1:0;this.ciz(this.mS,null);this.on=vp;if(++this.n==4||this.n==40)this.bak()}
+  const q=this.mS.uniforms;q.iV.value.copy(cam.matrixWorld);q.Vw.value.copy(cam.matrixWorldInverse);q.hiz.value=this.on&&this.kal>1?Math.min(1.4,.012/Math.max(.004,dt)):0;q.eVP.value.copy(this.on||vp);q.ap.value.set(1/this.A.width,1/this.A.height);q.uT.value=uT%1000;q.kal.value=this.kal;q.gece.value=gece?1:0;q.dof.value=this.kal>1?dof:0;q.odak.value=odak;this.ciz(this.mS,null);this.on=vp;if(++this.n==4||this.n==40)this.bak()}
 }
 // Ekranda istenen rengi ACES'ten önceki parlaklığa çevirir (gökyüzü tonu bozulmasın diye)
 const mm=(m,c)=>[0,1,2].map(i=>m[i*3]*c[0]+m[i*3+1]*c[1]+m[i*3+2]*c[2]);

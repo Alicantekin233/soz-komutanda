@@ -21,3 +21,6 @@ Tuşu basılı tut, emrini söyle, bırak. Ne dediğin kadar nasıl dediğin de 
 ## Ses kaynakları
 - `ses/efekt.mp3`, `ses/ortam.mp3`, `ses/davul.mp3`: 0 A.D. oyununun ses kayıtları, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Kesildi, seviyeleri eşitlendi ve birleştirildi; bu dosyalar da aynı lisansla paylaşılır.
 - `ses/nida.mp3`: 0 A.D. insan sesi kayıtlarından kurulmuş kalabalık kükremesi, CC BY-SA 3.0.
+
+## Asker modelleri
+- `model/asker.bin`, `model/asker-*.webp`: 0 A.D. oyununun insan, at, fil, zırh ve silah modelleri ile hareketleri, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Birleştirildi, sadeleştirildi, tek doku atlasına toplandı; bu dosyalar da aynı lisansla paylaşılır. Tüfek, şako ve miğferler bu projede çizildi.

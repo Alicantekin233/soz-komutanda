@@ -42,3 +42,8 @@ details{border-top:1px solid var(--orta)}summary{min-height:44px;padding:10px 0;
 .konus{border-radius:999px;min-height:74px}
 .bir{min-width:0}.birler{grid-template-columns:minmax(0,1fr);width:100%}.gir{justify-content:stretch;grid-auto-flow:row}
 @media(min-width:1000px){#gorev{margin-top:-72px;max-width:min(36vw,520px)}}
+
+/* sinematik çekim */
+#etiketler{z-index:1}#hud{z-index:2}#perde,#kayitp,#yuk{z-index:3}
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#050203;pointer-events:none;transition:height .55s cubic-bezier(.3,.7,.2,1)}body::before{top:0}body::after{bottom:0}
+body.film::before,body.film::after{height:7vh}#etiketler{transition:opacity .4s}body.film #etiketler .et{opacity:.0}body.film #ustd,body.film #guc{opacity:.55}#ustd,#guc{transition:opacity .4s}
