@@ -20,6 +20,14 @@ süvariler kama olsun|suvari bicim
 dağılın|? bicim
 topçular tepeye çıksın|topcu git tepe
 piyadeler topçuları korusun|piyade koru
+Mancınık, sık duranlara at!|topcu ates
+mancınık ateş|topcu ates
+mancınıklar taş atsın|topcu ates
+taş atın|topcu ates
+mancınık sağa git|topcu git sag
+mancınık dursun|topcu bekle
+piyadeler mancınığı korusun|piyade koru
+okçular mancınığın arkasına geçsin|okcu git
 piyadeler okçuların önüne geçsin|piyade git
 okçular piyadelerin arkasında dursun|okcu git
 süvariler topçuların sağına geçsin|suvari git

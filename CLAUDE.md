@@ -35,7 +35,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 ## Dosyalar
 - `js/ulke.js` oyuncunun seçtiği ülke: ad, asker rengi, bayrak çizimi. Mavi düşmanın rengidir, hiçbir ülkenin askeri mavi giymez. Nazi simgesi kullanılmaz, Almanya kendi bayrağıyladır
 - `js/emir.js` Türkçe emir çözücü, birlik adı (`birlikBul`), yanlış duyulan sözü onarma (`onar`), kamera sözü (`kameraSoz`); `js/sozluk.js` onarma sözlüğü (elle değiştirme, `araclar/deneme/sozluk.py` üretir)
-- `js/sim.js` savaş motoru, `js/veri.js` savaşlar ve replikler, `js/oyun.js` ekranlar ve akış (`emirVer`)
+- `js/sim.js` savaş motoru (barut öncesinde topun yerini mancınık tutar: `MANC`; söz olarak topçu gibi çözülür), `js/veri.js` savaşlar ve replikler, `js/oyun.js` ekranlar ve akış (`emirVer`)
 - `js/sahne3d.js` sahne, kamera, efekt; `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri
 - `manifest.webmanifest`, `simge/` oyunun bilgisayara ve ana ekrana kurulması. Önbellek işçisi (service worker) ekleme, iPhone'da açılışı kilitledi; `sw.js` yalnız eskisini söker. Açılış `index.html` içindeki `ACMA` ile izlenir
 - `js/ses.js` mikrofon (duyma eşiği telefonda ve bilgisayarda ayrıdır; servis yanıt vermezse tarayıcının ses tanımasına geçilir), `js/muzik.js` oyun sesleri, `js/konusma.js` askerlerin sesli cevapları (`js/konusma-veri.js` üretilir, elle değiştirme)
@@ -46,7 +46,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 
 ## Birleştirmeden önce
 1. `node test/emir.test.js` ve `node test/birlik.test.js` sorunsuz bitmeli. Yeni söz eklediysen sınava da ekle.
-2. `sim.js` ya da savaş sayıları değiştiyse `node test/denge.js 20` ve ilk dört savaş için `node araclar/deneme/erken.js 30` ile dengeye bak.
+2. `sim.js` ya da savaş sayıları değiştiyse `node test/denge.js 20` ve ilk sekiz savaş için `node araclar/deneme/erken.js 30` ile dengeye bak.
 3. Görüntü ya da akış değiştiyse `araclar/deneme` ile tarayıcıda dene.
 4. JavaScript ya da veri değiştiyse önbellek sürümünü artır, yoksa telefonlar eskisini gösterir: `index.html` ve `js/*.js` içindeki `?v=17` sayısını her yerde aynı anda bir artır. Çakışırsa büyük olanın bir fazlasını yaz.
 5. Yeni ses, model ya da doku eklersen kaynağını ve lisansını README'ye yaz. 0 A.D. dosyaları CC BY-SA 3.0'dır.
