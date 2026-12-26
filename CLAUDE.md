@@ -36,7 +36,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - `js/emir.js` Türkçe emir çözücü, birlik adı (`birlikBul`), yanlış duyulan sözü onarma (`onar`), kamera sözü (`kameraSoz`); `js/sozluk.js` onarma sözlüğü (elle değiştirme, `araclar/deneme/sozluk.py` üretir)
 - `js/sim.js` savaş motoru, `js/veri.js` savaşlar ve replikler, `js/oyun.js` ekranlar ve akış (`emirVer`)
 - `js/sahne3d.js` sahne, kamera, efekt; `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri
-- `manifest.webmanifest`, `sw.js`, `simge/` oyunun bilgisayara ve ana ekrana kurulması
+- `manifest.webmanifest`, `simge/` oyunun bilgisayara ve ana ekrana kurulması. Önbellek işçisi (service worker) ekleme, iPhone'da açılışı kilitledi; `sw.js` yalnız eskisini söker. Açılış `index.html` içindeki `ACMA` ile izlenir
 - `js/ses.js` mikrofon (duyma eşiği telefonda ve bilgisayarda ayrıdır; servis yanıt vermezse tarayıcının ses tanımasına geçilir), `js/muzik.js` oyun sesleri, `js/konusma.js` askerlerin sesli cevapları (`js/konusma-veri.js` üretilir, elle değiştirme)
 - `sunucu/` konuşmayı yazıya ve emre çeviren Cloudflare servisi (`sunucu/README.md`)
 - `araclar/ses`, `araclar/model` ses ve asker dosyalarını üretir; `araclar/deneme` deneme araçları (`araclar/README.md`)

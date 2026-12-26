@@ -1,9 +1,10 @@
 // Gerçek taramalardan ve fotoğraflardan çevre: zemin, ağaç, ot, kaya, kerpiç, duman, su.
+import{resim}from'./indir.js?v=37';
 import * as THREE from '../lib/three.module.min.js';
-import{BITKI}from'./doga-veri.js?v=36';
+import{BITKI}from'./doga-veri.js?v=37';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),SUR='1',V=THREE.Vector3;
 export const ortak={uT:{value:0},bulut:{value:1},gokU:{value:new THREE.Color()},gokA:{value:new THREE.Color()},gunR:{value:new THREE.Color()},gunY:{value:new V(0,1,0)},yag:{value:0}};
-const yukl=new THREE.TextureLoader(),dk=(ad,o={})=>{const t=yukl.load('doku/'+ad+'?v='+SUR);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=o.tek?THREE.ClampToEdgeWrapping:THREE.RepeatWrapping;t.anisotropy=o.an??(MOB?2:6);if(o.ters)t.flipY=false;return t};
+const BEK=[],dk=(ad,o={})=>{const t=new THREE.Texture();BEK.push(resim('doku/'+ad+'?v='+SUR,'harita').then(m=>{t.image=m;t.needsUpdate=true}));t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=o.tek?THREE.ClampToEdgeWrapping:THREE.RepeatWrapping;t.anisotropy=o.an??(MOB?4:8);if(o.ters)t.flipY=false;return t};
 export const DK={ot:dk('zemin-ot.webp'),kuru:dk('zemin-kuru.webp'),orman:dk('zemin-orman.webp'),tas:dk('zemin-tas.webp'),duman:dk('duman.webp',{tek:1,an:1}),cam:dk('cam.webp',{tek:1}),cayir:dk('cayir.webp',{tek:1})};
 // yüzey haritaları: fotoğrafın kendisinden eğim (normal), pürüz ve oyuk gölgesi çıkarılır; ek indirme yok
 const YD={},YB=MOB?512:1024;
@@ -13,13 +14,13 @@ function yuzey(ad,kuv,pz){const c=document.createElement('canvas');c.width=c.hei
  for(let i=0;i<YB;i++){let w=0;for(let j=-q;j<=q;j++)w+=t[(j&m)*YB+i];for(let j=0;j<YB;j++){b[j*YB+i]=w/s;w+=t[((j+q+1)&m)*YB+i]-t[((j-q)&m)*YB+i]}}
  const H=(i,j)=>{const k=(j&m)*YB+(i&m);return h[k]*.6+b[k]*1.2},kl=v=>v<0?0:v>255?255:v;
  for(let j=0;j<YB;j++)for(let i=0;i<YB;i++){const k=(YB-1-j)*YB+i,dx=(H(i+1,j)-H(i-1,j))*kuv,dy=(H(i,j-1)-H(i,j+1))*kuv,e=h[j*YB+i]-b[j*YB+i];o[k*4]=kl(127.5+dx*127);o[k*4+1]=kl(127.5+dy*127);o[k*4+2]=kl((pz-e*.7)*255);o[k*4+3]=kl((.86+e*1.9)*255)}
- const z=new THREE.DataTexture(o,YB,YB);z.wrapS=z.wrapT=THREE.RepeatWrapping;z.magFilter=THREE.LinearFilter;z.minFilter=THREE.LinearMipmapLinearFilter;z.generateMipmaps=true;z.anisotropy=MOB?2:6;z.needsUpdate=true;return z}
+ const z=new THREE.DataTexture(o,YB,YB);z.wrapS=z.wrapT=THREE.RepeatWrapping;z.magFilter=THREE.LinearFilter;z.minFilter=THREE.LinearMipmapLinearFilter;z.generateMipmaps=true;z.anisotropy=MOB?4:8;z.needsUpdate=true;return z}
 const yuzeyler=()=>{for(const[a,k,p]of[['ot',2.6,.86],['kuru',3.4,.82],['orman',3,.9],['tas',3.4,.7]])try{YD[a]=yuzey(a,k,p)}catch(e){const z=new THREE.DataTexture(new Uint8Array([128,128,220,255]),1,1);z.needsUpdate=true;YD[a]=z}};
 // ışığa göre kabartı: renk değişiminden yüzey eğimi
 const KABAR=(y,g)=>`{float yk_=${y};float dd=length(vViewPosition),kk=${g}*smoothstep(150.,15.,dd);vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gr=sign(dt)*(dFdx(yk_)*r1+dFdy(yk_)*r2)*kk;normal=normalize(abs(dt)*normal+gr);}`;
 export const GOKF='uniform vec3 gokU,gokA,gunR,gunY;vec3 gok(vec3 r){return mix(gokA,gokU,clamp(r.y*1.5,0.,1.))+gunR*pow(max(0.,dot(r,gunY)),60.)*1.5;}';
 export const gokUn=()=>({gokU:ortak.gokU,gokA:ortak.gokA,gunR:ortak.gunR,gunY:ortak.gunY});
-export const hazirla=()=>new Promise(r=>{let b=0;const son=()=>{if(!b){b=1;yuzeyler();r()}};setTimeout(son,15000);const bak=()=>Object.values(DK).every(t=>t.image?.complete)?son():setTimeout(bak,80);bak()});
+export const hazirla=()=>Promise.all(BEK).then(yuzeyler);
 const GUR=`float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return vn(p)*.55+vn(p*2.13+7.)*.3+vn(p*4.31+3.)*.15;}

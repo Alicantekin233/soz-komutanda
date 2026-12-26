@@ -1,11 +1,15 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
+import{indir,resim}from'./indir.js?v=37';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn}from'./doga.js?v=36';
+import{GURULTU,GOKF,gokUn}from'./doga.js?v=37';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='1';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
-export async function yukle(){try{const r=await fetch('model/asker.bin?v='+V);if(!r.ok)throw 0;const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));BUF=b.slice(4+n);
- DOKU=await new THREE.TextureLoader().loadAsync('model/asker-'+(MOB?'k':'b')+'.webp?v='+V);DOKU.flipY=false;DOKU.colorSpace=THREE.SRGBColorSpace;DOKU.anisotropy=MOB?2:6;DOKU.premultiplyAlpha=false;
+// dosya bütün iner, sonra açılır. Birkaç denemede inmezse oyun sade askerlerle açılır.
+const sureli=(p,ms)=>Promise.race([p,new Promise((_,k)=>setTimeout(()=>k(Error('süre doldu')),ms))]);
+const ac=async()=>sureli(new Response((await indir('model/asker.bin?v='+V,'askerler')).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000);
+export async function yukle(){try{const im=resim('model/asker-'+(MOB?'k':'b')+'.webp?v='+V,'askerler');im.catch(()=>{});const b=await ac(),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));BUF=b.slice(4+n);
+ DOKU=new THREE.Texture(await im);DOKU.needsUpdate=true;DOKU.flipY=false;DOKU.colorSpace=THREE.SRGBColorSpace;DOKU.anisotropy=MOB?4:8;DOKU.premultiplyAlpha=false;
  for(const k in h.hr){const q=h.hr[k],t=new THREE.DataTexture(new Uint16Array(BUF,q.v[0],q.v[1]),q.k*3,q.f,THREE.RGBAFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;HR[k]={t,kl:q.kl}}H=h}catch(e){console.info('asker modelleri yüklenemedi',e)}}
 const geo=(k,l)=>{const m=H.ag[k].l[l],g=new THREE.BufferGeometry(),A=(C,z,n,nr)=>new THREE.BufferAttribute(new C(BUF,z[0],z[1]),n,nr);g.setAttribute('position',A(Int16Array,m.p,3,true));g.setAttribute('normal',A(Int8Array,m.n,4,true));g.setAttribute('uv',A(Uint16Array,m.u,2,true));g.setAttribute('aD',A(Uint16Array,m.d,1,true));g.setAttribute('sB',A(Uint8Array,m.b,4,false));g.setAttribute('sW',A(Uint8Array,m.w,4,true));g.setIndex(A(Uint16Array,m.i,1,false));g.userData.s=m.s;return g};
 // ağırlık sayısı ve kare geçişi ayrıntı düzeyine göre azalır

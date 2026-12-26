@@ -1,7 +1,7 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=36';
-import{Son,acesTers}from'./son.js?v=36';
-import{yukle as askerYukle,hazirMi,Ordu}from'./asker.js?v=36';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=37';
+import{Son,acesTers}from'./son.js?v=37';
+import{yukle as askerYukle,hazirMi,Ordu}from'./asker.js?v=37';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -135,7 +135,7 @@ function yukle(w){L=w.L;cag=L.bolum==3?2:L.barut?1:0;if(grup){sc.remove(grup);gr
  // çalılık, ot, taş
  const cal=[];(L.calilik||[]).forEach(([a,b,q])=>{for(let i=0;i<q*q*2;i++){const t=r()*6.283,d=Math.sqrt(r())*q;cal.push([a-50+Math.cos(t)*d,b-65+Math.sin(t)*d,r()])}});
  const ot=[],uzak=(x,z)=>!(L.nehir&&Math.abs(z-L.nehir+65)<7.5)&&!EV.some(e=>Math.hypot(x-e[0],z-e[1])<7.5);for(const[x,z,q]of cal)if(uzak(x,z))ot.push([x,z,3.8+q*2.6,r()*6,r()<.75?2:1]);const uzun=ot.length;
- for(let i=0,n=MOB?4200:11000;i<n;i++){const x=(r()-.5)*196,z=(r()-.5)*200;if(uzak(x,z)&&vn2(x*.13+3,z*.13)+r()*.4>.5)ot.push([x,z,1.5+r()*r()*2.6,r()*6,r()*3|0])}
+ for(let i=0,n=MOB?7000:11000;i<n;i++){const x=(r()-.5)*196,z=(r()-.5)*200;if(uzak(x,z)&&vn2(x*.13+3,z*.13)+r()*.4>.5)ot.push([x,z,1.5+r()*r()*2.6,r()*6,r()*3|0])}
  const oR=kr?'#c2ab86':tm=='bozkir'?'#d8c890':tm=='camur'?'#a89d74':tm=='guz'?'#dcae68':tm=='yesil'?'#a8c878':'#d0cc9c',KR=kr?1:0;if(uzun)grup.add(bitki('cayir',ot.slice(0,uzun),gz,{renk:kr?'#cdb48a':tm=='camur'?'#b5a582':'#ddcf9f',golge:!MOB,parlak:1.35,kar:KR*.5,kes:.28}));grup.add(bitki('cayir',ot.slice(uzun),gz,{renk:oR,golge:false,kar:KR*.55,parlak:1.45,kes:.3}));
  for(let i=0;i<(MOB?60:130);i++){const x=(r()-.5)*190,z=(r()-.5)*195;if(uzak(x,z))fil_.push([x,z,1.3+r()*1.7,r()*6,3+(r()*3|0)])}grup.add(bitki('cayir',fil_,gz,{renk:'#ffffff',kar:KR,golge:!MOB,parlak:1.15,kes:.3}));
  const tr_=kayaMat(kr?'#f2f6fa':'#cfcac0'),kd=[[],[],[],[]],kb_=[[],[],[],[]],koy=(x,z,q,b)=>kd[r()*4|0].push([x,z,q,r()*6,b*q,(r()-.5)*.35]);for(let i=0;i<150;i++)koy((r()-.5)*200,(r()-.5)*210,.12+r()*r()*.75,.1);
@@ -293,9 +293,10 @@ function girdi(el,tik){const P=new Map();let son=null,oy=0,tut=false,b0=null;con
  el.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});el.setPointerCapture(e.pointerId);if(tut&&P.size>1){tut=false;tik.iptal()}son=orta();if(P.size==1){oy=0;b0=[e.clientX,e.clientY];tut=!!(tik&&e.button!=2&&tik.bas(e.clientX,e.clientY))}else oy=99});
  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tut){if(oy>8||Math.hypot(e.clientX-b0[0],e.clientY-b0[1])>10){oy=99;tik.kay(e.clientX,e.clientY)}return}const o=orta();if(son&&son.n==o.n){const dx=o.x-son.x,dy=o.y-son.y;oy+=Math.abs(dx)+Math.abs(dy);if(oy>8&&['plan','savas'].includes(KAM.mod)){if(FILM.c){cekimBit();FILM.son=uT.value+8}if(KAM.oto){KAM.oto=false;KAM.ty=KAM.yaw}const k=KAM.d*2*Math.tan(cam.fov*Math.PI/360)/H;if(e.buttons==2||e.shiftKey){KAM.ty-=dx*.006;KAM.tp=Math.max(.22,Math.min(1.35,KAM.tp+dy*.005))}else{const c=Math.cos(KAM.yaw),s=Math.sin(KAM.yaw);KAM.tx-=(dx*c+dy*1.3*s)*k;KAM.tz-=(dy*1.3*c-dx*s)*k}if(o.d&&son.d)KAM.td=Math.max(9,Math.min(230,KAM.td*son.d/o.d));KAM.tx=Math.max(-80,Math.min(80,KAM.tx));KAM.tz=Math.max(-80,Math.min(88,KAM.tz))}}son=o});
  for(const t of['pointerup','pointercancel'])el.addEventListener(t,e=>{if(P.has(e.pointerId)&&P.size==1&&tik){const x=e.clientX,y=e.clientY;if(t=='pointercancel')tut&&tik.iptal();else if(tut)oy>8?tik.birak(x,y):tik.sec(x,y);else if(oy<=8)tik.yer(x,y)}tut=false;P.delete(e.pointerId);son=P.size?orta():null});el.addEventListener('wheel',e=>{e.preventDefault();if(!['plan','savas'].includes(KAM.mod))return;if(FILM.c)cekimBit();KAM.oto=false;KAM.td=Math.max(9,Math.min(230,KAM.td*Math.exp(e.deltaY*.0011)))},{passive:false});el.addEventListener('dblclick',()=>KAM.oto=true);el.addEventListener('contextmenu',e=>e.preventDefault())}
-function boyut(w,h){W=Math.max(2,w);H=Math.max(2,h);prMax=Math.min(devicePixelRatio||1,MOB?1.75:2);pr=Math.min(pr||Math.min(prMax,1.5),prMax);ren.setPixelRatio(pr);ren.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?50:42;cam.updateProjectionMatrix();noktalar.m.uniforms.o.value=H*ren.getPixelRatio()/2/Math.tan(cam.fov*Math.PI/360)}
+function boyut(w,h){W=Math.max(2,w);H=Math.max(2,h);prMax=Math.min(devicePixelRatio||1,2);pr=Math.min(pr||Math.min(prMax,1.5),prMax);ren.setPixelRatio(pr);ren.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?50:42;cam.updateProjectionMatrix();noktalar.m.uniforms.o.value=H*ren.getPixelRatio()/2/Math.tan(cam.fov*Math.PI/360)}
 let pr=0,prMax=1,say=0,top_dt=0,iyi=0,kr=0;
-function ayarla(ham){if(Sahne.cekimde)return;if(ham>.3||ham<=0)return;top_dt+=ham;if(++say<50)return;const f=say/top_dt;say=0;top_dt=0;if(f<36){iyi=0;if(son.kal==2&&pr<=1.05)son.kal=1;else if(son.kal==1&&pr<=.85&&f<28)son.kal=0;else if(pr>.8){pr=Math.max(.8,pr*.84);boyut(W,H)}else if(!dusuk&&f<24){dusuk=true;gun.castShadow=false}}else if(f>54&&(pr<prMax)&&++iyi>5){iyi=0;pr=Math.min(prMax,pr*1.09);boyut(W,H)}}
+const PT=MOB?1.1:.85; // telefonda görüntü bundan daha fazla kabalaşmaz
+function ayarla(ham){if(Sahne.cekimde)return;if(ham>.3||ham<=0)return;top_dt+=ham;if(++say<50)return;const f=say/top_dt;say=0;top_dt=0;if(f<36){iyi=0;if(son.kal==2&&pr<=1.3)son.kal=1;else if(son.kal==1&&pr<=PT*1.06&&f<28)son.kal=0;else if(pr>PT){pr=Math.max(PT,pr*.84);boyut(W,H)}else if(!dusuk&&f<24){dusuk=true;gun.castShadow=false}}else if(f>54&&(pr<prMax)&&++iyi>5){iyi=0;pr=Math.min(prMax,pr*1.09);boyut(W,H)}}
 // gölge haritası kameranın baktığı yere odaklanır: yakında keskin ve yumuşak kenarlı
 const gK={x:0,z:0,r:105},gv=new V(),gs=new V(),gt=new V();
 function golgeOdak(){const r=Math.max(38,Math.min(105,KAM.d*1.02)),k=r>100?1:Math.min(1,Math.max(0,(100-r)/25));if(Math.abs(r-gK.r)>gK.r*.12||Math.hypot(KAM.x-gK.x,KAM.z-gK.z)>gK.r*.1||r>=105&&gK.r<105){gK.r=r;gK.x=KAM.x*k;gK.z=KAM.z*k}
@@ -316,4 +317,4 @@ window.Sahne={cekimde:false,bagirti(v){bagirti=Math.max(bagirti,Math.min(1,v))},
  yer(px,py){const o=cam.position,d=pv.set(px/W*2-1,1-py/H*2,.5).unproject(cam).sub(o).normalize();if(d.y>-.02)return null;let y=0,x,z;for(let i=0;i<5;i++){const t=(y-o.y)/d.y;x=o.x+d.x*t;z=o.z+d.z*t;y=gz(x,z)}return[x+50,z+65]},
  ekran(x,y,h=0){pv.set(x-50,gz(x-50,y-65)+h,y-65);const uz=pv.distanceTo(cam.position);pv.project(cam);return{x:(pv.x+1)/2*W,y:(1-pv.y)/2*H,z:pv.z,uz}},
  bagir(w,ids){for(const u of w.u)if(!u.side&&(!ids||ids.includes(u.id)))u._bag=uT.value+1.6},_:()=>({ren,sc,cam,son,KAM,FILM,cekimBasla,get ORDU(){return ORDU},figs,surular,cesetler,oklar})};
-Promise.all([hazirla(),askerYukle()]).then(()=>window.SahneHazir=window.dispatchEvent(new Event('sahne-hazir')));
+Promise.all([hazirla(),askerYukle()]).then(()=>window.SahneHazir=window.dispatchEvent(new Event('sahne-hazir'))).catch(e=>ACMA.hata('Harita dosyaları inmedi, bağlantı kesik kesik. ('+e.message+')'));
