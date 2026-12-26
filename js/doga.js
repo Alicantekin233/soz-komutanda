@@ -1,7 +1,7 @@
 // Gerçek taramalardan ve fotoğraflardan çevre: zemin, ağaç, ot, kaya, kerpiç, duman, su.
-import{resim}from'./indir.js?v=39';
+import{resim}from'./indir.js?v=40';
 import * as THREE from '../lib/three.module.min.js';
-import{BITKI}from'./doga-veri.js?v=39';
+import{BITKI}from'./doga-veri.js?v=40';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),SUR='1',V=THREE.Vector3;
 export const ortak={uT:{value:0},bulut:{value:1},gokU:{value:new THREE.Color()},gokA:{value:new THREE.Color()},gunR:{value:new THREE.Color()},gunY:{value:new V(0,1,0)},yag:{value:0}};
 const BEK=[],dk=(ad,o={})=>{const t=new THREE.Texture();BEK.push(resim('doku/'+(MOB&&/^(cam|cayir|duman)/.test(ad)?ad.replace('.','-k.'):ad)+'?v='+SUR,'harita').then(m=>{t.image=m;t.needsUpdate=true}));t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=o.tek?THREE.ClampToEdgeWrapping:THREE.RepeatWrapping;t.anisotropy=o.an??(MOB?4:8);if(o.ters)t.flipY=false;return t};

@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#240b11"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge/192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Söz Komutanda">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23240b11'/%3E%3Cpath d='M9 5v23' stroke='%23f4c14a' stroke-width='2.5'/%3E%3Cpath d='M10 6l15 4-15 6z' fill='%23d8322f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
-<style>#hud,#perde,#kayitp{display:none}body{margin:0;background:#240b11}#yuk{position:fixed;inset:0;background:#240b11;display:grid;place-items:center;font:800 26px Alegreya,Georgia,serif;color:#f4c14a;text-align:center}.acma small{display:block;font:500 15px system-ui,sans-serif;color:#e2b9ad;margin-top:10px}</style></head><body>
+<style>#hud,#perde,#kayitp{display:none}body{margin:0;background:#240b11}#yuk{position:fixed;inset:0;background:#240b11;display:grid;place-items:center;font:800 26px Alegreya,Georgia,serif;color:#f4c14a;text-align:center}.dol{display:grid;justify-items:center;gap:6px;width:min(72vw,300px)}.dol svg{width:100%}.dol p{margin:0;font-size:24px}#yzd{font:800 58px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff3e2}.dol small{font:500 15px/1.35 system-ui,sans-serif;color:#e2b9ad;min-height:20px}.acma small{display:block;font:500 15px system-ui,sans-serif;color:#e2b9ad;margin-top:10px}</style></head><body>
 <canvas id="c" aria-label="Savaş meydanı"></canvas>
 <div id="etiketler" aria-hidden="true"></div>
 <div id="hud" hidden>
@@ -22,21 +22,25 @@
 </div>
 <div id="perde"><div id="ic"></div></div>
 <div id="kayitp" hidden><div><div class="bas"><h2>Konuşmalar</h2><button id="kayitk">Kapat</button></div><div id="kayit"></div></div></div>
-<div id="yuk">Sancak açılıyor</div>
+<div id="yuk"><div class="dol"><svg viewBox="0 0 200 130" aria-hidden="true"><defs><clipPath id="bz"><path d="M34 16c40-20 70 20 152-3v84c-72 23-108-17-152 3z"/></clipPath></defs><path d="M34 16c40-20 70 20 152-3v84c-72 23-108-17-152 3z" fill="#4a1a22"/><g clip-path="url(#bz)"><rect id="dolu" x="34" y="0" width="0" height="130" fill="#d8322f"/></g><path d="M34 16c40-20 70 20 152-3v84c-72 23-108-17-152 3z" fill="none" stroke="#f4c14a" stroke-width="2.500"/><path d="M28 8v118" stroke="#f4c14a" stroke-width="7" stroke-linecap="round"/></svg><b id="yzd" role="progressbar" aria-valuemin="0" aria-valuemax="100">%0</b><p>Sancak açılıyor</p><small id="yzn">Oyun iniyor</small></div></div>
 <script>
 // Açılış bekçisi: oyun açılmazsa sebebini söyler, tek dokunuşla önbelleği silip yeniden yükler.
 (function(){var h='',bitti=false;function goster(m){if(bitti)return;bitti=true;var y=document.getElementById('yuk');y.hidden=false;y.style.opacity=1;y.innerHTML='<div class="acma"><p>Oyun açılamadı</p><small></small><button type="button" class="ana">Yeniden yükle</button></div>';y.querySelector('small').textContent=m;y.querySelector('button').onclick=function(){this.textContent='Yükleniyor';var is=[];try{if(window.caches)is.push(caches.keys().then(function(l){return Promise.all(l.map(function(k){return caches.delete(k)}))}));if(navigator.serviceWorker)is.push(navigator.serviceWorker.getRegistrations().then(function(l){return Promise.all(l.map(function(r){return r.unregister()}))}))}catch(e){}
  var git=function(){location.replace(location.pathname+'?y='+Date.now())};Promise.all(is).then(git,git);setTimeout(git,3000)}}
-window.ACMA={d:{},adim:function(k,t){this.d[k]=t},hata:goster,tamam:function(){bitti=true}};
+window.ACMA={d:{},adim:function(k,t){this.d[k]=t},hata:goster,tamam:function(){this.son=1;dol();bitti=true}};
 addEventListener('error',function(e){if(!h)h=e.message?e.message+' ('+String(e.filename||'').split('/').pop().split('?')[0]+':'+(e.lineno||0)+')':e.target&&(e.target.src||e.target.href)?'Dosya inmedi: '+String(e.target.src||e.target.href).split('/').pop().split('?')[0]:'';if(!bitti&&e.message)setTimeout(function(){goster('Sebep: '+h)},2500)},true);
 addEventListener('unhandledrejection',function(e){if(!h)h=String(e.reason&&e.reason.message||e.reason);if(!bitti)setTimeout(function(){goster('Sebep: '+h)},2500)});
 function durum(){var d=window.ACMA.d,a=[];for(var k in d)a.push(k+': '+d[k]);return a.join(', ')||'başlıyor'}
-setTimeout(function yz(){if(bitti)return;var y=document.getElementById('yuk'),s=y.querySelector('small');if(!s){y.innerHTML='<div class="acma"><p>Sancak açılıyor</p><small></small></div>';s=y.querySelector('small')}s.textContent=durum();setTimeout(yz,700)},2500);
+// tek yüzde: oyun kodu, harita ve askerler birlikte. Hiç geri gitmez, takılsa da nerede olduğu görünür.
+var PAY={oyun:12,harita:44,askerler:44},gos=0,ist=0;function oran(v){if(!v)return 0;if(v=='hazır')return 1;var m=/^%(\d+)/.exec(v);if(m)return m[1]/100;m=/^(\d+)\/(\d+)/.exec(v);return m&&+m[2]?m[1]/m[2]:0}
+function dol(){var e=document.getElementById('yzd');if(!e)return;var d=window.ACMA.d,t=0;for(var k in PAY)t+=PAY[k]*oran(d[k]);ist=Math.max(ist,window.ACMA.son?100:Math.min(99,t));gos=window.ACMA.son?100:Math.min(ist,gos+Math.max(.4,(ist-gos)*.18));var y=Math.floor(gos+.01);e.textContent='%'+y;e.setAttribute('aria-valuenow',y);document.getElementById('dolu').setAttribute('width',152*gos/100);
+ document.getElementById('yzn').textContent=t>=99.5?'Meydan kuruluyor':oran(d.oyun)<1?'Oyun iniyor':oran(d.harita)<1?'Harita iniyor':'Askerler toplanıyor'}
+var dz=setInterval(function(){dol();if(bitti)clearInterval(dz)},60);
 setTimeout(function(){goster((h?'Sebep: '+h:'Dosyalar inmedi.')+' ('+durum()+')')},150000)})();
 </script>
 <script>
 // Oyun kodu: her dosya ayrı iner, takılan yeniden denenir, inen cihazda saklanır. Hepsi hazır olunca inen metinden sırayla çalışır, ikinci kez istenmez.
-(function(){var V='?v=39',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/ses.js','js/muzik.js','js/konusma-veri.js','js/konusma.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
+(function(){var V='?v=40',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/ses.js','js/muzik.js','js/konusma-veri.js','js/konusma.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
 function yaz(){ACMA.adim('oyun','%'+Math.round(bit/H.length*100))}yaz();
 function sure(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
 var depo=window.caches?sure(caches.open(DEPO),1500).catch(function(){return null}):Promise.resolve(null);
