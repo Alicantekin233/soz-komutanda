@@ -1,6 +1,6 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn}from'./doga.js?v=15';
+import{GURULTU,GOKF,gokUn}from'./doga.js?v=16';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='1';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
@@ -39,7 +39,7 @@ export class Ordu{
  kur(liste,r0,r1){for(const k in this.k)this.k[k].sil(this.sah);this.k={};RT[0].set(r0);RT[1].set(r1);for(const[ad,n]of liste)if(H.ag[ad])this.k[ad]=new Kit(ad,this.sah,n,true)}
  sifir(cam,zo,film){this.yk=film?1:0;this.c.copy(cam.position);cam.getWorldDirection(this.f);this.zo=zo;for(const k in this.k)for(const l of this.k[k].m)l.n=0}
  // f0,f1: iki komşu kare, fr aradaki yer; onc: önceki hareketin karesi + geçiş payı
- koy(ad,x,y,z,ry,rx,sc,f0,f1,fr,onc,vr,kan,tohum){const K=this.k[ad];if(!K)return;const dx=x-this.c.x,dy=y-this.c.y,dz=z-this.c.z;if(dx*this.f.x+dy*this.f.y+dz*this.f.z<-14)return;const d=Math.sqrt(dx*dx+dy*dy+dz*dz)*this.zo*(K.isk=='b'?1:.92);if(this.yk&&d<(K.isk=='b'?2.1:3.1)&&dy<1.2)return;let q=d<YR?0:d<OR?1:2;let L=K.m[q];if(L.n>=L.kap&&q==0)L=K.m[1];if(L.n>=L.kap)return;
+ koy(ad,x,y,z,ry,rx,sc,f0,f1,fr,onc,vr,kan,tohum){const K=this.k[ad];if(!K)return;const dx=x-this.c.x,dy=y-this.c.y,dz=z-this.c.z;if(dx*this.f.x+dy*this.f.y+dz*this.f.z<-14)return;const d=Math.sqrt(dx*dx+dy*dy+dz*dz)*this.zo*(K.isk=='b'?1:.92);if(this.yk&&d<(K.isk=='b'?3:5.2)&&dy<1.6)return;let q=d<YR?0:d<OR?1:2;let L=K.m[q];if(L.n>=L.kap&&q==0)L=K.m[1];if(L.n>=L.kap)return;
   const i=L.n++,e=L.m.instanceMatrix.array,o=i*16,c=Math.cos(ry),s=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);e[o]=c*sc;e[o+1]=0;e[o+2]=-s*sc;e[o+3]=0;e[o+4]=s*sx*sc;e[o+5]=cx*sc;e[o+6]=c*sx*sc;e[o+7]=0;e[o+8]=s*cx*sc;e[o+9]=-sx*sc;e[o+10]=c*cx*sc;e[o+11]=0;e[o+12]=x;e[o+13]=y;e[o+14]=z;e[o+15]=1;
   const F=L.iF.array,G=L.iK.array,j=i*4;F[j]=f0;F[j+1]=f1;F[j+2]=fr;F[j+3]=onc;G[j]=vr;G[j+1]=kan;G[j+2]=tohum;G[j+3]=0}
  bit(){for(const k in this.k)for(const l of this.k[k].m){l.m.count=l.n;l.m.visible=l.n>0;if(l.n){for(const a of[l.m.instanceMatrix,l.iF,l.iK]){a.clearUpdateRanges();a.addUpdateRange(0,l.n*a.itemSize);a.needsUpdate=true}}}}
