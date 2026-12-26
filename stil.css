@@ -55,3 +55,9 @@ body.film::before,body.film::after{height:7vh}#etiketler{transition:opacity .4s}
 #basla{align-self:center;min-height:38px;padding:5px 16px;font-size:15px;opacity:.92}#emir{margin-right:74px}
 @media(max-width:760px){.et{font-size:10.5px}#gorev{font-size:15px;padding:7px 12px}}
 #yollar{position:absolute;inset:0;width:100%;height:100%}#yollar g{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:2 9}#yollar circle{stroke-dasharray:none;stroke-width:3}#c{touch-action:none}
+
+/* telefon: başlat düğmesi mikrofona binmez, ordugâhta yürüt düğmesi hep elin altında */
+#basla{min-height:48px}@media(max-width:800px){#basla{margin-right:74px}}
+.altta{position:sticky;bottom:0;margin:0 -18px calc(-26px - env(safe-area-inset-bottom,0px));padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 14px);z-index:1}.altta .ana{flex:1;min-height:52px;font-size:19px}
+#ordu summary small{display:block;color:var(--sol);font-weight:500;font-size:15px}#ordu .say{float:right}#ordu .birler{margin-top:8px}
+@media(max-height:480px){#guc{max-width:220px}#ust{padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}#alt{max-width:none;padding-left:calc(12px + env(safe-area-inset-left,0px))}#gorev{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:min(50vw,430px);font-size:14px;margin:0!important}#emir:not([hidden])~#basla{display:none}#emir:not([hidden]){margin-left:auto;width:min(44vw,380px)}#basla{justify-self:end;margin-right:calc(74px + env(safe-area-inset-right,0px))}}
