@@ -1,7 +1,7 @@
 // Gerçek taramalardan ve fotoğraflardan çevre: zemin, ağaç, ot, kaya, kerpiç, duman, su.
-import{resim}from'./indir.js?v=54';
+import{resim}from'./indir.js?v=55';
 import * as THREE from '../lib/three.module.min.js';
-import{BITKI}from'./doga-veri.js?v=54';
+import{BITKI}from'./doga-veri.js?v=55';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),SUR='1',V=THREE.Vector3;
 export const ortak={uT:{value:0},bulut:{value:1},gokU:{value:new THREE.Color()},gokA:{value:new THREE.Color()},gunR:{value:new THREE.Color()},gunY:{value:new V(0,1,0)},yag:{value:0}};
 const BEK=[],dk=(ad,o={})=>{const t=new THREE.Texture();BEK.push(resim('doku/'+(MOB&&/^(cam|cayir|duman)/.test(ad)?ad.replace('.','-k.'):ad)+'?v='+SUR,'harita').then(m=>{t.image=m;t.needsUpdate=true}));t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=o.tek?THREE.ClampToEdgeWrapping:THREE.RepeatWrapping;t.anisotropy=o.an??(MOB?4:8);if(o.ters)t.flipY=false;return t};
@@ -27,12 +27,12 @@ float fb(vec2 p){return vn(p)*.55+vn(p*2.13+7.)*.3+vn(p*4.31+3.)*.15;}
 float blt(vec2 p,float t){return smoothstep(.38,.66,fb(p*.011+vec2(t*.0035,t*.0012)));}`;
 // ---- zemin
 const CN=256;let ct=null,cv=null,kirli=false,ctZ=0,BO=[380,390];
-export function zemin(boy,{agirlik,ton,kuruluk=0,kar=0,cag}){BO=boy;cv=new Uint8Array(CN*CN*4);for(let j=0;j<CN;j++)for(let i=0;i<CN;i++){const a=agirlik((i+.5)/CN*boy[0]-boy[0]/2,(j+.5)/CN*boy[1]-boy[1]/2),k=(j*CN+i)*4;for(let q=0;q<4;q++)cv[k+q]=Math.max(0,Math.min(255,a[q]*255))}
+export function zemin(boy,{agirlik,ton,kuruluk=0,kar=0,saban=0,cag}){BO=boy;cv=new Uint8Array(CN*CN*4);for(let j=0;j<CN;j++)for(let i=0;i<CN;i++){const a=agirlik((i+.5)/CN*boy[0]-boy[0]/2,(j+.5)/CN*boy[1]-boy[1]/2),k=(j*CN+i)*4;for(let q=0;q<4;q++)cv[k+q]=Math.max(0,Math.min(255,a[q]*255))}
  ct?.dispose();ct=new THREE.DataTexture(cv,CN,CN);ct.magFilter=ct.minFilter=THREE.LinearFilter;ct.needsUpdate=true;
- const m=new THREE.MeshStandardMaterial({roughness:.9,metalness:0});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{...gokUn(),yag:ortak.yag,nO:{value:YD.ot},nK:{value:YD.kuru},nF:{value:YD.orman},nT:{value:YD.tas},tO:{value:DK.ot},tK:{value:DK.kuru},tF:{value:DK.orman},tT:{value:DK.tas},tM:{value:ct},ton:{value:new THREE.Color(ton)},kuruluk:{value:kuruluk},kar:{value:kar},boy:{value:new THREE.Vector2(...boy)},uT:ortak.uT,blk:ortak.bulut});
+ const m=new THREE.MeshStandardMaterial({roughness:.9,metalness:0});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{...gokUn(),yag:ortak.yag,nO:{value:YD.ot},nK:{value:YD.kuru},nF:{value:YD.orman},nT:{value:YD.tas},tO:{value:DK.ot},tK:{value:DK.kuru},tF:{value:DK.orman},tT:{value:DK.tas},tM:{value:ct},ton:{value:new THREE.Color(ton)},kuruluk:{value:kuruluk},kar:{value:kar},saban:{value:saban},boy:{value:new THREE.Vector2(...boy)},uT:ortak.uT,blk:ortak.bulut});
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 wP;varying float eg;').replace('#include <begin_vertex>','#include <begin_vertex>\nwP=position;eg=normal.y;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec3 wP;varying float eg;uniform sampler2D tO,tK,tF,tT,tM;uniform vec3 ton;uniform float kuruluk,kar,uT,blk,yag;uniform vec2 boy;uniform sampler2D nO,nK,nF,nT;${GUR}${GOKF}
+varying vec3 wP;varying float eg;uniform sampler2D tO,tK,tF,tT,tM;uniform vec3 ton;uniform float kuruluk,kar,uT,blk,yag,saban;uniform vec2 boy;uniform sampler2D nO,nK,nF,nT;${GUR}${GOKF}
 const mat2 DN=mat2(.79,-.61,.61,.79);vec4 YZ;float SU_;
 vec4 yz(sampler2D t,vec2 p,float n,vec2 a,vec2 b){vec4 q=textureGrad(t,p,a,b);vec4 w=textureGrad(t,DN*p*.41+.37,DN*a*.41,DN*b*.41);q.xy=q.xy*2.-1.;w.xy=(w.xy*2.-1.)*DN*.8;return mix(q,w,n);}
 // su birikintisine düşen damlaların halkaları
@@ -48,12 +48,13 @@ float lm(vec3 c){return dot(c,vec3(.3,.59,.11));}`).replace('#include <map_fragm
  float wK=smoothstep(.36,.62,M.r+g*.62+(.42-lm(k))*.3),wF=smoothstep(.32,.68,M.g+g*.5),wT=smoothstep(.36,.62,M.b+g*.55+(1.-eg)*1.1);
  vec3 c=mix(o,f,wF);c=mix(c,t,wT);c=mix(c,k,wK);c*=mix(1.,.52,smoothstep(.25,.9,M.a+(n2-.5)*.4));
  if(kar>0.){float ks=clamp(kar*1.25-wK*.55-wF*.25+(n2-.5)*.6-(1.-eg)*1.3,0.,1.);c=mix(c*.8,vec3(.52,.565,.63)*(.80+.16*n3+.22*n1+(n2-.5)*.18),smoothstep(.28,.6,ks));}
+ if(saban>0.){float sf=sin(P.x*3.6+n1*1.4),su=smoothstep(110.,25.,length(vViewPosition))*.75+.25;c*=mix(1.,.66+.34*smoothstep(-.5,.7,sf),saban*su);}
  c*=.80+.42*n1;c*=mix(1.,mix(.66,1.06,blt(P,uT)),blk);YK=lm(c);
  {vec2 gx=dFdx(P),gy=dFdy(P);float a3=wK,a2=wT*(1.-wK),a1=wF*(1.-wT)*(1.-wK),a0=(1.-wF)*(1.-wT)*(1.-wK);YZ=vec4(0.);if(a0>.03)YZ+=yz(nO,P*.13,kr,gx*.13,gy*.13)*a0;if(a3>.03)YZ+=yz(nK,P*.085,kr,gx*.085,gy*.085)*a3;if(a1>.03)YZ+=yz(nF,P*.12,kr,gx*.12,gy*.12)*a1;if(a2>.03)YZ+=yz(nT,P*.1,kr,gx*.1,gy*.1)*a2;}
  float nem=clamp(M.a*.9+yag*.5,0.,1.);SU_=yag*smoothstep(.53,.60,n1*.62+M.a*.2+M.r*.16+(n2-.5)*.16)*smoothstep(.86,.95,eg);
  c*=mix(1.,YZ.a,1.-kar*.6);c*=1.-yag*.18;c=mix(c,c*vec3(.42,.40,.38),SU_);diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(clamp(YZ.b+.06,.45,1.),.34,nem*.75);roughnessFactor=mix(roughnessFactor,.07,SU_);if(kar>0.)roughnessFactor=mix(roughnessFactor,.55,kar*.7);').replace('#include <emissivemap_fragment>',`
  {vec3 wn=normalize((vec4(normal,0.)*viewMatrix).xyz),wv=normalize(cameraPosition-wP);float F=pow(1.-max(0.,dot(wn,wv)),4.);totalEmissiveRadiance+=gok(reflect(-wv,wn))*(SU_*(.10+.75*F)+(1.-SU_)*(1.-roughnessFactor)*(.02+.16*F))*.8;}`).replace('#include <opaque_fragment>','#include <opaque_fragment>\n gl_FragColor.a=1.-SU_*.9;').replace('#include <normal_fragment_maps>',`
- {vec2 gg=YZ.xy*mix(1.,.45,kar)*(1.-SU_)*.85+hlk(wP.xz)*SU_*yag*.22*smoothstep(90.,20.,length(vViewPosition));vec3 wn=(vec4(normal,0.)*viewMatrix).xyz;wn=mix(wn,vec3(0.,1.,0.),SU_*.8);normal=normalize((viewMatrix*vec4(normalize(wn-vec3(gg.x,0.,gg.y)),0.)).xyz);}`)};return m}
+ {vec2 gg=(YZ.xy+vec2(cos(P.x*3.6+n1*1.4)*.42*saban,0.))*mix(1.,.45,kar)*(1.-SU_)*.85+hlk(wP.xz)*SU_*yag*.22*smoothstep(90.,20.,length(vViewPosition));vec3 wn=(vec4(normal,0.)*viewMatrix).xyz;wn=mix(wn,vec3(0.,1.,0.),SU_*.8);normal=normalize((viewMatrix*vec4(normalize(wn-vec3(gg.x,0.,gg.y)),0.)).xyz);}`)};return m}
 // savaş toprağı çiğner: otlar çamura döner
 export function cigne(x,z,r,k){if(!cv)return;const i0=(x/BO[0]+.5)*CN,j0=(z/BO[1]+.5)*CN,q=r/BO[0]*CN;for(let j=Math.max(0,Math.floor(j0-q));j<=Math.min(CN-1,j0+q);j++)for(let i=Math.max(0,Math.floor(i0-q));i<=Math.min(CN-1,i0+q);i++){const d=Math.hypot(i+.5-i0,j+.5-j0)/q;if(d<1){const a=(j*CN+i)*4;cv[a]=Math.min(225,cv[a]+k*(1-d)*255);cv[a+3]=Math.min(120,cv[a+3]+k*.35*(1-d)*255)}}kirli=true}
 export function guncelle(dt){ortak.uT.value+=dt;ctZ-=dt;if(kirli&&ctZ<0){ct.needsUpdate=true;kirli=false;ctZ=.8}}

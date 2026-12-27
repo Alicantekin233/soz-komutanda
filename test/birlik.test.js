@@ -27,6 +27,12 @@ Birinci okçu, ikinci okçu, ateş!|1ok,2ok ates
 işaretimle 2. süvari saldırsın|2su saldir
 köprüyü geçin|hepsi git karsi
 süvariler geçsin sağa|suvari git sag
-4. okçu ileri|YOK`.split('\n');
+4. okçu ileri|YOK
+boş kurtlar geri çekilsin|1pi cekil geri
+Kartallar ileri|3pi git ileri
+Demir Duvar bomba atsın|2pi bomba
+Boz Kurtlar el bombası atın|1pi bomba
+Kızıl pençeler saldırın|1su saldir
+2. piyade süvarilere bomba at|2pi bomba`.split('\n');
 let k=0;for(const l of B){const[s,b]=l.split('|'),bb=X.birlikBul(s,bl,[]),c=bb.hata&&!bb.ozne.length?'YOK':X.birlikBagla(X.coz(bb.t,[]).emir,bb,bl).map(e=>(e.ids?e.ids.map(kis).join():(e.u||[]).join())+(e.adet?'*'+e.adet:'')+' '+e.act+(e.yer?.trim()?' '+e.yer.trim():'')+(e.dostId?' >'+kis(e.dostId):'')).join(';');if(c!=b){k++;console.log('X',s,'\n  beklenen:',b,'\n  çıkan   :',c)}}
 console.log(B.length+' birlik emri, sorun '+k);process.exit(k?1:0);

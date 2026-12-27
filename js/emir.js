@@ -12,7 +12,7 @@ const ACT=[
  ['gelgit',/^xgelgit$/],['vurkac',/^xvurkac$/],['gizli',/^xgizli$/],['sessiz',/^xsessiz$/],['marssus',/^xmarssus$/],['mars',/^xmars$/],['boru',/^xboru$/],['tahrik',/^xtahrik$/],['duello',/^xduello$/],['cagri',/^xcagri$/],['elci',/^xelci$/],['aldat',/^xaldat$/],['yak',/^xyak$/],['alev',/^xalev$/],['mesale',/^xmesale$/],['sondur',/^xsondur$/],['attanin',/^xattanin$/],['atabin',/^xatabin$/],['kalkanin',/^xkalkanin$/],['kalkan',/^xkalkan$/],['siperkaz',/^xsiperkaz$/],['kazik',/^xkazik$/],['yat',/^xyat$/],['comel',/^xcomel$/],['kalk',/^xkalk$/],['yaylim',/^xyaylim$/],['serbest',/^xserbest$/],['idareli',/^xidareli$/],['sacma',/^xsacma$/],['gozcu',/^xgozcu$/],['yarali',/^xyarali$/],['birak',/^xbirak$/],['kovala',/^xkovala$/],['bayrak',/^xbayrak$/],['dua',/^xdua$/],['yemin',/^xyemin$/],['sarki',/^xsarki$/],['yemek',/^xyemek$/],['gul',/^xgul$/],['alkis',/^xalkis$/],['nara',/^xnara$/],['hilal',/^xhilal$/],['kiskac',/^xkiskac$/],['cekic',/^xcekic$/],
  ['dizhilal',/^xdizhilal$/],['karsila',/^xkarsila$/],['degis',/^xdegis$/],['nisan',/^xnisan$/],['sahte',/^xsahte$/],['git',/^xkarsi$/],['eslik',/^(eslik|katil|refakat)/],
  ['takip',/^(arkamdan|pesimden|pesime|arkama|benimle|takip)/],['pusu',/^(pusu|saklan|gizlen)/],
- ['kusat',/^(kusat|cevir|dolan|dolas|sarin|sarsin|arkasin|arkalarin|arkadan)/],['sahte',/^(sahte|yalandan|kacar)/],['hava',/^(ucak|bomba)/],
+ ['kusat',/^(kusat|cevir|dolan|dolas|sarin|sarsin|arkasin|arkalarin|arkadan)/],['sahte',/^(sahte|yalandan|kacar)/],['hava',/^(ucak|xucak$)/],['bomba',/^(bomba|humbara|granat|comlek|comleg)/],
  ['yakin',/^(gogus|kilic|sungu|hancer)/],['koru',/^(koru|destek|yardim|kolla|muhafaza)/],['birles',/^(birles|kaynas)/],['ayril',/^(ayril|bolun|ikiye)/],
  ['iptal',/^(vazgec|iptal|bosver)/],['devam',/^(devam|surdur)/],['hizlan',/^(hizlan|kos|dortnala|acele|cabuk|hizli)/],['yavasla',/^(yavas|agir$)/],['dinlen',/^(dinlen|nefes|mola)/],
  ['bicim',/^(dizil|rastgele|karisik|kare|kama|dag(in|il)|sik$|siki|sikis|saf$|safa|saflar|hat$|hatta|duzen|hizaya|hizalan|sira$|siraya)/],
@@ -95,7 +95,7 @@ const ESAN=[[/ (hucum|savas|saldiri|taarruz) (boru)/g,' $2'],[/ muzig\w*/g,' muz
  [/ (isaretimle|isaretim uzerine|isaret(im)?i? (verince|gorunce)|isaret verdigimde|komutumla|emrimle|ben (deyince|diyince|soyleyince|dediginde|dedigimde))/g,' xisaret'],[/ (onlerini|onunu|yollarini|yolunu) kes\w*| karsila(yin|sin|sinlar)?(?= )| gecit verme\w*| onlari durdur\w*/g,' xkarsila'],
  [/ (dusman\w* )?(iceri\w*|uzerini\w*|pesini\w*|tuzag\w*) (cek|tak|dusur)\w*/g,' xsahte'],[/ tuzak\w*( kur\w*)?/g,' pusu kurun'],[/ (dusman\w* )?oyala\w*/g,' xvurkac'],[/ (ele gecir|sustur|imha et|bertaraf et|yok et|temizle|darmadagin et|perisan et)\w*/g,' vurun'],[/ siper\w*(den|dan) cik\w*/g,' ayaga kalkin'],[/ siperlere( gir\w*)?/g,' sipere gir'],[/ yer\w* degis(tir)?\w*/g,' xdegis'],[/ (dayan|diren)(sin|sinlar|iyoruz)?(?= )/g,' yerinde kalsin'],
  [/ (son surat|tam gaz|var gucunuzle|dortnala|tam hiz|depar|dort nala)/g,' dortnala'],[/ (cullan|uzerlerine cok|tepelerine bin|giris(in|sin))\w*/g,' saldirin']];
-function kalipla(s){for(const[r,k]of ESAN)s=s.replace(r,k);s=s.replace(/(^| )ateskes(?= |$)/g,'$1ates kes').replace(/ geri bas\w*/g,' geri cekilin').replace(/ (sag|sol) (kanat|cenah)(?= )/g,' $1daki birlik').replace(/ (merkez|orta)(?= (dur|ileri|geri|yerin|bekle|git|saldir|cekil|kal|ates)\w*)/g,' ortadaki birlik').replace(/ kanatlar(?= )/g,' kanatdaki birlik');for(const[r,k]of KALIP)s=s.replace(r,(m,...a)=>{const y=(m.match(/ (sag|sol)\w*/)||[])[1];return ' x'+k+(y&&k=='yak'?' '+y:'')});return s.replace(/\s+/g,' ')}
+function kalipla(s){if(/ (bomba|humbara|granat|comle[kg])/.test(s)){s=s.replace(/ (firlat|savur|salla|kullan|patlat)\w*/g,' ').replace(/ at(?= )/g,' ').replace(/ el (bomba)/g,' $1').replace(/ (ates|atesli|neft|yag) (comle)/g,' $2');if(/ (topcu\w*|toplar\w*)( \w+)* bombala/.test(s))s=s.replace(/ bombala\w*/g,' ates edin');else if(/ (ucak|pilot|tayyare|havadan)/.test(s)||/ bomba\w* birak/.test(s))s=s.replace(/ bomba\w*/g,' xucak')}for(const[r,k]of ESAN)s=s.replace(r,k);s=s.replace(/(^| )ateskes(?= |$)/g,'$1ates kes').replace(/ geri bas\w*/g,' geri cekilin').replace(/ (sag|sol) (kanat|cenah)(?= )/g,' $1daki birlik').replace(/ (merkez|orta)(?= (dur|ileri|geri|yerin|bekle|git|saldir|cekil|kal|ates)\w*)/g,' ortadaki birlik').replace(/ kanatlar(?= )/g,' kanatdaki birlik');for(const[r,k]of KALIP)s=s.replace(r,(m,...a)=>{const y=(m.match(/ (sag|sol)\w*/)||[])[1];return ' x'+k+(y&&k=='yak'?' '+y:'')});return s.replace(/\s+/g,' ')}
 function coz(ham,son){let s=' '+nor(ham)+' ';const out=[];let taninan=0,top=0,sira=0,tasi=0;
  for(const[r,m] of ABSURT)if(r.test(s))return{emir:[],red:m,guven:1};
  const duz=s.replace(/[.,;!?]/g,' ').replace(/\s+/g,' ');let soru=null;for(const[n,q]of SORU)if(q.test(duz)){soru=n;break}
@@ -159,7 +159,7 @@ function coz(ham,son){let s=' '+nor(ham)+' ';const out=[];let taninan=0,top=0,si
   if(/(^| )ben (?!.*(koru|takip))/.test(' '+c.join(' '))&&o.yer&&!o.u.length){out.push({u:[],act:'kom',yer:o.yer.trim(),olc:o.olc});continue}
   if(acts.includes('don')){if(/geri(ye)?( |$)/.test(o.yer)&&!/arkani|yuzunu/.test(c.join(' '))&&!c.includes('geriye')&&!c.includes('arkaya')||/yerin|eski/.test(c.join(' ')))acts=['geridon']}
   else if(/eski yer|yerinize|yerine (git|gec|don)/.test(c.join(' '))&&!o.dost)acts=['geridon'];
-  const pr=['hilal','kiskac','cekic','marssus','mars','tahrik','duello','cagri','elci','aldat','yak','gozcu','bayrak','dua','yemin','sarki','yemek','gul','alkis','birak','kovala','alev','mesale','sondur','attanin','atabin','kalkanin','kalkan','siperkaz','kazik','yaylim','serbest','idareli','sacma','yarali','gelgit','vurkac','kalk','boru','nara','hava','sahte','ateskes','kovma','dizhilal','karsila','degis','nisan','geridon','don','iptal','devam','eslik','koru','birles','ayril','takip','yakin','pusu','kusat','cekil','saldir','bicim','ates','toparlan','bekle','git','dinlen','hizlan','yavasla'];
+  const pr=['hilal','kiskac','cekic','marssus','mars','tahrik','duello','cagri','elci','aldat','yak','gozcu','bayrak','dua','yemin','sarki','yemek','gul','alkis','birak','kovala','alev','mesale','sondur','attanin','atabin','kalkanin','kalkan','siperkaz','kazik','yaylim','serbest','idareli','sacma','yarali','gelgit','vurkac','kalk','boru','nara','hava','bomba','sahte','ateskes','kovma','dizhilal','karsila','degis','nisan','geridon','don','iptal','devam','eslik','koru','birles','ayril','takip','yakin','pusu','kusat','cekil','saldir','bicim','ates','toparlan','bekle','git','dinlen','hizlan','yavasla'];
   if(!dusmanVar&&/cali|orman|tepe|kopru|ev|kaya/.test(o.yer)&&c.some(t=>/^arka(sin|larin)/.test(t))&&!acts.includes('saldir')&&!c.some(t=>/^(dolan|dolas|kusat)/.test(t))){acts=acts.filter(a=>a!='kusat').concat('git');o.rel='arka';o.yer=o.yer.replace(/arka ?/g,'')}
   const cift=acts.includes('sessiz')&&(acts.includes('yat'))&&!acts.includes('git');
   const giz=acts.includes('gizli')||acts.includes('comel')&&acts.includes('sessiz')?'gizli':acts.includes('sessiz')?'sessiz':acts.includes('comel')?'comel':acts.includes('yat')?'yat':null;
@@ -180,6 +180,7 @@ function coz(ham,son){let s=' '+nor(ham)+' ';const out=[];let taninan=0,top=0,si
   if(['hilal','kiskac','cekic'].includes(o.act)){out.push(...{hilal:[{u:['piyade'],act:'sahte',yer:''},{u:['okcu'],act:'ates',yer:''},{u:['suvari'],act:'kusat',yer:'sag arka',part:.5,ne:'sn',v:3},{u:['suvari'],act:'kusat',yer:'sol arka',diger:1,ne:'sn',v:3}],kiskac:[{u:['suvari'],act:'kusat',yer:'sag',part:.5},{u:['suvari'],act:'kusat',yer:'sol',diger:1},{u:['piyade'],act:'saldir',yer:'',ne:'sn',v:5},{u:['okcu','topcu'],act:'ates',yer:''}],cekic:[{u:['piyade'],act:'saldir',yer:''},{u:['okcu','topcu'],act:'ates',yer:''},{u:['suvari'],act:'kusat',yer:'arka',ne:'temas'}]}[o.act].map(z=>({...z,makro:o.act})));continue}if(hizMod&&o.act!=hizMod)o.hizm=hizMod;
   if(hizMod&&o.act==hizMod&&(o.yer||o.dost)){o.hizm=hizMod;o.act='git'}
   if((o.act=='hizlan'||o.act=='yavasla'||!o.act)&&!olm&&/dusman\w* (ust|uzer)/.test(c.join(' '))){if(o.act)o.hizm=o.act;o.act='saldir'}
+  if(o.act=='bomba'&&/hepsi|tumu|butun (bomba|humbara|comle)|ne varsa/.test(c.join(' ')))o.hepsi=1;
   if(o.act=='bicim'&&!o.bic)o.bic='hat';
   if(o.act=='bekle'&&sn){tasi=sn;o.sure=sn}
   if(o.act=='takip'&&/geri /.test(o.yer))o.yer='';
@@ -231,7 +232,7 @@ function birlikBul(metin,bl,sonIds=[]){
  let W=nor(metin).replace(/([,;!?])/g,' $1 ').replace(/(\d)\.(?=\S)/g,'$1. ').replace(/([a-z])\./g,'$1 . ').trim().split(/\s+/).map(t=>/^[a-z]{4,}$/.test(t)&&!tipi(t)&&!SIRA[t]?duzelt(t):t);
  const cik=[],ozne=[],dostlar=[],haric=[],diri=u=>u.n>0&&!u.kac;let hata=null;
  // birlik adları
- const adlar=bl.filter(u=>u.badi&&diri(u)).map(u=>[u,nor(u.badi).split(' ').map((x,i,z)=>i==z.length-1?x.replace(/(lar|ler|lari|leri|i)$/,''):x)]);
+ const adlar=bl.filter(u=>u.badi&&u.n>0).map(u=>[u,nor(u.badi).split(' ').map((x,i,z)=>i==z.length-1?x.replace(/(lar|ler|lari|leri|i)$/,''):x)]);
  const cekim=(t,sonra)=>/(yla|yle|larla|lerle)$/.test(t)?'l':/^(ile)$/.test(sonra||'')?'L':/(ya|ye|ine|lara|lere)$/.test(t)&&!/^yaya$/.test(t)?'d':/(nun|nin|larin|lerin)$/.test(t)?'g':/(yu|yi|ini|lari|leri)$/.test(t)?'a':'s';
  const yaz=(us,t,k)=>{ // us: birlikler, t: eki taşıyan sözcük, k: sonraki sözcüğün yeri
   let c=cekim(t,W[k]);if(c=='L'){c='l';k++}const kal=[];for(let j=k;j<W.length&&!/^[.,;!?]$/.test(W[j])&&!(tipi(W[j])&&siraNo(W[j-1]));j++)kal.push(W[j]);const n=kal[0]||'';
@@ -240,9 +241,13 @@ function birlikBul(metin,bl,sonIds=[]){
   else if(c=='d'){if(/^(soyle|emret|haber|bildir|ilet)/.test(n)){c='s';k++}else if(kal.some(x=>/^(saldir|vur|hucum|ates|dal|yuklen|carp)/.test(x))){cik.push(W[k-1]);return k}}
   else if(c=='a'){if(kal.some(x=>/^(koru|destek|kolla|takip|izle)/.test(x)))c='d';else if(kal.some(x=>/^(vur|ez|dagit|bic|dov|oldur|bas)/.test(x))){cik.push(W[k-1]);return k}else c='s'}
   for(const u of c=='s'?us:us.slice(0,1)){cik.push(`qb${c}${u.id}${u.type}`);if(c=='s'&&!ozne.includes(u.id))ozne.push(u.id);if(c!='s')dostlar.push(u.id)}return k};
+ // "boş kurtlar" -> Boz Kurtlar; adın son sözü tek başına da yeter: "Kartallar ileri"
+ const son_=x=>x.replace(/(lar|ler)?(i|u|a|e|in|un|ini|unu|ina|una|im|um|imiz|umuz)?$/,''),adBenzer=(w,i)=>{if(/^qb/.test(w[i]||'')||!/^[a-z]{3,}$/.test(w[i]||''))return null;let en=null,bd=.2;for(const[u,p]of adlar){if(p.length>1&&/^[a-z]{3,}$/.test(w[i+1]||'')&&!tipi(w[i+1])){const x=(w[i]+son_(w[i+1])),y=p.join(''),L=Math.max(y.length,6),d=sesUzak(x,y,.3*L)/L;if(d<bd){bd=d;en={u,k:2}}}
+  const s=p.at(-1);if(p.length>1&&s.length>4&&(w[i].startsWith(s+'l')||w[i]==s)&&adlar.filter(z=>z[1].at(-1)==s).length==1&&!tipi(w[i])&&!YER.some(z=>z[1].test(w[i]))&&!ACT.some(z=>z[1].test(w[i]))){en={u,k:1};break}}return en};
  for(let i=0;i<W.length;){const dus=/^dusman/.test(W[i-1]||'')||/^dusman/.test(W[i-2]||'')&&siraNo(W[i-1]);
   // ad
   const a=!dus&&adlar.find(([u,p])=>p.every((x,j)=>j==p.length-1?(W[i+j]||'').startsWith(x):W[i+j]==x)||p.length>1&&(W[i]||'').startsWith(p.join('')));
+  const b=!a&&!dus&&adBenzer(W,i);if(b){let k=i+b.k,t=W[k-1];if(BIR.test(W[k]||''))t=W[k++];i=yaz([b.u],t,k);continue}
   if(a){let k=i+((W[i]||'').startsWith(a[1].join(''))?1:a[1].length),t=W[k-1];if(BIR.test(W[k]||''))t=W[k++];i=yaz([a[0]],t,k);continue}
   // "diğer okçu"
   if(!dus&&/^(diger|oteki|obur)$/.test(W[i])&&tipi(W[i+1])){const p=tipi(W[i+1]),us=bl.filter(u=>u.type==p&&diri(u)&&!sonIds.includes(u.id)&&!ozne.includes(u.id));if(us.length){let k=i+2,t=W[i+1];if(BIR.test(W[k]||''))t=W[k++];i=yaz(us,t,k);continue}}
