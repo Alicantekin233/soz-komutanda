@@ -13,3 +13,9 @@ binding = "AI"
 name = "SINIR"
 namespace_id = "7301"
 simple = { limit = 60, period = 60 }
+
+# günlük sayaçlar ve günün savaşı sıralaması (sema.sql)
+[[d1_databases]]
+binding = "DB"
+database_name = "soz-komutanda"
+database_id = "db63d901-3070-4c80-b126-9ca9d4307ea1"

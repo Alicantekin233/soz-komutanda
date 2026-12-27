@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Söz Komutanda: oyun sayacı</title>
+<style>
+:root{color-scheme:dark;--bg:#34121a;--koyu:#240b11;--ink:#fff3e2;--sol:#e2b9ad;--al:#d8322f;--pir:#f4c14a;--yes:#6fbf73}
+*{box-sizing:border-box}body{margin:0;background:var(--koyu);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 40px;display:grid;gap:14px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 8px}p{margin:0}.sol{color:var(--sol);font-size:14px}
+.bas{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button,a.d{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:0;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none}button[aria-pressed=true]{background:var(--al)}
+.kart{background:var(--bg);border-radius:12px;padding:14px}.karar{border-left:5px solid var(--pir)}.karar li{margin:4px 0}.karar ul{margin:6px 0 0;padding-left:20px}
+.sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.sayilar div{background:var(--bg);border-radius:12px;padding:12px}.sayilar b{display:block;font-size:26px;color:var(--pir)}
+.iki{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:right;padding:5px 6px;border-bottom:1px solid #4a1d27}th:first-child,td:first-child{text-align:left}th{color:var(--sol);font-weight:600}
+.cub{height:8px;background:var(--koyu);border-radius:4px;overflow:hidden;min-width:60px}.cub i{display:block;height:100%;background:var(--pir)}.kotu{color:#ff9b8f;font-weight:700}.iyi{color:var(--yes)}
+.kay{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+ <div class="bas"><div><h1>Oyun sayacı</h1><p class="sol" id="alt">Yükleniyor…</p></div><div><button id="yen">Yenile</button> <a class="d" href="./">Oyuna dön</a></div></div>
+ <div class="kart karar"><h2>Ne yapmalı?</h2><ul id="karar"><li>Yükleniyor…</li></ul></div>
+ <div class="sayilar" id="bugun"></div>
+ <div class="kart"><div class="bas"><h2>Oyuncu nerede bırakıyor?</h2><div id="sure"><button data-g="1">Bugün</button> <button data-g="7" aria-pressed="true">7 gün</button> <button data-g="30">30 gün</button></div></div><div class="kay"><table id="huni"></table></div><p class="sol">Başlayan, yeniden denemeleri de sayar. Bırakma, bir önceki savaşı kazanıp bunu kazanamayanların payıdır.</p></div>
+ <div class="iki">
+  <div class="kart"><h2>Geri dönüyorlar mı?</h2><div class="kay"><table id="donus"></table></div><p class="sol">İlk gün oynayanlardan ertesi gün ve bir hafta sonra yeniden açanlar.</p></div>
+  <div class="kart"><h2>Ses hakkı</h2><div class="kay"><table id="ses"></table></div><p class="sol">Günlük ücretsiz hak 10.000 birim, 03:00'te sıfırlanır. Sayılar tahminidir.</p></div>
+  <div class="kart"><h2>Mikrofon</h2><table id="mik"></table></div>
+  <div class="kart"><h2>Ülkeler</h2><table id="ulke"></table></div>
+  <div class="kart"><h2>Günün savaşı</h2><table id="gunun"></table><p class="sol" id="gunalt"></p></div>
+ </div>
+ <p class="sol">Burada yalnız sayılar var. Kimlik, ses ve söylenen söz tutulmaz. Sıralamada ülke, lakap ve puan görünür.</p>
+</main>
+<script src="ayar.js"></script>
+<script>
+const S=(window.SES_SUNUCU||'').replace(/\/$/,''),$=i=>document.getElementById(i),es=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const ULKE={turkiye:'Türkiye',osmanli:'Osmanlı',roma:'Roma',bizans:'Bizans',almanya:'Almanya',ingiltere:'İngiltere',amerika:'Amerika',rusya:'Rusya',cin:'Çin',japonya:'Japonya'};
+let V=null,GUN=7;
+const yuzde=(a,b)=>b?Math.round(a/b*100)+'%':'-',gunEk=(g,n)=>new Date(Date.parse(g+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),kisa=g=>g.slice(8)+'.'+g.slice(5,7);
+function topla(gun){const bas=gunEk(V.gun,1-gun),t={};for(const r of V.s)if(r.gun>=bas)t[r.ad]=(t[r.ad]||0)+r.n;return a=>t[a]||0}
+function gunde(g){const t={};for(const r of V.s)if(r.gun==g)t[r.ad]=r.n;return a=>t[a]||0}
+function ciz(){
+ const b=gunde(V.gun),t=topla(GUN),t7=topla(7),noron=b('n_anla')+b('n_duy');
+ $('alt').textContent=`Bugün ${kisa(V.gun)}. Son 30 günün sayıları.`;
+ $('bugun').innerHTML=[['Açılış',b('ac')],['Yeni oyuncu',b('g0')],['1. savaşa başlayan',b('s1_b')],['1. savaşı kazanan',b('s1_z')],['Günün savaşı',b('gun_b')],['Ses hakkı',yuzde(noron,10000)]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join('');
+ // huni
+ let h='<tr><th>Adım</th><th>Başlayan</th><th>Kazanan</th><th>Yenilgi payı</th><th>Bırakma</th><th></th></tr>',enB=null,enY=null;const s1=Math.max(1,t('s1_z'),t('g0'));
+ h+=`<tr><td>Yeni oyuncu</td><td>${t('g0')}</td><td></td><td></td><td></td><td></td></tr><tr><td>İlk ekranda seçti</td><td>${t('ilk_mik')+t('ilk_sessiz')}</td><td></td><td></td><td class="${t('g0')>=10&&t('ilk_mik')+t('ilk_sessiz')<t('g0')*.7?'kotu':''}">${t('g0')?yuzde(Math.max(0,t('g0')-t('ilk_mik')-t('ilk_sessiz')),t('g0')):'-'}</td><td></td></tr>`;
+ for(let i=1;i<=12;i++){const bs=t(`s${i}_b`),z=t(`s${i}_z`),y=t(`s${i}_y`),on=i==1?t('ilk_mik')+t('ilk_sessiz')||bs:t(`s${i-1}_z`),br=on?Math.max(0,1-z/on):null,yp=z+y?y/(z+y):null;
+  if(br!=null&&on>=10&&(!enB||br>enB[1]))enB=[i,br,on,bs];if(yp!=null&&z+y>=10&&(!enY||yp>enY[1]))enY=[i,yp];
+  h+=`<tr><td>${i}. savaş</td><td>${bs}</td><td>${z}</td><td class="${yp>.6?'kotu':''}">${yp==null?'-':Math.round(yp*100)+'%'}</td><td class="${br>.5?'kotu':''}">${br==null?'-':Math.round(br*100)+'%'}</td><td><div class="cub"><i style="width:${Math.min(100,z/s1*100)}%"></i></div></td></tr>`}
+ $('huni').innerHTML=h;
+ // geri dönüş
+ let d='<tr><th>İlk gün</th><th>Yeni</th><th>Ertesi gün</th><th>7. gün</th></tr>',d1a=0,d1b=0;for(let i=1;i<=10;i++){const g=gunEk(V.gun,-i),n=gunde(g)('g0');if(!n)continue;const e=gunde(gunEk(g,1))('g1'),y=gunEk(g,7)<=V.gun?gunde(gunEk(g,7))('g7'):null;d1a+=e;d1b+=n;d+=`<tr><td>${kisa(g)}</td><td>${n}</td><td>${e} (${yuzde(e,n)})</td><td>${y==null?'-':y+' ('+yuzde(y,n)+')'}</td></tr>`}
+ $('donus').innerHTML=d1b?d:'<tr><td class="sol">Dünden önce yeni oyuncu yok. Yarın dolmaya başlar.</td></tr>';
+ // ses hakkı
+ let s='<tr><th>Gün</th><th>Ses çözme</th><th>Yapay zekâ</th><th>Harcanan</th><th></th></tr>';for(let i=0;i<7;i++){const g=gunEk(V.gun,-i),x=gunde(g),n=x('n_anla')+x('n_duy');s+=`<tr><td>${kisa(g)}</td><td>${x('duy')}</td><td>${x('anla')}</td><td class="${n>9000?'kotu':''}">${n}</td><td><div class="cub"><i style="width:${Math.min(100,n/100)}%"></i></div></td></tr>`}$('ses').innerHTML=s;
+ const sv=Array.from({length:12},(_,i)=>t(`s${i+1}_b`)).reduce((a,b)=>a+b,0)+t('gun_b');
+ $('mik').innerHTML=`<tr><td>İlk ekranda mikrofonu açan</td><td>${t('ilk_mik')}</td></tr><tr><td>İlk ekranda mikrofonsuz seçen</td><td>${t('ilk_sessiz')}</td></tr><tr><td>Mikrofon izni vermeyen</td><td>${t('mik_red')}</td></tr><tr><td>Mikrofonsuz oynanan savaş</td><td>${t('sessiz')} (${yuzde(t('sessiz'),sv)})</td></tr><tr><td>Ses hakkı dolduğu için düşen</td><td class="${t('ses_dolu')?'kotu':''}">${t('ses_dolu')}</td></tr>`;
+ const ul=Object.keys(ULKE).map(k=>[ULKE[k],t('ulke_'+k)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),um=Math.max(1,...ul.map(x=>x[1]));
+ $('ulke').innerHTML=ul.length?ul.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><div class="cub"><i style="width:${x[1]/um*100}%"></i></div></td></tr>`).join(''):'<tr><td class="sol">Henüz seçim yok.</td></tr>';
+ // karar satırları
+ const k=[];if(t7('g0')<10)k.push(`Son 7 günde ${t7('g0')} yeni oyuncu var. Sağlıklı karar için en az 10 gerek: önce oyunu birkaç kişiye daha oynat.`);
+ if(enB&&enB[1]>.4)k.push(enB[3]?`En çok oyuncu <b>${enB[0]}. savaşta</b> kaybediliyor: öncesini geçen ${enB[2]} kişinin ${Math.round(enB[1]*100)}%'i bunu kazanmadı. İlk bakılacak yer burası.`:`${enB[0]-1}. savaşı kazanan ${enB[2]} kişiden hiçbiri <b>${enB[0]}. savaşa</b> başlamadı. Aradaki ekranlara bak.`);
+ if(enY&&enY[1]>.6)k.push(`<b>${enY[0]}. savaş</b> fazla zor: denemelerin ${Math.round(enY[1]*100)}%'i yenilgi. Düşmanı azalt ya da ipucunu netleştir.`);
+ if(d1b>=10&&d1a/d1b<.2)k.push(`Ertesi gün dönenler ${yuzde(d1a,d1b)}. Ortalama oyunda bu %27 civarı: geri dönme sebebi zayıf.`);
+ if(t7('g0')>=10&&t7('ilk_mik')+t7('ilk_sessiz')<t7('g0')*.7)k.push('Yeni gelenlerin üçte birinden fazlası ilk ekranda hiçbir düğmeye basmadan çıkıyor: açılış ekranına bak.');
+ if(t7('mik_red')>t7('ilk_mik')*.3&&t7('ilk_mik')>=10)k.push('Mikrofonu açmak isteyenlerin çoğu izin vermiyor: izin öncesi kısa bir açıklama ekle.');
+ if(noron>8000)k.push(`Bugün ses hakkının ${yuzde(noron,10000)}'i harcandı. Oyuncu artarsa ses kesilir: ücretli plana geçmeyi düşün.`);
+ if(t7('ses_dolu'))k.push(`Son 7 günde ${t7('ses_dolu')} kez ses hakkı dolduğu için oyuncu mikrofonsuz kaldı.`);
+ $('karar').innerHTML=(k.length?k:['Şu an göze batan bir sorun yok.']).map(x=>`<li>${x}</li>`).join('')}
+async function gunun(){const b=gunde(V.gun);try{const r=await(await fetch(S+'/skor?gun='+V.gun)).json();$('gunun').innerHTML=r.ilk?.length?'<tr><th>Sıra</th><th>Ülke</th><th>Lakap</th><th>Puan</th></tr>'+r.ilk.map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${es(ULKE[x.ulke]||'-')}</td><td style="text-align:left">${es(x.lakap||'-')}</td><td>${x.puan}</td></tr>`).join(''):'<tr><td class="sol">Bugün henüz puan yok.</td></tr>';$('gunalt').textContent=`Bugün ${b('gun_b')} kez oynandı, ${b('gun_z')} zafer. Sıralamada ${r.toplam||0} komutan var.`}catch(e){$('gunun').innerHTML='<tr><td class="sol">Sıralama okunamadı.</td></tr>'}}
+async function yukle(){$('alt').textContent='Yükleniyor…';try{const r=await fetch(S+'/sayac');if(!r.ok)throw 0;V=await r.json();ciz();gunun()}catch(e){$('alt').textContent='Sayaç okunamadı. Bağlantıyı kontrol edip yenile.';$('karar').innerHTML='<li>Veri gelmedi.</li>'}}
+$('yen').onclick=yukle;$('sure').onclick=e=>{const g=e.target.dataset?.g;if(!g||!V)return;GUN=+g;for(const b of $('sure').children)b.setAttribute('aria-pressed',b==e.target);ciz()};yukle();
+</script>
+</body>
+</html>

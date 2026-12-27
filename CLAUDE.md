@@ -40,7 +40,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - `js/sahne3d.js` sahne, kamera, efekt; `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri
 - `manifest.webmanifest`, `simge/` oyunun bilgisayara ve ana ekrana kurulması. Önbellek işçisi (service worker) ekleme, iPhone'da açılışı kilitledi; `sw.js` yalnız eskisini söker. Açılış `index.html` içindeki `ACMA` ile izlenir
 - `js/ses.js` mikrofon (duyma eşiği telefonda ve bilgisayarda ayrıdır; servis yanıt vermezse tarayıcının ses tanımasına geçilir), `js/muzik.js` oyun sesleri, `js/konusma.js` askerlerin sesli cevapları (`js/konusma-veri.js` üretilir, elle değiştirme)
-- `sunucu/` konuşmayı yazıya ve emre çeviren Cloudflare servisi (`sunucu/README.md`)
+- `sunucu/` konuşmayı yazıya ve emre çeviren Cloudflare servisi (`sunucu/README.md`); aynı servis oyun sayacını ve günün savaşı sıralamasını da tutar (`sunucu/ek.js`). Oyun yalnız sayı gönderir (`Olc`, `js/oyun.js`): kimlik, ses, söz gönderilmez. Sayılar `sayac.html` sayfasında görünür
 - `araclar/ses`, `araclar/model` ses ve asker dosyalarını üretir; `araclar/deneme` deneme araçları (`araclar/README.md`)
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript. three.js `lib/` içinde.
 - Klasik betikler aynı genel alanı paylaşır; `sahne3d`, `asker`, `doga`, `son` modüldür.
