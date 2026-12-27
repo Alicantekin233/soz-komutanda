@@ -9,7 +9,7 @@ def koy(a):
     o=len(buf);buf.extend(a.tobytes());return[o,a.size]
 for k,m in M.items():
     l=[]
-    for q,ix in enumerate([m['I'].ravel(),*L[k]]):
+    for q,ix in enumerate([m['I'].ravel() if k=='fil1' else L[k][0],*L[k]]):  # insan ve atın ayrıntılısı artık model/tripo.bin içinde; buradakiler yedek
         ix=np.array(ix);u,te=np.unique(ix,return_inverse=True);X=m['X'][u];s=float(np.abs(X).max());G=m['G'][u].copy()
         g=np.floor(G*255+.5);g[:,0]+=255-g.sum(1)
         l.append(dict(s=s,p=koy((X/s*32767).round().astype('<i2')),n=koy((np.c_[m['N'][u],m['M'][u]]*127).round().astype('i1')),u=koy((np.clip(m['UV'][u],0,1)*65535).round().astype('<u2')),d=koy((m['D'][u]*65535).round().astype('<u2')),b=koy(m['S'][u].astype('u1')),w=koy(np.clip(g,0,255).astype('u1')),i=koy(te.ravel().astype('<u2'))))

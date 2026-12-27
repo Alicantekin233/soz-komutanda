@@ -30,6 +30,6 @@ Mikrofonu bir kez aç, emirlerini söyle; susturana kadar dinler. Ne dediğin ka
 
 ## Asker modelleri
 - `model/asker.bin`, `model/asker-*.webp`: 0 A.D. oyununun insan, at, fil, zırh ve silah modelleri ile hareketleri, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Birleştirildi, sadeleştirildi, tek doku atlasına toplandı; bu dosyalar da aynı lisansla paylaşılır. Tüfek, şako ve miğferler bu projede çizildi.
-- `model/tripo.bin`, `model/tripo-*.webp`, `araclar/model/tripo/*.glb`: zırhlı er, tüfekli ve siper eri bedenleri ile yürüyüş ve koşu hareketleri Tripo (https://www.tripo3d.ai) ile proje sahibinin hesabında üretildi. Ellerindeki silah ve kalkanlar 0 A.D. modelleridir, CC BY-SA 3.0; birleştirilmiş dosyalar da aynı lisansla paylaşılır.
+- `model/tripo.bin`, `model/tripo-*.webp`, `araclar/model/tripo/*.glb`: zırhlı er, pullu zırhlı er, okçu, tüfekli ve siper eri bedenleri, bağıran baş, savaş atı ile yürüyüş ve koşu hareketleri Tripo (https://www.tripo3d.ai) ile proje sahibinin hesabında üretildi. Ellerindeki silah ve kalkanlar 0 A.D. modelleridir, CC BY-SA 3.0; birleştirilmiş dosyalar da aynı lisansla paylaşılır.
 - `simge/*.png`: oyunun simgesi, `araclar/simge/simge.py` ile bu projede çizildi.
 - `model/ulke-*.bin`, `model/ulke-*.webp`: ülke kıyafetleri, 0 A.D. modellerinden ve yukarıdaki Tripo bedenlerinden, CC BY-SA 3.0. Börk, sivri miğfer, kalpak, üç köşeli şapka gibi başlıklar ve bayraklar bu projede çizildi.

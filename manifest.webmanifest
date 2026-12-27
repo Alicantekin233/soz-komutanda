@@ -14,17 +14,17 @@
  ],
  "icons": [
   {
-   "src": "simge/192.png?v=60",
+   "src": "simge/192.png?v=61",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "simge/512.png?v=60",
+   "src": "simge/512.png?v=61",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "simge/512-dolu.png?v=60",
+   "src": "simge/512-dolu.png?v=61",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

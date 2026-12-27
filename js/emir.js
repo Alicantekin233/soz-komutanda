@@ -309,6 +309,7 @@ function kameraSoz(metin,bl,sonIds=[]){const s=' '+nor(metin).replace(/[.,;!?](?
  const kisa=s.replace(/ (kamera\w*|biraz|daha|hadi|simdi|lutfen|bir|kamerayi|goruntuyu|ekrani|oraya|zoom|yap|et|bana|tekrar|yine|da|de|iyice|cok|az)(?= )/g,' ').replace(/\s+/g,' ').trim();
  if(!kam&&!bak&&!gen&&/ (dusman\w*|ustune|uzerine|tepeye|ormana|evlere|kopruye|nehre|saga|sola|sessizce|gizlice)(?= )/.test(s))return null; // askere söylenmiş
  const b=birlikBul(s,bl,sonIds);if(b.hata&&!b.ozne.length)return{tip:'yok',hata:b.hata};const q=[...b.t.matchAll(/qb[sdl](\d+)/g)].map(m=>+m[1]).filter(i=>i>0);
+ if(/ (yuz(u|un|une|unu|ler\w*)|surat\w*)(?= )/.test(s)&&(kam||bak||yak)){const tp=TIP2.filter(x=>s.split(' ').some(k=>x[1].test(k))).map(x=>x[0]);return{tip:'yuz',ids:q.length?q:bl.filter(u=>tp.includes(u.type)&&u.n>0&&!u.kac).map(u=>u.id)}}
  if(!kam&&!bak&&!gen&&!q.length&&!bl.some(u=>0)&&!/^(savasa|savas alanina|carpismaya|dovuse|kavgaya|catismaya|cepheye|on saflara) (yaklas|yakinlas)$/.test(kisa)&&!/^(yaklas|yakinlas|yaklastir|yakinlastir|yakina gel|yakindan|yakin|daha yakin\w*|uzaklas|uzaklastir|uzaktan|geri acil|geri cik)$/.test(kisa)&&!/^(okcu|suvari|piyade|topcu|atli)\w*(ya|ye|ra|re|a|e) (yaklas|yakinlas)$/.test(kisa))return null;
  if(gen||/ (herkesi|hepsini|hepinizi|orduyu|orduya|tumunu|meydani|meydana|herkese|savas alanini)(?= )/.test(s)&&!yak)return{tip:'genel'};
  if(/ dusman\w* komutan\w*| komutanlarini/.test(s))return{tip:'dkom'};
