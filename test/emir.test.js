@@ -1,5 +1,24 @@
 const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz,cagriBul,argoSil}');
 const B=`bomba atın|? bomba
+dalga dalga saldırın|? dalga
+piyadeler sırayla hücum etsin|piyade dalga
+okçular sırayla ateş etsin|okcu nobet
+nöbetleşe ateş edin|? nobet
+okçular geri çekilirken ateş etsin|okcu cekates
+ateş ederek geri çekilin|? cekates
+okçular düşmanı ateş altına alsın|okcu baski
+baskı ateşi açın|? baski
+piyadeler mızrak duvarı kursun|piyade mizrak
+mızrakları indirin|? mizrak
+sancağın etrafında toplanın|? sancak
+2. piyade yedekte beklesin|piyade yedek
+omuz omuza ilerleyin|? omuz
+ortayı yarın|? yar
+süvariler merkezi yarsın|suvari yar
+yorulanlar geri dinç olanlar öne|? nobetdegis
+ön safı değiştirin|? nobetdegis
+piyadeler genişlesin|piyade bicim
+okçular kol düzenine geçsin|okcu bicim
 piyadeler el bombası atsın|piyade bomba
 siperlere bomba atın|? bomba
 uçak bomba bıraksın|? hava

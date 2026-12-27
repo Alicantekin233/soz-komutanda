@@ -1,4 +1,5 @@
 from kur import *
+import tripo as TR
 A=Atlas()
 def noise(c,s=10,kalin=1):
     c=tuple(int(c[i:i+2],16) for i in(1,3,5))
@@ -34,16 +35,19 @@ def sapka(p,tip,taraf,kemik,M):
         else:silindir(p,0,.33,.27,.10,.24,0,.02,t,kemik,M,12,metal=.6);silindir(p,0,.27,.13,.24,.48,0,.03,t,kemik,M,12,metal=.6)
 BOY=lambda f,a:512 if 'skeletal' in(a['doku']or'') else 256 if re.search('head|helmet|shield|cape|blanket',f) else 128
 IB=Iskelet();IA=Iskelet();IF=Iskelet()
-def insan(p,f,bed,on='',ust=np.eye(4),ek=(),atla=(),bed_doku=None,kafa=None,sec=0,mesh=None,bas=None,noktaS=None,yeni=None):
+def insan(p,f,bed,on='',ust=np.eye(4),ek=(),atla=(),bed_doku=None,kafa=None,sec=0,mesh=None,bas=None,noktaS=None,yeni=None,tri=None):
     a=aktor(f,sec)
     for y,g in(yeni or {}).items():
         for q in [q for q in a['taki'] if q[0]==y]:del a['taki'][q]
         a['taki'][(y,g)]=g
     me=mesh or a['ag'];d=Dae('meshes/'+me);W=d.dunya();p.bag.update({on+q:ust@w for q,w in W.items()})
-    for m in d.ag():
+    if tri:
+        X,N,U,w_=TR.govde(tri,W);X=X@ust[:3,:3].T+ust[:3,3];N=N@ust[:3,:3].T;N/=np.linalg.norm(N,axis=1)[:,None];p.ekle(X,N,U,[TR.doku(tri)],1024,[[(on+q,w) for q,w in l] for l in w_])
+    for m in d.ag() if not tri else ():
         X,N=bagla(m,d);X=X@ust[:3,:3].T+ust[:3,3];N=N@ust[:3,:3].T;N/=np.linalg.norm(N,axis=1)[:,None]
         p.ekle(X,N,m['U'],bed_doku or dort(a['dokular'] or [a['doku']]),384,[[(on+q,w) for q,w in l] for l in m['D']])
     adlar=set(W)
+    if tri:atla=tuple(atla)+('heads/',)  # yeni bedenin kendi başı var
     for (ap,_),g in a['taki'].items():
         if any(x in g for x in atla) or ap in('ammo','projectile','rider','rider1'):continue
         q=np.eye(4) if ap=='root' else W.get('prop-'+ap,W.get('prop_'+ap))
@@ -133,6 +137,8 @@ def klip(isk,ref,L,nok=None,ayak=()):
                 if b not in W and i==0 and ad==list(L)[0]:print('kemik yok',b)
                 S.append(W[b]@np.linalg.inv(ref[b]) if b in W else np.eye(4))
             kar.append(S);iz.append([W[a][:3,3] for a in ayak])
+        if nok is None and re.match('yur[KMOTE]$|kos[KMOT]$',ad):
+            Y,n_,s_,y_=TR.aktar(kar[kl[ad]['b']:],isk.ad,ref,ad,());del kar[kl[ad]['b']:];kar.extend(list(Y));kl[ad].update(n=n_,s=s_,yol=y_);print('  yeni adım',ad,n_,s_,y_);continue
         iz=np.array(iz);v=[]
         for i in range(len(iz)):
             j=(i+1)%len(iz);a=np.argmin(iz[i][:,2]);v.append((iz[j][a]-iz[i][a])[1])

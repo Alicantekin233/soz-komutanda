@@ -1,8 +1,8 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=59';
+import{indir,resim}from'./indir.js?v=60';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=59';
-export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='1';
+import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=60';
+export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='2';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
 // dosya bütün iner, sonra açılır. Birkaç denemede inmezse oyun sade askerlerle açılır.
@@ -10,12 +10,12 @@ const sureli=(p,ms)=>Promise.race([p,new Promise((_,k)=>setTimeout(()=>k(Error('
 const ac=async()=>sureli(new Response((await indir('model/asker.bin?v='+V,'askerler')).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000);
 export async function yukle(){try{const im=resim('model/asker-'+(MOB?'k':'b')+'.webp?v='+V,'askerler');im.catch(()=>{});const b=await ac(),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));BUF=b.slice(4+n);
  DOKU=new THREE.Texture(await im);DOKU.needsUpdate=true;DOKU.flipY=false;DOKU.colorSpace=THREE.SRGBColorSpace;DOKU.anisotropy=MOB?4:8;DOKU.premultiplyAlpha=false;
- for(const k in h.hr){const q=h.hr[k],t=new THREE.DataTexture(new Uint16Array(BUF,q.v[0],q.v[1]),q.k*3,q.f,THREE.RGBAFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;HR[k]={t,kl:q.kl}}H=h}catch(e){console.info('asker modelleri yüklenemedi',e)}}
+ for(const k in h.hr){const q=h.hr[k],t=new THREE.DataTexture(new Uint16Array(BUF,q.v[0],q.v[1]),q.k*3,q.f,THREE.RGBAFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;HR[k]={t,kl:q.kl}}try{TR=await kiyafet('tripo','')}catch(e){console.info('yeni askerler inmedi, eskileri kullanılacak',e)}H=h}catch(e){console.info('asker modelleri yüklenemedi',e)}}
 // seçilen ülkenin kıyafetleri: iskelet ortak, model ve doku ayrı dosyadan. İnmezse temel askerler kullanılır.
-let UL=null,ulNo=0,DUS=null,dusNo=0;
+let TR=null,UL=null,ulNo=0,DUS=null,dusNo=0;
 // düşman da kendi ülkesinin kıyafetini giyebilir (tarihî savaşlar): düşman birliği o ülkenin 0 numaralı modelini kendi rengiyle kullanır
-const bul=k=>{if(DUS&&/1$/.test(k)){const z=k.slice(0,-1)+'0';if(DUS.ag?.[z])return{a:DUS.ag[z],buf:DUS.buf,doku:DUS.doku};if(!DUS.ag&&/^(piyade|kilic|okcu|suvari|er)/.test(k)&&H.ag[z])return{a:H.ag[z],buf:BUF,doku:DOKU}}return UL?.ag[k]?{a:UL.ag[k],buf:UL.buf,doku:UL.doku}:{a:H.ag[k],buf:BUF,doku:DOKU}},AG=k=>bul(k).a;
-async function kiyafet(ad){const u='model/ulke-'+ad,im=resim(u+'-'+(MOB?'k':'b')+'.webp?v='+V,'ulke');im.catch(()=>{});const b=await sureli(new Response((await indir(u+'.bin?v='+V,'ulke')).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),t=new THREE.Texture(await im);t.needsUpdate=true;t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MOB?4:8;t.premultiplyAlpha=false;return{ag:h.ag,buf:b.slice(4+n),doku:t}}
+const bul=k=>{if(DUS&&/1$/.test(k)){const z=k.slice(0,-1)+'0';if(DUS.ag?.[z])return{a:DUS.ag[z],buf:DUS.buf,doku:DUS.doku};if(!DUS.ag&&/^(piyade|kilic|okcu|suvari|er)/.test(k)&&H.ag[z])return TR?.ag[z]?{a:TR.ag[z],buf:TR.buf,doku:TR.doku}:{a:H.ag[z],buf:BUF,doku:DOKU}}return UL?.ag[k]?{a:UL.ag[k],buf:UL.buf,doku:UL.doku}:TR?.ag[k]?{a:TR.ag[k],buf:TR.buf,doku:TR.doku}:{a:H.ag[k],buf:BUF,doku:DOKU}},AG=k=>bul(k).a;
+async function kiyafet(ad,on='ulke-'){const u='model/'+on+ad,im=resim(u+'-'+(MOB?'k':'b')+'.webp?v='+V,'ulke');im.catch(()=>{});const b=await sureli(new Response((await indir(u+'.bin?v='+V,'ulke')).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),t=new THREE.Texture(await im);t.needsUpdate=true;t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MOB?4:8;t.premultiplyAlpha=false;return{ag:h.ag,buf:b.slice(4+n),doku:t}}
 export async function dusmanYukle(ad){const no=++dusNo;if(!ad||ad=='roma'){DUS?.doku?.dispose();DUS=ad?{}:null;return true}const y=await kiyafet(ad);if(no!=dusNo)return false;DUS?.doku?.dispose();DUS=y;return true}
 export async function ulkeYukle(ad){const no=++ulNo;if(!ad){UL=null;return true}
  const u='model/ulke-'+ad,im=resim(u+'-'+(MOB?'k':'b')+'.webp?v='+V,'ulke');im.catch(()=>{});
@@ -78,5 +78,5 @@ export class Ordu{
  // bir askerin hareketini ilerletir: a kendi durumunu taşır (kl, z, mx, b0)
  oynat(a,ad,k,ilerle,dt,{bas=0,tut=false}={}){const K=this.k[ad];if(!K)return null;let c=K.kl[k];if(!c){k=k.replace(/^vur.3$/,'vurK1').replace(/^hazir/,'rahat');c=K.kl[k]||Object.values(K.kl)[0]}
   if(a.kl!==k){a.b0=a.fr!=null?Math.floor(a.fr):-1;a.mx=a.b0>=0?.98:0;a.kl=k;a.fz=bas}a.fz+=ilerle;if(tut)a.fz=Math.min(.9999,a.fz);else a.fz-=Math.floor(a.fz);a.mx=Math.max(0,a.mx-dt*4.5);
-  const t=a.fz*(tut?c.n-1:c.n),i=Math.floor(t);a.f0=c.b+Math.min(i,c.n-1);a.f1=c.b+(tut?Math.min(i+1,c.n-1):(i+1)%c.n);a.ff=t-i;a.fr=a.f0;a.on=a.mx>.01?a.b0+Math.min(.98,a.mx*a.mx*(3-2*a.mx)):0;return c}
+  const t=a.fz*(tut?c.n-1:c.n),i=Math.floor(t);a.f0=c.b+Math.min(i,c.n-1);a.f1=c.b+(tut?Math.min(i+1,c.n-1):(i+1)%c.n);a.ff=t-i;a.ih=dt>0?ilerle*c.n/dt:0;a.fr=a.f0;a.on=a.mx>.01?a.b0+Math.min(.98,a.mx*a.mx*(3-2*a.mx)):0;return c}
 }
