@@ -32,7 +32,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Savaş boyunca hafif, epik ve özgün gerilim müziği çalar. İstenince hücum marşı ve borusu her sesin üstüne çıkar. Kuş ve böcek sesi kullanılmaz.
 - Asker arada argo konuşur; Ayarlar'dan kapanır. Komutanın emre kattığı küfür emri bozmaz.
 - Hücumda asker uzun ve değişik tonlarda "Hücuuum" diye bağırır. "Allah Allah" nidası kullanılmaz.
-- Görüntü gerçekçi olur, oyuncak gibi durmaz. Sis hiç yok; gece, gündüz, yağmur, kar olabilir.
+- Görüntü gerçekçi olur, oyuncak gibi durmaz (on iki kural: `GORUNTU.md`). Sis hiç yok; gece, gündüz, yağmur, kar olabilir.
 - Çoğunlukla roket öncesi çağlar, ileride Birinci Dünya Savaşı. Osmanlı temelli değil.
 - Telefonda çalışmalı.
 
@@ -52,7 +52,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 1. `node test/emir.test.js` `node test/birlik.test.js` ve `node test/itaat.test.js` sorunsuz bitmeli. Yeni söz eklediysen sınava da ekle.
 2. `sim.js` ya da savaş sayıları değiştiyse `node test/denge.js 20` ve ilk sekiz savaş için `node araclar/deneme/erken.js 30` ile, tarihî savaşlar için `node araclar/deneme/tarih.js 20` ile dengeye bak.
 3. Görüntü ya da akış değiştiyse `araclar/deneme` ile tarayıcıda dene.
-4. JavaScript ya da veri değiştiyse önbellek sürümünü artır, yoksa telefonlar eskisini gösterir: `index.html` ve `js/*.js` içindeki `?v=17` sayısını her yerde aynı anda bir artır. Çakışırsa büyük olanın bir fazlasını yaz.
+4. JavaScript ya da veri değiştiyse önbellek sürümünü artır, yoksa telefonlar eskisini gösterir: `index.html` ve `js/*.js` içindeki `?v=...` sayısını her yerde aynı anda bir artır. Çakışırsa büyük olanın bir fazlasını yaz.
 5. Yeni ses, model ya da doku eklersen kaynağını ve lisansını README'ye yaz. 0 A.D. dosyaları CC BY-SA 3.0'dır.
 
 Yayın GitHub Pages üzerinden kendiliğinden olur, bir iki dakika sürer.

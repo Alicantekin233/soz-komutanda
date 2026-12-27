@@ -1,7 +1,7 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=55';
+import{indir,resim}from'./indir.js?v=56';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn}from'./doga.js?v=55';
+import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=56';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='1';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
@@ -26,15 +26,17 @@ mat4 dr(){${l>1?'return pz(int(sB.x));':l?'float t=sW.x+sW.y;return pz(int(sB.x)
 `;
 const RT=[new THREE.Color(),new THREE.Color()];
 function malz(isk,l,s,taraf,olc,doku=DOKU){const un=()=>({kem:{value:HR[isk].t},olc:{value:olc}});
- const m=new THREE.MeshStandardMaterial({map:doku,metalness:0,side:l?THREE.FrontSide:THREE.FrontSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,un(),gokUn(),{tR:{value:RT[taraf]}});
+ const m=new THREE.MeshStandardMaterial({map:doku,metalness:0,side:l?THREE.FrontSide:THREE.FrontSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,un(),gokUn(),{tR:{value:RT[taraf]},yag:ortak.yag});
   q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(l)).replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x+=aD*floor(iK.x);').replace('#include <beginnormal_vertex>','mat4 SK=dr();vec3 objectNormal=mat3(SK)*normal.xyz;').replace('#include <begin_vertex>','vec3 transformed=(SK*vec4(position*olc,1.)).xyz;vK=iK;vMt=aNm;vYk=transformed.y;').replace('attribute vec4 iK','attribute vec4 iK');
   q.vertexShader=q.vertexShader.replace('vMt=aNm;','vMt=nM;').replace('attribute float aD;','attribute float aD,nM;');
-  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vK;varying float vMt,vYk;uniform vec3 tR;'+GURULTU+GOKF).replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv${l?'':',-.4'});if(vMt<-.5){if(tx.a<.45)discard;}else tx.rgb*=mix(tR,vec3(1.),tx.a);
+  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vK;varying float vMt,vYk;uniform vec3 tR;uniform float yag;'+GURULTU+GOKF).replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv${l?'':',-.4'});if(vMt<-.5){if(tx.a<.45)discard;}else tx.rgb*=mix(tR,vec3(1.),tx.a);
  float d1=fb(vMapUv*vec2(420.,340.)+vK.z*31.);tx.rgb*=(.84+.3*fract(vK.z*7.3))*(.86+d1*.3);
  float cm=smoothstep(.95,.05,vYk+d1*.5-.1);tx.rgb=mix(tx.rgb,tx.rgb*.4+vec3(.045,.034,.022),cm*.75*step(-.5,vMt+step(.9,vYk)));
  float kn=vK.y*smoothstep(.62-.3*vK.y,.72,fb(vMapUv*vec2(150.,120.)+vK.z*17.));tx.rgb=mix(tx.rgb,vec3(.13,.012,.010),kn*.85);
- ${l?`{float ku=1.-tx.a;tx.rgb=mix(tx.rgb,tR*(.26+dot(tx.rgb,vec3(.3,.59,.11))*1.05),min(.85,${isk!='b'?(l>1?'.10':'.03'):(l>1?'.52':'.34')}+ku*${l>1?'.6':'.45'})*step(-.5,vMt)*step(.7,vYk));}`:''}diffuseColor.rgb*=tx.rgb*1.12;float mt=max(0.,vMt)*(1.-kn);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.86,.30+d1*.25,step(.5,mt));').replace('#include <emissivemap_fragment>',`
+ ${l?`{float ku=1.-tx.a;tx.rgb=mix(tx.rgb,tR*(.26+dot(tx.rgb,vec3(.3,.59,.11))*1.05),min(.85,${isk!='b'?(l>1?'.10':'.03'):(l>1?'.52':'.34')}+ku*${l>1?'.6':'.45'})*step(-.5,vMt)*step(.7,vYk));}`:''}diffuseColor.rgb*=tx.rgb*1.12;float mt=max(0.,vMt)*(1.-kn);diffuseColor.rgb*=1.-yag*.2*(1.-mt);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.86-yag*.38,.30+d1*.25-yag*.08,step(.5,mt));').replace('#include <normal_fragment_maps>',l?'':`{ // zırh pulu, zincir ve kumaş kıvrımı ışığa göre kabarır
+ float kk=mix(.55,.9,step(.5,mt))*smoothstep(26.,5.,length(vViewPosition));vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);const vec3 LM=vec3(.3,.59,.11);float y0=dot(texture2D(map,vMapUv).rgb,LM);vec2 yk_=clamp(vec2(dot(texture2D(map,vMapUv+dFdx(vMapUv)).rgb,LM),dot(texture2D(map,vMapUv+dFdy(vMapUv)).rgb,LM))-y0,-.25,.25);vec3 gr=sign(dt)*(yk_.x*r1+yk_.y*r2)*kk*.028;normal=normalize(abs(dt)*normal-gr);}`).replace('#include <emissivemap_fragment>',`
  {vec3 wv=normalize(vViewPosition),L=normalize((viewMatrix*vec4(gunY,0.)).xyz);float nv=max(0.,dot(normal,wv)),fr=pow(1.-nv,3.4),ark=max(0.,dot(-wv,L)*.5+.5);totalEmissiveRadiance+=(gunR*ark*max(0.,dot(normal,L)*.5+.5)*.4+gokU*.12)*fr*(.3+diffuseColor.rgb*2.);
+ {vec3 rk=reflect(-wv,normal);float ci=max(0.,dot(rk,L)),cila=mt>.5?1.:yag*.35;totalEmissiveRadiance+=gunR*(pow(ci,260.)*3.4+pow(ci,38.)*.35)*cila;} // cila: asker döndükçe güneş zırhta gezer
  if(mt>.5){vec3 ry=(vec4(reflect(-wv,normal),0.)*viewMatrix).xyz;totalEmissiveRadiance+=gok(ry)*diffuseColor.rgb*(.55+fr);}}`)};
  m.customProgramCacheKey=()=>'as'+l+(isk=='b'?'b':'');
  const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});d.onBeforeCompile=q=>{Object.assign(q.uniforms,un());q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(Math.max(1,l)).replace('varying vec4 vK;varying float vMt,vYk;','')).replace('#include <begin_vertex>','mat4 SK=dr();vec3 transformed=(SK*vec4(position*olc,1.)).xyz;')};d.customProgramCacheKey=()=>'ad'+Math.max(1,l);return[m,d]}
@@ -44,15 +46,30 @@ class Kit{constructor(ad,sah,kap,golge){this.ad=ad;this.isk=AG(ad).is_;this.kl=H
    const N=g.attributes.normal,nM=new Float32Array(N.count),n3=new Int8Array(N.count*4);for(let i=0;i<N.count;i++){nM[i]=N.array[i*4+3]/127}g.setAttribute('nM',new THREE.BufferAttribute(nM,1));
    const iF=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4),iK=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);iF.setUsage(THREE.DynamicDrawUsage);iK.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iF',iF);g.setAttribute('iK',iK);const m=new THREE.InstancedMesh(g,a,n);m.customDepthMaterial=d;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.castShadow=golge;m.receiveShadow=true;m.frustumCulled=false;m.count=0;sah.add(m);return{m,iF,iK,n:0,kap:n}})}
  sil(sah){for(const l of this.m){sah.remove(l.m);l.m.geometry.dispose();l.m.material.dispose();l.m.customDepthMaterial.dispose();l.m.dispose()}}}
+// Savrulan kılıcın izi: ağzın ucu ve dibi iskeletten okunur, son anlardaki yeri ince bir çelik parıltısı olarak kalır.
+const yari=THREE.DataUtils.fromHalfFloat;
+function kemik(isk,f,b,p,o){const im=HR[isk].t.image,d=im.data,i=(f*im.width+b*3)*4;for(let k=0;k<3;k++)o[k]=yari(d[i+k*4])*p[0]+yari(d[i+k*4+1])*p[1]+yari(d[i+k*4+2])*p[2]+yari(d[i+k*4+3]);return o}
+// kılıç köşeleri: vuruşta en çok yol alan maden köşe uçtur, aynı kemikte ona en uzak maden köşe diptir
+function agizBul(K){const g=K.m[0].m.geometry,P=g.attributes.position,B=g.attributes.sB.array,W=g.attributes.sW.array,M=g.attributes.nM.array,s=g.userData.s,c=K.kl.vurK1||K.kl[Object.keys(K.kl).find(k=>/^vur/.test(k))];if(!c)return null;let en=0,uc=-1;const o=[0,0,0],e=[0,0,0],pt=i=>[P.getX(i)*s,P.getY(i)*s,P.getZ(i)*s];
+ for(let i=0;i<P.count;i++)if(M[i]>.5&&W[i*4]>250){const p=pt(i);let y=0;for(let k=0;k<c.n;k+=3){kemik(K.isk,c.b+k,B[i*4],p,o);if(k)y+=Math.hypot(o[0]-e[0],o[1]-e[1],o[2]-e[2]);e[0]=o[0];e[1]=o[1];e[2]=o[2]}if(y>en){en=y;uc=i}}
+ if(uc<0)return null;const b=B[uc*4],u=pt(uc);let dip=null,dm=0;for(let i=0;i<P.count;i++)if(M[i]>.5&&B[i*4]==b&&W[i*4]>250){const p=pt(i),m=Math.hypot(p[0]-u[0],p[1]-u[1],p[2]-u[2]);if(m>dm){dm=m;dip=p}}
+ return dm>.25&&dm<2.2?{b,u,d:dip.map((v,k)=>v+(u[k]-v)*.45)}:null}
+class Iz{constructor(sah){this.N=MOB?5:10;this.L=7;const n=this.N*this.L*2,g=new THREE.BufferGeometry(),ix=[];this.p=new THREE.BufferAttribute(new Float32Array(n*3),3);this.r=new THREE.BufferAttribute(new Float32Array(n*4).fill(1),4);for(let a=0;a<this.N;a++)for(let i=0;i<this.L-1;i++){const o=(a*this.L+i)*2;ix.push(o,o+1,o+2,o+1,o+3,o+2)}g.setAttribute('position',this.p);g.setAttribute('color',this.r);g.setIndex(ix);
+  this.m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide}));this.m.frustumCulled=false;this.m.visible=false;sah.add(this.m);this.a=new Map();this.g=[]}
+ ekle(no,u,d){if(this.g.length<this.N)this.g.push([no,u,d])}
+ bit(dt){const P=this.p.array,C=this.r.array,L=this.L,gun=Math.min(1,.12+(ortak.gunR.value.r+ortak.gunR.value.g)*.3),yeni=new Map();let n=0;C.fill(0);
+  for(const[no,u,d]of this.g){const l=this.a.get(no)||[];if(dt>0)for(const s of l)s.t+=dt;const o=l[0],h=o&&dt>0?Math.hypot(u[0]-o.u[0],u[1]-o.u[1],u[2]-o.u[2])/dt:0;if(dt>0||!o)l.unshift({u,d,t:0,h:h>60?0:h});while(l.length>L||l.length&&l.at(-1).t>.13)l.pop();yeni.set(no,l);if(l.length<2)continue;
+   for(let i=0;i<L;i++){const s=l[Math.min(i,l.length-1)],k=(n*L+i)*2,al=i>=l.length?0:Math.min(1,Math.max(0,s.h-7)/12)*Math.max(0,1-s.t/.13)*.34*gun;P.set(s.d,k*3);P.set(s.u,k*3+3);C.set([.86,.9,.94,0],k*4);C.set([.93,.95,.98,al],k*4+4)}n++}
+  for(let i=n*L*6;i<P.length;i++)P[i]=0;this.a=yeni;this.g=[];this.m.visible=n>0;this.p.needsUpdate=this.r.needsUpdate=true}}
 export class Ordu{
  constructor(sah){this.sah=sah;this.k={};this.c=new THREE.Vector3();this.f=new THREE.Vector3();this.zo=1}
- kur(liste,r0,r1){for(const k in this.k)this.k[k].sil(this.sah);this.k={};RT[0].set(r0);RT[1].set(r1);for(const[ad,n]of liste)if(H.ag[ad])this.k[ad]=new Kit(ad,this.sah,n,true)}
+ kur(liste,r0,r1){for(const k in this.k)this.k[k].sil(this.sah);this.k={};this.iz||=new Iz(this.sah);this.sah.add(this.iz.m);RT[0].set(r0);RT[1].set(r1);for(const[ad,n]of liste)if(H.ag[ad])this.k[ad]=new Kit(ad,this.sah,n,true)}
  sifir(cam,zo,film){this.yk=film?1:0;this.c.copy(cam.position);cam.getWorldDirection(this.f);this.zo=zo;for(const k in this.k)for(const l of this.k[k].m)l.n=0}
  // f0,f1: iki komşu kare, fr aradaki yer; onc: önceki hareketin karesi + geçiş payı
  koy(ad,x,y,z,ry,rx,sc,f0,f1,fr,onc,vr,kan,tohum){if(this.giz)return;const K=this.k[ad];if(!K)return;const dx=x-this.c.x,dy=y-this.c.y,dz=z-this.c.z;if(dx*this.f.x+dy*this.f.y+dz*this.f.z<-14)return;const d=Math.sqrt(dx*dx+dy*dy+dz*dz)*this.zo*(K.isk=='b'?1:.92);if(this.yk&&d<(K.isk=='b'?3:5.2)&&dy<1.6)return;let q=d<YR?0:d<OR?1:2;let L=K.m[q];if(L.n>=L.kap&&q==0)L=K.m[1];if(L.n>=L.kap)return;
   const i=L.n++,e=L.m.instanceMatrix.array,o=i*16,c=Math.cos(ry),s=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);e[o]=c*sc;e[o+1]=0;e[o+2]=-s*sc;e[o+3]=0;e[o+4]=s*sx*sc;e[o+5]=cx*sc;e[o+6]=c*sx*sc;e[o+7]=0;e[o+8]=s*cx*sc;e[o+9]=-sx*sc;e[o+10]=c*cx*sc;e[o+11]=0;e[o+12]=x;e[o+13]=y;e[o+14]=z;e[o+15]=1;
-  const F=L.iF.array,G=L.iK.array,j=i*4;F[j]=f0;F[j+1]=f1;F[j+2]=fr;F[j+3]=onc;G[j]=vr;G[j+1]=kan;G[j+2]=tohum;G[j+3]=0}
- bit(){for(const k in this.k)for(const l of this.k[k].m){l.m.count=l.n;l.m.visible=l.n>0;if(l.n){for(const a of[l.m.instanceMatrix,l.iF,l.iK]){a.clearUpdateRanges();a.addUpdateRange(0,l.n*a.itemSize);a.needsUpdate=true}}}}
+  const F=L.iF.array,G=L.iK.array,j=i*4;F[j]=f0;F[j+1]=f1;F[j+2]=fr;F[j+3]=onc;if(q==0&&d<17&&vr!=null&&/^kilic/.test(ad)){if(K.ag===undefined)K.ag=agizBul(K);if(K.ag){const a=K.ag,w=p=>{const v0=kemik(K.isk,f0,a.b,p,[0,0,0]),v1=kemik(K.isk,f1,a.b,p,[0,0,0]),g=onc>0?onc%1:0,v2=g?kemik(K.isk,Math.floor(onc),a.b,p,[0,0,0]):v0,[X,Y,Z]=v0.map((v,k)=>(v+(v1[k]-v)*fr)*(1-g)+v2[k]*g);return[e[o]*X+e[o+4]*Y+e[o+8]*Z+x,e[o+5]*Y+e[o+9]*Z+y,e[o+2]*X+e[o+6]*Y+e[o+10]*Z+z]};this.iz.ekle(tohum,w(a.u),w(a.d))}}G[j]=vr;G[j+1]=kan;G[j+2]=tohum;G[j+3]=0}
+ bit(dt=0){this.iz?.bit(dt);for(const k in this.k)for(const l of this.k[k].m){l.m.count=l.n;l.m.visible=l.n>0;if(l.n){for(const a of[l.m.instanceMatrix,l.iF,l.iK]){a.clearUpdateRanges();a.addUpdateRange(0,l.n*a.itemSize);a.needsUpdate=true}}}}
  klip(ad,k){return this.k[ad]?.kl[k]}
  // bir askerin hareketini ilerletir: a kendi durumunu taşır (kl, z, mx, b0)
  oynat(a,ad,k,ilerle,dt,{bas=0,tut=false}={}){const K=this.k[ad];if(!K)return null;let c=K.kl[k];if(!c){k=k.replace(/^vur.3$/,'vurK1').replace(/^hazir/,'rahat');c=K.kl[k]||Object.values(K.kl)[0]}
