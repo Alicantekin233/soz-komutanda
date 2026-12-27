@@ -80,3 +80,4 @@ body.film::before,body.film::after{height:7vh}#etiketler{transition:opacity .4s}
 #hud .ksat{align-items:center}#hud:not(.ses0) #sozd{width:44px;height:44px;background:var(--koyu);color:var(--ink);order:-1}#hud:not(.ses0) #sozd svg{width:20px;height:20px}#sozp>small{padding:0 2px}
 #hud:has(#sozd:not([hidden])) #basla,#hud:has(#sozd:not([hidden])) #emir{margin-right:126px}@media(max-height:480px){#hud:has(#sozd:not([hidden])) #basla{margin-right:calc(126px + env(safe-area-inset-right,0px))}}
 #sozp>small{grid-column:1/-1}
+.sira{margin:0;padding-left:26px;display:grid;gap:2px}.sira li{margin:0}.sira li>*{vertical-align:middle}.sira li span{display:inline-block;width:calc(100% - 64px)}.sira li b{display:inline-block;width:60px;text-align:right;color:var(--pir)}.sira li.ben span{font-weight:800}
