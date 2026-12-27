@@ -17,7 +17,8 @@
  <div id="gorev" hidden></div>
  <div id="alt"><div id="altyazi" aria-live="polite"></div>
   <form id="emir" hidden><input id="yazi" autocomplete="off" enterkeyhint="send" placeholder="Emrini yaz" aria-label="Emir"><button class="ana">Ver</button></form>
-  <div class="ksat"><button type="button" id="mik" class="konus" data-ad="Mikrofonu aç"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg><span>Mikrofonu aç</span></button></div>
+  <div class="ksat"><button type="button" id="mik" class="konus" data-ad="Mikrofonu aç"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg><span>Mikrofonu aç</span></button><button type="button" id="sozd" aria-label="Sözler" aria-expanded="false" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg></button></div>
+  <div id="sozp" hidden></div>
   <button id="basla" class="ana">Savaşı hemen başlat</button></div>
 </div>
 <div id="perde"><div id="ic"></div></div>
@@ -40,7 +41,7 @@ setTimeout(function(){goster((h?'Sebep: '+h:'Dosyalar inmedi.')+' ('+durum()+')'
 </script>
 <script>
 // Oyun kodu: her dosya ayrı iner, takılan yeniden denenir, inen cihazda saklanır. Hepsi hazır olunca inen metinden sırayla çalışır, ikinci kez istenmez.
-(function(){var V='?v=46',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/ulke.js','js/ses.js','js/muzik.js','js/konusma-veri.js','js/konusma.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
+(function(){var V='?v=47',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/ulke.js','js/ses.js','js/muzik.js','js/konusma-veri.js','js/konusma.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
 function yaz(){ACMA.adim('oyun','%'+Math.round(bit/H.length*100))}yaz();
 function sure(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
 var depo=window.caches?sure(caches.open(DEPO),1500).catch(function(){return null}):Promise.resolve(null);
