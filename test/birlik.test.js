@@ -1,5 +1,5 @@
 // Birlik tanıma: numarayla, adla ya da "ile" anılan birlik yalnız kendi emrini alır.
-const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz,birlikBul,birlikBagla}');
+const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz,birlikBul,birlikBagla,kameraSoz}');
 let id=1;const AD=['Boz Kurtlar','Demir Duvar','Kara Kartallar','Sarı Yeleler','Taş Ustaları','Kızıl Pençe','Gece Kuşları','Yedi Bıçak'],bl=[['piyade',3],['okcu',2],['suvari',2],['topcu',1]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>({id:id++,type:t,no:i+1,n:50,badi:AD[id-2]})));
 const kis=i=>{const u=bl.find(u=>u.id==i);return u.no+u.type.slice(0,2)};
 const B=`1. okçu sağa git|1ok git sag
@@ -35,4 +35,5 @@ Boz Kurtlar el bombası atın|1pi bomba
 Kızıl pençeler saldırın|1su saldir
 2. piyade süvarilere bomba at|2pi bomba`.split('\n');
 let k=0;for(const l of B){const[s,b]=l.split('|'),bb=X.birlikBul(s,bl,[]),c=bb.hata&&!bb.ozne.length?'YOK':X.birlikBagla(X.coz(bb.t,[]).emir,bb,bl).map(e=>(e.ids?e.ids.map(kis).join():(e.u||[]).join())+(e.adet?'*'+e.adet:'')+' '+e.act+(e.yer?.trim()?' '+e.yer.trim():'')+(e.dostId?' >'+kis(e.dostId):'')).join(';');if(c!=b){k++;console.log('X',s,'\n  beklenen:',b,'\n  çıkan   :',c)}}
+for(const[s,ids]of[['askerlerin yüzünü göster',''],['1. okçunun yüzünü göster','1ok']]){const c=X.kameraSoz(s,bl,[]),y=(c?.ids||[]).map(kis).join();if(c?.tip!='yuz'||y!=ids){k++;console.log('KAMERA',s,JSON.stringify(c))}}
 console.log(B.length+' birlik emri, sorun '+k);process.exit(k?1:0);

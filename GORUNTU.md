@@ -17,4 +17,21 @@ On iki görüntü tekniğinin bizim savaş oyunundaki karşılığı. Yeni bir �
 | 11. Işıma (bloom) | Alevin ortası beyaz, çevresi turuncudur. Patlama ve top ateşi toprağı ve yakındaki askeri aydınlatır. | `js/son.js`, `parla_`, `isikSon` |
 | 12. Film tonu (ACES) | Parlak yer patlamaz, gölgede ayrıntı kaybolmaz. | `js/son.js` |
 
+## İkinci liste: üretilen doğa ve fizik
+
+| Teknik | Bizde ne demek | Nerede |
+|---|---|---|
+| 1. Sırtlı gürültü (ridged multifractal) | Meydanın çevresindeki tepeler ve uzak sıradağlar. Sırt keskin, vadi düz; güneş alan yamaç aydınlıktır. | `sirtli`, `dagKur` (`js/uretim.js`) |
+| 2. Üretilen çimen | Yakında her yaprak ayrıdır, rüzgâr dalga dalga geçer, çiğnenen yerde biter. Kamera yükselince kapanır. | `Cimen` |
+| 3. Uzaklık alanı (SDF) | Ev, kaya, nehir, çukur ve sipere uzaklık haritası: çimen buna göre kesilir, su taşın dibinde köpürür. | `alanKur`, `akisKur` |
+| 4. Üretilen hareket | At yokuşta yatar, asker hızlanırken öne, dururken geriye yaylanır. | `a.yg` (`js/sahne3d.js`) |
+| 5. Mie saçılması | Güneşin çevresi ve ufuk ışır, bulutun kenarı parlar. Sis değildir. | gök küresi, `hg` |
+| 6. Kademeli gölge | Kamera alçaksa önü ayrı ve keskin bir gölge haritasıyla çizilir. | `golgeYakin`, `gun2` |
+| 7. Verlet | Bayrak gerçek kumaş gibi dalgalanır, direk yürüyünce sürüklenir. | `Bayraklar` (`js/fizik.js`) |
+| 8. Space colonization | Geniş yapraklı ve yanık ağaçların dalları boşluğa uzayarak üretilir. | `agacUret` |
+| 9. Işık huzmesi (god rays) | Güneşe bakınca ağaç ve ev arasından ışık sızar. Göğün görünmediği yere yayılmaz. | `mG` (`js/son.js`) |
+| 10. Akış haritası (flow map) | Nehir taşın ve köprü ayağının çevresinden dolanır. | `akisKur`, `suMat` |
+| 11. Sürü (boids) | Kuşlar birlikte uçar, patlamadan ürker. Sesleri yoktur. | `Kuslar` |
+| 12. Katı cisim | Patlamada taş, tahta, kalkan ve kılıç savrulur, yuvarlanır, durur; gülle seker. | `Enkaz`, `sacil` |
+
 Telefonda örnek, ışık ve iz sayısı azdır (`MOB`). Yeni ışık ekleme, var olanları `parla_` ile kullan: ışık sayısı değişirse oyun takılır.
