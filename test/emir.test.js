@@ -1,5 +1,14 @@
 const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../js/emir.js','utf8')+';globalThis.X={coz,cagriBul,argoSil}');
-const B=`Okçular sağa git|okcu git sag
+const B=`bomba atın|? bomba
+piyadeler el bombası atsın|piyade bomba
+siperlere bomba atın|? bomba
+uçak bomba bıraksın|? hava
+düşmana humbara fırlatın|? bomba
+bütün bombaları atın|hepsi bomba
+çömlekleri fırlatın|? bomba
+topçular bombalasın|topcu ates
+Demir bomba at|piyade bomba
+Okçular sağa git|okcu git sag
 dur|? bekle
 geri dön|? geridon geri
 sag git|? git sag

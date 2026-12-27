@@ -21,10 +21,13 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Ses, dokunmanın yapamadığını yapar: "Kaçmayın, yanınızdayım!" sözü dağılan birliği döndürür. Savaşta en çok üç kriz sorusu çıkar, cevap sesle ya da düğmeyle verilir.
 - Mikrofon bir dokunuşla açılır, susturulana kadar dinler; basılı tutmak gerekmez. Söz bitince kendiliğinden gönderilir. Konuşurken oyun yavaşlamaz ve duraksamaz, ses yalnız biraz kısılır; zaman yalnız yazarken ve söz listesi açıkken ağırlaşır. Ordular uzakken ve yürüyüş varken zaman kendiliğinden hızlanır (`uzakMi`, `js/oyun.js`); ok menzilinde, çarpışmada, konuşurken ve kriz sorusunda normale döner. Duyulan söz ekranda gösterilmez, yalnız kayıtta durur. Bağırarak söylenen söz de anlaşılmalı.
 - Emir kesindir ve hemen uygulanır. "Ateş" ateş, "dur" dur demektir; asker itiraz etmez, geciktirmez.
-- Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur.
+- Birlikler numarasını ve adını tanır: "1. okçu" yalnız birinci okçudur. Çağrılan birlik boğuşurken bile emrini yapar, kaçıyorsa döner (`test/itaat.test.js`).
+- Emir almayan ya da emrini bitiren asker savaş aklıyla davranır (`dogac`, `js/sim.js`); "dur", "bekle", "ateş kes" denen birlik kıpırdamaz.
+- Ölen asker savaş bitene dek düştüğü yerde kalır. Patlama yakındakileri havaya savurur (`savurma`). Bomba çağına göredir: ateş çömleği, humbara, el bombası (`BOMBA`).
+- Tarihî savaşlar (`js/tarih.js`) gerçek yer, hava, arazi ve silahla kurulur; her savaşın kaynağı `kay` alanında yazar. Sefere, altına ve günün savaşına dokunmaz. Silah bilgisi `SILAH` listesindedir.
 - Askerler ve subaylar sesli cevap verir, komutan konuşmaya başlayınca susar. Sesler gerçek ve canlı olmalı, robot sesi kullanılmaz; kaydı olmayan emir cevabında kısa onay haykırılır (`araclar/ses/konusma.py`).
 - Anlaşılmayan söz için "anlamadım", çağa aykırı istek için "kabul edilemez" yanıtı verilir. Düşman konuşması yalnız yazıyla.
-- Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner. Kendiliğinden yakınlaşma yok: genel görünüm iki orduyu birden gösterir; sinematik kamera Ayarlar'dan açılır, başta kapalıdır.
+- Kamera sözle yönetilir ("kamera yaklaş", "2. okçuya yaklaş", "herkesi görelim"); yeni emirde kuş bakışına döner. Kendiliğinden yakınlaşma yok: genel görünüm iki orduyu birden gösterir; sinematik kamera seferde Ayarlar'dan açılır, başta kapalıdır; tarihî savaşlarda başta açıktır, Ayarlar'dan kapatılırsa orada da kapanır. Yakın çekim iki askerin kılıç kılıca dövüşüne iner (`ciftSec`), bomba emrinde düştüğü yere bakar.
 - Savaşta ekran temiz kalır, mikrofon sağ altta küçük yuvarlak bir simgedir: konuşmalar yalnız kayda yazılır, ekranda yalnız uyarı ve sorulan sorunun cevabı kısa süre görünür. İlk dört savaşta (öğretmek için) ve mikrofonsuz oyunda mikrofonun yanında söz listesi düğmesi durur (`sozListe`, `js/oyun.js`): öğrenilen sözler dokunarak verilir. Dokunarak verilen söz gür sayılmaz, bağırmanın üstünlüğü sürer.
 - Savaş boyunca hafif, epik ve özgün gerilim müziği çalar. İstenince hücum marşı ve borusu her sesin üstüne çıkar. Kuş ve böcek sesi kullanılmaz.
 - Asker arada argo konuşur; Ayarlar'dan kapanır. Komutanın emre kattığı küfür emri bozmaz.
@@ -37,7 +40,7 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - `js/ulke.js` oyuncunun seçtiği ülke: ad, asker rengi, bayrak çizimi. Mavi düşmanın rengidir, hiçbir ülkenin askeri mavi giymez. Nazi simgesi kullanılmaz, Almanya kendi bayrağıyladır
 - `js/emir.js` Türkçe emir çözücü, birlik adı (`birlikBul`), yanlış duyulan sözü onarma (`onar`), kamera sözü (`kameraSoz`); `js/sozluk.js` onarma sözlüğü (elle değiştirme, `araclar/deneme/sozluk.py` üretir)
 - `js/sim.js` savaş motoru (barut öncesinde topun yerini mancınık tutar: `MANC`; söz olarak topçu gibi çözülür), `js/veri.js` savaşlar ve replikler, `js/oyun.js` ekranlar ve akış (`emirVer`)
-- `js/sahne3d.js` sahne, kamera, efekt (askerler birbirini iter: `ayir`; kayadan dolanır: `ENG`; çarpma ve bozgun anı: `carpma`, `bozgun`); `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri
+- `js/sahne3d.js` sahne, kamera, efekt (savaşa özel çevre: `cevreKur`; eşli dövüş: `karsila`; askerler birbirini iter: `ayir`; kayadan dolanır: `ENG`; çarpma ve bozgun anı: `carpma`, `bozgun`); `js/asker.js` askerler; `js/doga.js` çevre; `js/son.js` son görüntü işlemleri
 - `manifest.webmanifest`, `simge/` oyunun bilgisayara ve ana ekrana kurulması. Önbellek işçisi (service worker) ekleme, iPhone'da açılışı kilitledi; `sw.js` yalnız eskisini söker. Açılış `index.html` içindeki `ACMA` ile izlenir
 - `js/ses.js` mikrofon (duyma eşiği telefonda ve bilgisayarda ayrıdır; servis yanıt vermezse tarayıcının ses tanımasına geçilir), `js/muzik.js` oyun sesleri, `js/konusma.js` askerlerin sesli cevapları (`js/konusma-veri.js` üretilir, elle değiştirme)
 - `sunucu/` konuşmayı yazıya ve emre çeviren Cloudflare servisi (`sunucu/README.md`); aynı servis oyun sayacını ve günün savaşı sıralamasını da tutar (`sunucu/ek.js`). Oyun yalnız sayı gönderir (`Olc`, `js/oyun.js`): kimlik, ses, söz gönderilmez. Sayılar `sayac.html` sayfasında görünür
@@ -46,8 +49,8 @@ Türkçe, tek kişilik, sesle yönetilen savaş oyunu. İki kişi ayrı ayrı, k
 - Klasik betikler aynı genel alanı paylaşır; `sahne3d`, `asker`, `doga`, `son` modüldür.
 
 ## Birleştirmeden önce
-1. `node test/emir.test.js` ve `node test/birlik.test.js` sorunsuz bitmeli. Yeni söz eklediysen sınava da ekle.
-2. `sim.js` ya da savaş sayıları değiştiyse `node test/denge.js 20` ve ilk sekiz savaş için `node araclar/deneme/erken.js 30` ile dengeye bak.
+1. `node test/emir.test.js` `node test/birlik.test.js` ve `node test/itaat.test.js` sorunsuz bitmeli. Yeni söz eklediysen sınava da ekle.
+2. `sim.js` ya da savaş sayıları değiştiyse `node test/denge.js 20` ve ilk sekiz savaş için `node araclar/deneme/erken.js 30` ile, tarihî savaşlar için `node araclar/deneme/tarih.js 20` ile dengeye bak.
 3. Görüntü ya da akış değiştiyse `araclar/deneme` ile tarayıcıda dene.
 4. JavaScript ya da veri değiştiyse önbellek sürümünü artır, yoksa telefonlar eskisini gösterir: `index.html` ve `js/*.js` içindeki `?v=17` sayısını her yerde aynı anda bir artır. Çakışırsa büyük olanın bir fazlasını yaz.
 5. Yeni ses, model ya da doku eklersen kaynağını ve lisansını README'ye yaz. 0 A.D. dosyaları CC BY-SA 3.0'dır.
