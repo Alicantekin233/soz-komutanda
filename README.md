@@ -8,6 +8,7 @@ Mikrofonu bir kez aç, emirlerini söyle; susturana kadar dinler. Ne dediğin ka
 - `js/emir.js`: Türkçe emir çözücü
 - `js/veri.js`: savaşlar, subaylar, replikler, ordugâh olayları
 - `js/ses.js`: açık mikrofon, sözün başını ve sonunu bulma ve ses tonu ölçümü
+- `js/meydan.js`: askerlerin meydanda kendi aralarındaki sözleri
 - `js/konusma.js`: askerlerin sesli cevapları (`ses/konus.bin`, `js/konusma-veri.js`)
 - `js/muzik.js`: kodla üretilen sesler
 - `js/sahne3d.js`: three.js ile 3 boyutlu sahne (`lib/` içinde, MIT)
@@ -23,6 +24,7 @@ Mikrofonu bir kez aç, emirlerini söyle; susturana kadar dinler. Ne dediğin ka
 
 ## Ses kaynakları
 - `ses/efekt.mp3`, `ses/ortam.mp3`, `ses/davul.mp3`: 0 A.D. oyununun ses kayıtları, Wildfire Games ve katkıcıları (https://play0ad.com), CC BY-SA 3.0. Kesildi, seviyeleri eşitlendi ve birleştirildi; bu dosyalar da aynı lisansla paylaşılır.
+- `ses/efekt2.mp3`: ikinci efekt paketi (yaralı haykırışları, toprağa ve kalkana saplanan ok, mancınık, ateş, at), 0 A.D., CC BY-SA 3.0, `araclar/ses/efekt2.py`.
 - `ses/nida.mp3`: 0 A.D. insan sesi kayıtlarından kurulmuş kalabalık kükremesi, CC BY-SA 3.0. “Hücum” haykırışları Piper Türkçe seslerinden (fahrettin ve fettah, veri kümesi CC0) üretildi.
 - `ses/muzik.mp3`: oyunun özgün müziği, `araclar/ses/muzik.py` ile FluidR3 GM ses bankasından (MIT lisansı, Frank Wen) üretildi.
 - `ses/konus.bin`, `araclar/ses/gercek/`: asker cevapları (Demir, Boran, Yaver Can, Elif) [ElevenLabs](https://elevenlabs.io) ile üretildi (ücretsiz plan: ticari kullanım yok, kaynak gösterilir). `araclar/ses/konusma.py` ile bölünür.
