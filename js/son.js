@@ -37,7 +37,7 @@ export class Son{
     vec3 nv=normalize((Vw*vec4(n,0.)).xyz),g=normalize(p),r=reflect(g,nv);float F=.12+.88*pow(1.-max(0.,dot(nv,-g)),3.),t=.35+gur(gl_FragCoord.xy)*.08,on=0.;vec2 iz=vec2(0.);float bul=0.;
     for(float i=0.;i<22.;i++){vec3 a=p+r*t;vec4 b=P*vec4(a,1.);iz=b.xy/b.w*.5+.5;if(iz.x<0.||iz.x>1.||iz.y<0.||iz.y>1.||b.w<=0.)break;float f=goz(iz).z-a.z;if(f>0.&&f<(t-on)*1.6+.5){float x=on,y=t;for(int j=0;j<4;j++){float m=(x+y)*.5;vec3 a2=p+r*m;vec4 b2=P*vec4(a2,1.);vec2 z=b2.xy/b2.w*.5+.5;if(goz(z).z>a2.z){y=m;iz=z;}else x=m;}bul=1.;break;}on=t;t*=1.24;}
     if(bul>0.){vec2 k=smoothstep(vec2(0.),vec2(.08),iz)*smoothstep(vec2(0.),vec2(.08),1.-iz);c=mix(c,min(texture2D(tS,iz).rgb,vec3(4.)),clamp(F*1.5,0.,.8)*yn*k.x*k.y);}}
-   c+=texture2D(tB,u).rgb*.16;if(huz>0.)c+=(texture2D(tG,u+ap*.8).rgb+texture2D(tG,u-ap*.8).rgb+texture2D(tG,u+ap*vec2(.8,-.8)).rgb+texture2D(tG,u+ap*vec2(-.8,.8)).rgb)*.25;
+   c+=texture2D(tB,u).rgb*.16;{vec3 z=vec3(0.);for(float i=1.;i<${MOB?'3.':'6.'};i++){float o=i*${MOB?'.07':'.04'};z+=(texture2D(tB,u+vec2(o,0.)).rgb+texture2D(tB,u-vec2(o,0.)).rgb)*(1.-i*${MOB?'.3':'.16'});}c+=z*vec3(.4,.55,1.)*${MOB?'.34':'.2'};}if(huz>0.)c+=(texture2D(tG,u+ap*.8).rgb+texture2D(tG,u-ap*.8).rgb+texture2D(tG,u+ap*vec2(.8,-.8)).rgb+texture2D(tG,u+ap*vec2(-.8,.8)).rgb)*.25;
    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,gece>.5?.92:1.13);if(gece<.5){c*=1.10;c=mix(c,c*c*(3.-2.*min(c,1.))*1.12,.22*step(max(c.r,max(c.g,c.b)),1.));}vec2 m=u-.5;c*=1.-dot(m,m)*.30;gl_FragColor=vec4(max(c,0.),1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>

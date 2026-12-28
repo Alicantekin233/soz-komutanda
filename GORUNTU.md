@@ -16,6 +16,7 @@ On iki görüntü tekniğinin bizim savaş oyunundaki karşılığı. Yeni bir �
 | 10. Hareket bulanıklığı | Hızlı kamerada görüntü, hızlı savrulan kılıçta çelik izi kalır. İz kılıcın gerçek yerinden okunur. | `js/son.js`, `js/asker.js` (`Iz`) |
 | 11. Işıma (bloom) | Alevin ortası beyaz, çevresi turuncudur. Patlama ve top ateşi toprağı ve yakındaki askeri aydınlatır. | `js/son.js`, `parla_`, `isikSon` |
 | 12. Film tonu (ACES) | Parlak yer patlamaz, gölgede ayrıntı kaybolmaz. | `js/son.js` |
+| 13. Mercek çizgisi (anamorphic) | Ateş, patlama ve güneş parlaması yatayda ince mavi bir çizgi bırakır. Yalnız gerçekten parlak yerde çıkar. | `js/son.js` (`mS`) |
 
 ## İkinci liste: üretilen doğa ve fizik
 
