@@ -35,4 +35,6 @@ On iki görüntü tekniğinin bizim savaş oyunundaki karşılığı. Yeni bir �
 | 11. Sürü (boids) | Kuşlar birlikte uçar, patlamadan ürker. Sesleri yoktur. | `Kuslar` |
 | 12. Katı cisim | Patlamada taş, tahta, kalkan ve kılıç savrulur, yuvarlanır, durur; gülle seker. | `Enkaz`, `sacil` |
 
+Işık dengesi: güneşli havada gök ışığı güneşin dörtte biri kadardır (`ISIK` içinde yedinci sayı, güneş gücü dördüncü). Gök ışığı yükselirse gölge silinir, asker yerden kopuk durur; açık havada 0,9'un üstüne çıkarma. Bulutlu, yağmurlu ve karlı havada gölge zaten yumuşaktır.
+
 Telefonda örnek, ışık ve iz sayısı azdır (`MOB`). Yeni ışık ekleme, var olanları `parla_` ile kullan: ışık sayısı değişirse oyun takılır.

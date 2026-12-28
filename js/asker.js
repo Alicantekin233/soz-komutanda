@@ -1,7 +1,7 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=65';
+import{indir,resim}from'./indir.js?v=66';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=65';
+import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=66';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='4';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
@@ -21,7 +21,12 @@ export async function ulkeYukle(ad){const no=++ulNo;if(!ad){UL=null;return true}
  const u='model/ulke-'+ad,im=resim(u+'-'+(MOB?'k':'b')+'.webp?v='+V,'ulke');im.catch(()=>{});
  const b=await sureli(new Response((await indir(u+'.bin?v='+V,'ulke')).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),t=new THREE.Texture(await im);
  if(no!=ulNo)return false;t.needsUpdate=true;t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MOB?4:8;t.premultiplyAlpha=false;UL?.doku.dispose();UL={ag:h.ag,buf:b.slice(4+n),doku:t};return true}
-const geo=(k,l)=>{const q_=bul(k),BF=q_.buf,m=q_.a.l[l],g=new THREE.BufferGeometry(),A=(C,z,n,nr)=>new THREE.BufferAttribute(new C(BF,z[0],z[1]),n,nr);g.setAttribute('position',A(Int16Array,m.p,3,true));g.setAttribute('normal',A(Int8Array,m.n,4,true));g.setAttribute('uv',A(Uint16Array,m.u,2,true));g.setAttribute('aD',A(Uint16Array,m.d,1,true));g.setAttribute('sB',A(Uint8Array,m.b,4,false));g.setAttribute('sW',A(Uint8Array,m.w,4,true));g.setIndex(A(Uint16Array,m.i,1,false));for(const[ad,q]of[['aY',m.y],['aC',m.c]])if(q||!l||(ad=='aY'&&q_.a.is_=='a'))g.setAttribute(ad,q?A(ad=='aC'?Int8Array:Int16Array,q,4,true):new THREE.BufferAttribute(new Int16Array(m.p[1]/3*4),4,true));g.userData.s=m.s;return g};
+const geo=(k,l)=>{const q_=bul(k),BF=q_.buf,m=q_.a.l[l],g=new THREE.BufferGeometry(),A=(C,z,n,nr)=>new THREE.BufferAttribute(new C(BF,z[0],z[1]),n,nr);g.setAttribute('position',A(Int16Array,m.p,3,true));g.setAttribute('normal',A(Int8Array,m.n,4,true));g.setAttribute('uv',A(Uint16Array,m.u,2,true));g.setAttribute('aD',A(Uint16Array,m.d,1,true));g.setAttribute('sB',A(Uint8Array,m.b,4,false));g.setAttribute('sW',A(Uint8Array,m.w,4,true));g.setIndex(A(Uint16Array,m.i,1,false));for(const[ad,q]of[['aY',m.y],['aC',m.c]])if(q||!l||(ad=='aY'&&q_.a.is_=='a'))g.setAttribute(ad,q?A(ad=='aC'?Int8Array:Int16Array,q,4,true):new THREE.BufferAttribute(new Int16Array(m.p[1]/3*4),4,true));g.userData.s=m.s;
+ // sade bedenlerde yüzeyler tek tek parlamasın: aynı yerdeki köşelerin yönü ortaklanır, uzak asker kırık kâğıt gibi durmaz
+ if(l){const P=g.attributes.position,I=g.index.array,E=g.attributes.normal.array,n=P.count,M=new Map(),id=new Uint32Array(n);for(let i=0;i<n;i++){const k=P.array[i*3]+','+P.array[i*3+1]+','+P.array[i*3+2];let j=M.get(k);if(j==null){j=M.size;M.set(k,j)}id[i]=j}
+  const S=new Float32Array(M.size*3);for(let t=0;t<I.length;t+=3){const a=I[t],b=I[t+1],c=I[t+2],ax=P.getX(a),ay=P.getY(a),az=P.getZ(a),ux=P.getX(b)-ax,uy=P.getY(b)-ay,uz=P.getZ(b)-az,vx=P.getX(c)-ax,vy=P.getY(c)-ay,vz=P.getZ(c)-az,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(const v of[a,b,c]){const o=id[v]*3;S[o]+=nx;S[o+1]+=ny;S[o+2]+=nz}}
+  const O=new Int8Array(n*4);for(let i=0;i<n;i++){const o=id[i]*3,u=Math.hypot(S[o],S[o+1],S[o+2]);if(u>0){O[i*4]=Math.round(S[o]/u*127);O[i*4+1]=Math.round(S[o+1]/u*127);O[i*4+2]=Math.round(S[o+2]/u*127)}else{O[i*4]=E[i*4];O[i*4+1]=E[i*4+1];O[i*4+2]=E[i*4+2]}O[i*4+3]=E[i*4+3]}g.setAttribute('normal',new THREE.BufferAttribute(O,4,true))}
+ return g};
 // ağırlık sayısı ve kare geçişi ayrıntı düzeyine göre azalır
 const KOS=l=>`attribute float aD;attribute vec4 sB,sW,iF,iK;uniform highp sampler2D kem;uniform float olc;varying vec4 vK;varying float vMt,vYk;
 mat4 kr(int f,int b){b*=3;vec4 x=texelFetch(kem,ivec2(b,f),0),y=texelFetch(kem,ivec2(b+1,f),0),z=texelFetch(kem,ivec2(b+2,f),0);return mat4(vec4(x.x,y.x,z.x,0.),vec4(x.y,y.y,z.y,0.),vec4(x.z,y.z,z.z,0.),vec4(x.w,y.w,z.w,1.));}
