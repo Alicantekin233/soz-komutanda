@@ -47,4 +47,21 @@ Işık dengesi: güneşli havada gök ışığı güneşin dörtte biri kadardı
 | 4. Su | Suya basan her ayak halka yayar (dalga denklemi). Meşale ve kamp ateşi suda yansır. | `Dalga`, `atesY` |
 | 5. Işıma | Meşale, kamp ateşi, yangın ve namlu alevi yere ve askere gerçek ışık verir. Büyülü kılıç yoktur. Yalnız 1'den parlak yer taşar. | `alevler`, `atesI`, `mE` (`js/son.js`) |
 
+## Dördüncü liste: otuz beş dokunuş
+
+Çoğu yukarıdaki kurallarda vardır. Bu listeyle eklenenler:
+
+| Kural | Bizde ne demek | Nerede |
+|---|---|---|
+| Üç yönlü kaplama | Kayanın dokusu üç eksenden serilir, dik yüzde uzamaz. Üst yüz yosun tutar. | `kayaMat` |
+| Zemin derinliği (paralaks) | Yakında taş ve toprak kabarık görünür. Yalnız bilgisayarda. | `zemin` |
+| Temas gölgesi | Ayak, ot ve taş dibine kısa gölge düşer. | `mA` (`js/son.js`) |
+| Seken ışık | Parlak yüzey komşusuna kendi renginden ışık verir. Telefonda yalnız yüksek kalitede. | `mA`, `sek` |
+| Renk ayarı | Her havanın gölgesi ve ışığı ayrı renge çekilir. | `TON` (`js/sahne3d.js`) |
+| Renk sapması | Ekranın kenarında çok hafif, sinematik çekimde biraz daha belirgin. | `sap` |
+| Havadaki parçacıklar | Güneşte toz, sonbaharda yaprak, gecede kıvılcım. | `havaKur` |
+| Kalite ayarı | Ayarlar'dan: kendiliğinden, akıcı, dengeli, en iyi. | `kaliteKur` |
+
+Hacimli sis ve yer sisi bilerek yoktur: oyunda sis istenmez.
+
 Telefonda örnek, ışık ve iz sayısı azdır (`MOB`). Yeni ışık ekleme, var olanları `parla_` ile kullan: ışık sayısı değişirse oyun takılır.

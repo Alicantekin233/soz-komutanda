@@ -1,7 +1,7 @@
 // Gerçek taramalardan ve fotoğraflardan çevre: zemin, ağaç, ot, kaya, kerpiç, duman, su.
-import{resim}from'./indir.js?v=69';
+import{resim}from'./indir.js?v=70';
 import * as THREE from '../lib/three.module.min.js';
-import{BITKI}from'./doga-veri.js?v=69';
+import{BITKI}from'./doga-veri.js?v=70';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),SUR='1',V=THREE.Vector3;
 export const ortak={uT:{value:0},bulut:{value:1},gokU:{value:new THREE.Color()},gokA:{value:new THREE.Color()},gunR:{value:new THREE.Color()},gunY:{value:new V(0,1,0)},yag:{value:0},merc:{value:1},ates:{value:Array.from({length:8},()=>new THREE.Vector4())},atD:{value:new Array(8).fill(0)},atN:{value:0},izT:{value:null},izN:{value:2048},izK:{value:new THREE.Vector4()},dlT:{value:null}};
 const BEK=[],dk=(ad,o={})=>{const t=new THREE.Texture();BEK.push(resim('doku/'+(MOB&&/^(cam|cayir|duman)/.test(ad)?ad.replace('.','-k.'):ad)+'?v='+SUR,'harita').then(m=>{t.image=m;t.needsUpdate=true}));t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=o.tek?THREE.ClampToEdgeWrapping:THREE.RepeatWrapping;t.anisotropy=o.an??(MOB?4:8);if(o.ters)t.flipY=false;return t};
@@ -46,7 +46,7 @@ vec2 hlk(vec2 p){vec2 g=vec2(0.);for(int i=0;i<2;i++){vec2 q=p*(1.3+float(i)*.7)
 float YK;
 vec3 ck(sampler2D t,vec2 p,float n){return mix(texture2D(t,p).rgb,texture2D(t,DN*p*.41+.37).rgb,n);}
 float lm(vec3 c){return dot(c,vec3(.3,.59,.11));}`).replace('#include <map_fragment>',`
- vec2 P=wP.xz;float n1=fb(P*.055),n2=fb(P*.31+9.),n3=vn(P*1.7),kr=smoothstep(.3,.7,vn(P*.16+4.));vec4 M=texture2D(tM,P/boy+.5);
+ vec2 P=wP.xz;${MOB?'':`{float yk=smoothstep(24.,9.,length(vViewPosition)*merc);if(yk>0.){vec3 vd=normalize(cameraPosition-wP);float m0=smoothstep(.3,.6,texture2D(tM,P/boy+.5).r),h=mix(texture2D(tO,P*.13).g,texture2D(tK,P*.085).g*1.2,m0);P-=vd.xz/max(.35,vd.y)*(.42-h)*.17*yk*(1.-kar*.8);}}`}float n1=fb(P*.055),n2=fb(P*.31+9.),n3=vn(P*1.7),kr=smoothstep(.3,.7,vn(P*.16+4.));vec4 M=texture2D(tM,P/boy+.5);
  vec3 o=ck(tO,P*.13,kr),k=ck(tK,P*.085,kr),f=ck(tF,P*.12,kr),t=ck(tT,P*.1,kr);
  float lo=lm(o);o=mix(vec3(lo),o,.60)*ton*2.0;float ls=mix(lo,.2,.45);vec3 sm=vec3(1.02,.86,.52)*(ls*1.75+.03);o=mix(o,sm,clamp(smoothstep(.46,.74,n1+kuruluk*.42+(n2-.5)*.35)*.7+kuruluk*.3,0.,1.));
  k=mix(vec3(lm(k)),k,.52)*vec3(1.,.93,.84)*1.25;f=mix(vec3(lm(f)),f,.6)*vec3(.95,.92,.78);t=mix(vec3(lm(t)),t,.7)*.95;
@@ -91,7 +91,18 @@ const tasYap=(no,ay)=>{const g=new THREE.IcosahedronGeometry(1,ay),p=g.attribute
  // yumuşak ama kırıkları belli normaller
  const h=new Map(),n=new Float32Array(p.count*3),a=new V(),b=new V(),e=new V(),key=i=>[p.getX(i),p.getY(i),p.getZ(i)].map(t=>Math.round(t*900)).join();for(let i=0;i<p.count;i+=3){a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1).sub(a);e.fromBufferAttribute(p,i+2).sub(a);b.cross(e);for(let q=0;q<3;q++){const k=key(i+q),t=h.get(k)||[0,0,0];t[0]+=b.x;t[1]+=b.y;t[2]+=b.z;h.set(k,t)}}for(let i=0;i<p.count;i++){const t=h.get(key(i)),l=Math.hypot(...t)||1;n.set([t[0]/l,t[1]/l,t[2]/l],i*3)}g.setAttribute('normal',new THREE.BufferAttribute(n,3));return g};
 export const kayaGeo=[0,1,2,3].map(n=>tasYap(n,MOB?5:8)),tasGeo=[0,1,2,3].map(n=>tasYap(n,1));
-export const kayaMat=renk=>{const m=new THREE.MeshLambertMaterial({map:DK.kuru,color:renk,vertexColors:true});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','vec3 a_=texture2D(map,vMapUv).rgb,b_=texture2D(map,vMapUv*2.7+.2).rgb;float l_=dot(a_*.6+b_*.4,vec3(.3,.59,.11));diffuseColor.rgb*=mix(vec3(l_),a_,.18)*(.6+l_*2.)*2.05;').replace('#include <normal_fragment_maps>',KABAR('texture2D(map,vMapUv,1.6).g','.28'))};return m};
+// Üç yönlü kaplama: doku üç eksenden birden serilir ve yüzeyin yönüne göre karışır, dik yüzde çizgi çizgi uzamaz. Küçük ölçekli ikinci kat ayrıntı verir, üst yüz yosun ve toz tutar.
+export const kayaMat=(renk,yosun=.35)=>{const m=new THREE.MeshLambertMaterial({map:DK.kuru,color:renk,vertexColors:true});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 tP,tN,tW;').replace('#include <begin_vertex>',`#include <begin_vertex>
+ #ifdef USE_INSTANCING
+ tP=position*length(instanceMatrix[1].xyz)+instanceMatrix[3].xyz*.37;tW=mat3(instanceMatrix)*normal;
+ #else
+ tP=position;tW=normal;
+ #endif
+ tN=normal;`);
+ s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 tP,tN,tW;float tL;`).replace('#include <map_pars_fragment>',`#include <map_pars_fragment>
+float uc(vec3 p,vec3 b){float t=0.;if(b.x>.02)t+=texture2D(map,p.zy).g*b.x;if(b.y>.02)t+=texture2D(map,p.xz).g*b.y;if(b.z>.02)t+=texture2D(map,p.xy).g*b.z;return t;}
+vec3 uc3(vec3 p,vec3 b){vec3 t=vec3(0.);if(b.x>.02)t+=texture2D(map,p.zy).rgb*b.x;if(b.y>.02)t+=texture2D(map,p.xz).rgb*b.y;if(b.z>.02)t+=texture2D(map,p.xy).rgb*b.z;return t;}`).replace('#include <map_fragment>',`vec3 b_=pow(abs(normalize(tN)),vec3(5.));b_/=b_.x+b_.y+b_.z;vec3 a_=uc3(tP*.21,b_);float ay=uc(tP*.55+.3,b_),l_=dot(a_,vec3(.3,.59,.11))*.70+ay*.30;tL=l_;diffuseColor.rgb*=mix(vec3(l_),a_,.18)*(.55+l_*2.2)*2.05;float us=smoothstep(.45,.9,normalize(tW).y+(ay-.3)*.6);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.78,.92,.52),us*${yosun.toFixed(2)});`).replace('#include <normal_fragment_maps>',KABAR('tL','.12'))};m.customProgramCacheKey=()=>'kaya'+yosun;return m};
 // ---- kerpiç
 export const kerpicMat=()=>{const m=new THREE.MeshLambertMaterial({vertexColors:true,map:DK.kuru});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','vec3 a_=texture2D(map,vMapUv).rgb,b_=texture2D(map,vMapUv*.31+.2).rgb;float l_=dot(a_,vec3(.33));vec3 e_=mix(a_,b_,.4);diffuseColor.rgb*=mix(vec3(dot(e_,vec3(.3,.59,.11))),e_,.6)*(1.1+l_*1.3)*2.1;').replace('#include <normal_fragment_maps>',KABAR('texture2D(map,vMapUv,1.6).g','.16'))};return m};
 // ---- su
