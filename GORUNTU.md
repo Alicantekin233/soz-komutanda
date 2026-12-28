@@ -11,7 +11,7 @@ On iki görüntü tekniğinin bizim savaş oyunundaki karşılığı. Yeni bir �
 | 5. Yumuşak gölge | Gölge, nesnenin dibinde keskindir, uzadıkça kenarı dağılır. | `js/sahne3d.js` (en baştaki gölge parçası) |
 | 6. Gerçek biçim (high poly) | Kutudan eşya yapılmaz. Top, tekerlek, makineli tüfek ve kum çuvalı yuvarlak hatlıdır. | `topG`, `tekerG`, `mitG`, `cuvalG` |
 | 7. Cila (clearcoat) | Miğfer ve zırhta güneş parlaması asker döndükçe gezer. | `js/asker.js` (`cila`) |
-| 8. Yansıma | Su birikintisi, bomba çukuru, buz ve nehir askeri ve alevi yansıtır. Yeni su yüzeyine `YANSIR` ver. | `js/son.js`, `js/sahne3d.js` |
+| 8. Yansıma | Su birikintisi, bomba çukuru, buz ve nehir askeri ve alevi yansıtır. Yeni su yüzeyine `YANSIR` ver. Nehirde kıyıya yakın sığ yerde dip görünür ve dalgayla kırılır (`suMat`, `js/doga.js`). | `js/son.js`, `js/sahne3d.js` |
 | 9. Hacimli sis | **Kullanılmaz.** Oyunda sis yoktur. Yerine yalnız barut dumanı ve toz çıkar, kısa sürede dağılır. | `parca` |
 | 10. Hareket bulanıklığı | Hızlı kamerada görüntü, hızlı savrulan kılıçta çelik izi kalır. İz kılıcın gerçek yerinden okunur. | `js/son.js`, `js/asker.js` (`Iz`) |
 | 11. Işıma (bloom) | Alevin ortası beyaz, çevresi turuncudur. Patlama ve top ateşi toprağı ve yakındaki askeri aydınlatır. | `js/son.js`, `parla_`, `isikSon` |

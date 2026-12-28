@@ -19,7 +19,7 @@ async def m():
     if sys.argv[1][0]=='t':
       await pg.evaluate("i=>{OYUN.tarihEkrani(i);ilerle(.1)}",int(sys.argv[1][1:]));await pg.wait_for_timeout(2500);await pg.evaluate("document.getElementById('git').click()")
     else:
-      lv=int(sys.argv[1]);await pg.evaluate(f"AY_=0;OYUN.S.lv={lv};OYUN.S.bolum=LV[{lv}].bolum;OYUN.S.olayLv={lv};OYUN.S.katLv={lv};OYUN.ordugah();document.getElementById('git').click()")
+      lv=int(sys.argv[1]);await pg.evaluate(f"AY_=0;OYUN.S.ulke=OYUN.S.ulke||'turkiye';OYUN.S.lv={lv};OYUN.S.bolum=LV[{lv}].bolum;OYUN.S.olayLv={lv};OYUN.S.katLv={lv};OYUN.ordugah();document.getElementById('git').click()")
     await pg.evaluate('OYUN.planaGec()');await pg.evaluate("OYUN.baslat();document.getElementById('gorev').hidden=true;ilerle(.2)")
     s=float(sys.argv[2])
     if s>0:await pg.evaluate("s=>{OYUN.emirVer('herkes saldırsın')}",s);await pg.evaluate("s=>ilerle(s)",s)
