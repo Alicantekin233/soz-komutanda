@@ -1,5 +1,6 @@
 import pickle,json,subprocess,gzip,numpy as np,os
 from PIL import Image
+from kur import boyla
 M,HR,KE,TK=pickle.load(open('ara.pkl','rb'));buyuk={'suvari0','suvari1','kom','muhafiz1','suvT0','suvT1','suvN0','suvN1'}
 json.dump({k:dict(X=m['X'].ravel().round(4).tolist(),A=np.c_[m['N'],m['UV']*[8,6.5]].ravel().round(3).tolist(),I=m['I'].ravel().tolist(),h=[3200,900] if k=='fil1' else [2000,520] if k in buyuk else [900,240]) for k,m in M.items()},open('lod_g.json','w'))
 print(subprocess.run(['node','lod.mjs'],capture_output=True,text=True));L=json.load(open('lod_c.json'))
@@ -19,4 +20,4 @@ h=json.dumps(bas,separators=(',',':')).encode();h+=b' '*(-len(h)%4);D=os.path.ab
 open(D+'asker.bin','wb').write(gzip.compress(np.array([len(h)],'<u4').tobytes()+h+bytes(buf),9));print('bin',os.path.getsize(D+'asker.bin')//1024,'KB ham',len(buf)//1024)
 im=Image.open('atlas.png');print(im.size)
 for ad,o in(('b',1),('k',.5)):
-    t=im.resize((int(im.width*o),int(im.height*o)),Image.LANCZOS);t.save(D+f'asker-{ad}.webp',quality=80,alpha_quality=70,method=6,exact=True);print(ad,t.size,os.path.getsize(D+f'asker-{ad}.webp')//1024)
+    t=boyla(im,int(im.width*o),int(im.height*o),24);t.save(D+f'asker-{ad}.webp',quality=80,alpha_quality=70,method=6,exact=True);print(ad,t.size,os.path.getsize(D+f'asker-{ad}.webp')//1024)

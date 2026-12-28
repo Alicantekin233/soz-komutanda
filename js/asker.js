@@ -1,8 +1,8 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=62';
+import{indir,resim}from'./indir.js?v=63';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=62';
-export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='3';
+import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=63';
+export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='4';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
 // dosya bütün iner, sonra açılır. Birkaç denemede inmezse oyun sade askerlerle açılır.
@@ -65,12 +65,17 @@ function malz(isk,l,s,taraf,olc,doku=DOKU){const un=()=>({kem:{value:HR[isk].t},
  if(mt>.5){vec3 ry=(vec4(reflect(-wv,normal),0.)*viewMatrix).xyz;totalEmissiveRadiance+=gok(ry)*diffuseColor.rgb*(.55+fr);}}`)};
  m.customProgramCacheKey=()=>'as'+l+(isk=='b'?'b':'');
  const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});d.onBeforeCompile=q=>{Object.assign(q.uniforms,un());q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(Math.max(1,l)).replace('varying vec4 vK;varying float vMt,vYk;','')).replace('#include <begin_vertex>','mat4 SK=dr();vec3 transformed=(SK*vec4(position*olc,1.)).xyz;')};d.customProgramCacheKey=()=>'ad'+Math.max(1,l);return[m,d]}
-const YR=MOB?17:25,OR=MOB?48:78;
-class Kit{constructor(ad,sah,kap,golge){this.ad=ad;this.isk=AG(ad).is_;this.kl=HR[this.isk].kl;const tr=ad=='kom'?0:+ad.at(-1);this.m=[0,1,2].map(l=>{const n=l?kap:Math.min(kap,AG(ad).is_=='b'?(MOB?44:130):(MOB?16:48)),g0=geo(ad,l),g=g0,[a,d]=malz(this.isk,l,g.userData.s,tr,g.userData.s,bul(ad).doku);
+const YR=MOB?14:25,OR=MOB?38:78;
+export const GK={yakin:null};
+class Kit{constructor(ad,sah,kap,golge){this.ad=ad;this.isk=AG(ad).is_;this.kl=HR[this.isk].kl;const tr=ad=='kom'?0:+ad.at(-1);this.m=[0,1,2].map(l=>{const n=l?kap:Math.min(kap,AG(ad).is_=='b'?(MOB?26:130):(MOB?10:48)),g0=geo(ad,l),g=g0,[a,d]=malz(this.isk,l,g.userData.s,tr,g.userData.s,bul(ad).doku);
    // metal bayrağı normalin 4. bileşeninde gelir
    const N=g.attributes.normal,nM=new Float32Array(N.count),n3=new Int8Array(N.count*4);for(let i=0;i<N.count;i++){nM[i]=N.array[i*4+3]/127}g.setAttribute('nM',new THREE.BufferAttribute(nM,1));
-   const iF=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4),iK=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);iF.setUsage(THREE.DynamicDrawUsage);iK.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iF',iF);g.setAttribute('iK',iK);const m=new THREE.InstancedMesh(g,a,n);m.customDepthMaterial=d;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.castShadow=golge;m.receiveShadow=true;m.frustumCulled=false;m.count=0;sah.add(m);return{m,iF,iK,n:0,kap:n}})}
- sil(sah){for(const l of this.m){sah.remove(l.m);l.m.geometry.dispose();l.m.material.dispose();l.m.customDepthMaterial.dispose();l.m.dispose()}}}
+   const iF=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4),iK=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);iF.setUsage(THREE.DynamicDrawUsage);iK.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iF',iF);g.setAttribute('iK',iK);const m=new THREE.InstancedMesh(g,a,n);m.customDepthMaterial=d;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.castShadow=golge;m.receiveShadow=true;m.frustumCulled=false;m.count=0;sah.add(m);return{m,iF,iK,n:0,kap:n}});if(golge)this.golge(sah)}
+ // Gölgeyi en sade beden düşürür: ayrıntılı bedenin yerine, aynı yer ve hareket verisiyle çizilen eş. Ayrıntılı beden yalnız yakın gölge haritasına çizilir.
+ golge(sah){const u=this.m[2].m;this.es=[0,1].map(l=>{const L=this.m[l],g=new THREE.BufferGeometry();for(const k of['position','normal','uv','aD','sB','sW'])g.setAttribute(k,u.geometry.attributes[k]);g.setIndex(u.geometry.index);g.setAttribute('iF',L.iF);g.setAttribute('iK',L.iK);
+   const e=new THREE.InstancedMesh(g,u.material,1);e.instanceMatrix=L.m.instanceMatrix;e.customDepthMaterial=u.customDepthMaterial;e.castShadow=true;e.frustumCulled=false;e.count=0;e.visible=false;const kendi=l==0||!MOB,yak=c=>c===GK.yakin;
+   e.onBeforeShadow=(a,b,c,k)=>{e.count=kendi&&yak(k)?0:L.n};e.onAfterShadow=()=>{e.count=0};L.m.castShadow=kendi;if(kendi){L.m.onBeforeShadow=(a,b,c,k)=>{L.m.count=yak(k)?L.n:0};L.m.onAfterShadow=()=>{L.m.count=L.n}}sah.add(e);return e})}
+ sil(sah){for(const e of this.es||[]){sah.remove(e);e.geometry.dispose()}for(const l of this.m){sah.remove(l.m);l.m.geometry.dispose();l.m.material.dispose();l.m.customDepthMaterial.dispose();l.m.dispose()}}}
 // Savrulan kılıcın izi: ağzın ucu ve dibi iskeletten okunur, son anlardaki yeri ince bir çelik parıltısı olarak kalır.
 const yari=THREE.DataUtils.fromHalfFloat;
 function kemik(isk,f,b,p,o){const im=HR[isk].t.image,d=im.data,i=(f*im.width+b*3)*4;for(let k=0;k<3;k++)o[k]=yari(d[i+k*4])*p[0]+yari(d[i+k*4+1])*p[1]+yari(d[i+k*4+2])*p[2]+yari(d[i+k*4+3]);return o}
@@ -89,12 +94,12 @@ class Iz{constructor(sah){this.N=MOB?5:10;this.L=7;const n=this.N*this.L*2,g=new
 export class Ordu{
  constructor(sah){this.sah=sah;this.k={};this.c=new THREE.Vector3();this.f=new THREE.Vector3();this.zo=1}
  kur(liste,r0,r1){for(const k in this.k)this.k[k].sil(this.sah);this.k={};this.iz||=new Iz(this.sah);this.sah.add(this.iz.m);RT[0].set(r0);RT[1].set(r1);for(const[ad,n]of liste)if(H.ag[ad])this.k[ad]=new Kit(ad,this.sah,n,true)}
- sifir(cam,zo,film){this.yk=film?1:0;this.c.copy(cam.position);cam.getWorldDirection(this.f);this.zo=zo;for(const k in this.k)for(const l of this.k[k].m)l.n=0}
+ sifir(cam,zo,film){this.yk=film?1:0;this.c.copy(cam.position);cam.getWorldDirection(this.f);this.zo=zo;const e=cam.matrixWorld.elements,ty=Math.tan(cam.fov*Math.PI/360),tx=ty*cam.aspect;this.r0=e[0];this.r1=e[1];this.r2=e[2];this.tx=tx;this.px=6.5*Math.sqrt(1+tx*tx);for(const k in this.k)for(const l of this.k[k].m)l.n=0}
  // f0,f1: iki komşu kare, fr aradaki yer; onc: önceki hareketin karesi + geçiş payı
- koy(ad,x,y,z,ry,rx,sc,f0,f1,fr,onc,vr,kan,tohum,ifade=0){if(this.giz)return;const K=this.k[ad];if(!K)return;const dx=x-this.c.x,dy=y-this.c.y,dz=z-this.c.z;if(dx*this.f.x+dy*this.f.y+dz*this.f.z<-14)return;const d=Math.sqrt(dx*dx+dy*dy+dz*dz)*this.zo*(K.isk=='b'?1:.92);const oz=this.oz,ben=oz&&Math.abs(oz.x-x)<.3&&Math.abs(oz.z-z)<.3;if((this.yk||oz)&&!ben&&d<(oz?K.isk=='b'?2.7:5.6:K.isk=='b'?3:5.2)&&dy<1.6)return;K.yr??=YR;let q=ben||d<K.yr?0:d<OR?1:2;let L=K.m[q];if(q==0&&!ben&&L.n>=L.kap-1){K.tas=1;L=K.m[1]}if(L.n>=L.kap)return;
+ koy(ad,x,y,z,ry,rx,sc,f0,f1,fr,onc,vr,kan,tohum,ifade=0,a=null){if(this.giz)return;const K=this.k[ad];if(!K)return;const dx=x-this.c.x,dy=y-this.c.y,dz=z-this.c.z;{const on=dx*this.f.x+dy*this.f.y+dz*this.f.z;if(on<-6||Math.abs(dx*this.r0+dy*this.r1+dz*this.r2)>Math.max(0,on)*this.tx+this.px)return}const d=Math.sqrt(dx*dx+dy*dy+dz*dz)*this.zo*(K.isk=='b'?1:.92);const oz=this.oz,ben=oz&&Math.abs(oz.x-x)<.3&&Math.abs(oz.z-z)<.3;if((this.yk||oz)&&!ben&&d<(oz?K.isk=='b'?2.7:5.6:K.isk=='b'?3:5.2)&&dy<1.6)return;K.yr??=YR;const lq=a?.lq??1;let q=ben||d<K.yr*(lq==0?1.1:1)?0:d<OR*(lq==2?.94:1.06)?1:2;let L=K.m[q];if(q==0&&!ben&&L.n>=L.kap-1){K.tas=1;L=K.m[q=1]}if(L.n>=L.kap)return;if(a)a.lq=q;
   const i=L.n++,e=L.m.instanceMatrix.array,o=i*16,c=Math.cos(ry),s=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);e[o]=c*sc;e[o+1]=0;e[o+2]=-s*sc;e[o+3]=0;e[o+4]=s*sx*sc;e[o+5]=cx*sc;e[o+6]=c*sx*sc;e[o+7]=0;e[o+8]=s*cx*sc;e[o+9]=-sx*sc;e[o+10]=c*cx*sc;e[o+11]=0;e[o+12]=x;e[o+13]=y;e[o+14]=z;e[o+15]=1;
   const F=L.iF.array,G=L.iK.array,j=i*4;F[j]=f0;F[j+1]=f1;F[j+2]=fr;F[j+3]=onc;if(q==0&&d<17&&vr!=null&&/^kilic/.test(ad)){if(K.ag===undefined)K.ag=agizBul(K);if(K.ag){const a=K.ag,w=p=>{const v0=kemik(K.isk,f0,a.b,p,[0,0,0]),v1=kemik(K.isk,f1,a.b,p,[0,0,0]),g=onc>0?onc%1:0,v2=g?kemik(K.isk,Math.floor(onc),a.b,p,[0,0,0]):v0,[X,Y,Z]=v0.map((v,k)=>(v+(v1[k]-v)*fr)*(1-g)+v2[k]*g);return[e[o]*X+e[o+4]*Y+e[o+8]*Z+x,e[o+5]*Y+e[o+9]*Z+y,e[o+2]*X+e[o+6]*Y+e[o+10]*Z+z]};this.iz.ekle(tohum,w(a.u),w(a.d))}}G[j]=vr;G[j+1]=kan;G[j+2]=tohum;G[j+3]=ifade}
- bit(dt=0){this.iz?.bit(dt);for(const k in this.k){const K=this.k[k];K.yr=K.tas?Math.max(3,K.yr*.8):Math.min(YR,(K.yr??YR)*1.04);K.tas=0}for(const k in this.k)for(const l of this.k[k].m){l.m.count=l.n;l.m.visible=l.n>0;if(l.n){for(const a of[l.m.instanceMatrix,l.iF,l.iK]){a.clearUpdateRanges();a.addUpdateRange(0,l.n*a.itemSize);a.needsUpdate=true}}}}
+ bit(dt=0){this.iz?.bit(dt);for(const k in this.k){const K=this.k[k];const L=K.m[0];K.yr??=YR;if(K.tas)K.yr=Math.max(3,K.yr*.93);else if(L.n<L.kap*.6)K.yr=Math.min(YR,K.yr*1.01);K.tas=0;K.es?.forEach((e,i)=>e.visible=K.m[i].n>0)}for(const k in this.k)for(const l of this.k[k].m){l.m.count=l.n;l.m.visible=l.n>0;if(l.n){for(const a of[l.m.instanceMatrix,l.iF,l.iK]){a.clearUpdateRanges();a.addUpdateRange(0,l.n*a.itemSize);a.needsUpdate=true}}}}
  // askerin yüzünün o anki yeri: iskeletten okunur, koşarken eğilen baş da izlenir
  kafa(a,y){const K=this.k[a.kk];if(!K||a.f0==null)return null;if(!K.yz){const g=K.m[0].m.geometry,P=g.attributes.position,Y=g.attributes.aY,B=g.attributes.sB,s=g.userData.s;let n=0,b=0;const p=[0,0,0];if(Y)for(let i=0;i<P.count;i++)if(Y.getZ(i)*8>.8&&Y.getW(i)*8>.6){p[0]+=P.getX(i)*s;p[1]+=P.getY(i)*s;p[2]+=P.getZ(i)*s;b=B.array[i*4];n++}K.yz=n?{p:p.map(v=>v/n),b}:{}}if(!K.yz.p)return null;
   const v=kemik(K.isk,a.f0,K.yz.b,K.yz.p,[0,0,0]),c=Math.cos(a.y),s=Math.sin(a.y),k=a.ssc||1;return[a.x+(c*v[0]+s*v[2])*k,y+v[1]*k,a.z+(-s*v[0]+c*v[2])*k]}

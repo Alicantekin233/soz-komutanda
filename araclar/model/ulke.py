@@ -1,7 +1,7 @@
 # Ülke kıyafetleri: her ülkenin askeri ayrı dosyaya yazılır (model/ulke-*.bin, *.webp). İskelet ve hareketler asker.bin ile ortaktır.
 import pisir as P,numpy as np,json,subprocess,gzip,os,sys
 from pisir import silindir,noise,PIRINC,CELIK,R,G,Q,M_,KAF,TA,TK,MB,CEKET,AT,dort,yap_yaya,yap_atli,IB,IA,IF,K
-from kur import Atlas
+from kur import Atlas,boyla
 eski=P.sapka;n0=(len(IB.ad),len(IA.ad))
 BEYAZ=noise('#e9e4d8',7);SIYAH=noise('#1b1a1c',5);TUY=noise('#15130f',10,1.4);ALTIN=noise('#d0a43a',10,.4);PARLAK=noise('#a9afb5',9,.4);KIRMIZI=noise('#a3202a',8);HASIR=noise('#b79a5c',12);KOYU=noise('#2c2321',6);YESIL=noise('#33472a',6)
 def sapka(p,tip,taraf,kemik,M):
@@ -91,6 +91,6 @@ def yaz(yap,U,on='ulke-',liste=()):
         if not on:ag['tufek1']=ag['tufek0'];ag['nefer1']=ag['nefer0'];ag['er1']=ag['er0'];ag['suvT1']=ag['suvT0'];ag['suvN1']=ag['suvN0']
         h=json.dumps(dict(ag=ag),separators=(',',':')).encode();h+=b' '*(-len(h)%4);open(D+f'{on}{ad}.bin','wb').write(gzip.compress(np.array([len(h)],'<u4').tobytes()+h+bytes(buf),9))
         im=A.ciz()
-        for e,o in(('b',1),('k',.5)):im.resize((int(im.width*o),int(im.height*o)),3).save(D+f'{on}{ad}-{e}.webp',quality=80,alpha_quality=70,method=6,exact=True)
+        for e,o in(('b',1),('k',.5)):boyla(im,int(im.width*o),int(im.height*o),24).save(D+f'{on}{ad}-{e}.webp',quality=80,alpha_quality=70,method=6,exact=True)
         print('  KB',[os.path.getsize(D+f'{on}{ad}{e}')//1024 for e in('.bin','-b.webp','-k.webp')],flush=True)
 if __name__=='__main__':yaz(yap,U,liste=sys.argv[1:])

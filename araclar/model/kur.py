@@ -21,8 +21,13 @@ class Atlas:
         im=Image.new('RGBA',(s.W,s.H),(128,128,128,255))
         for i,(d,k) in enumerate(s.is_):
             for j,f in enumerate(d):
-                t=resim(f).resize((k,k),Image.LANCZOS) if not callable(f) else f(k);im.paste(t,(s.yer[i][0]+j*k,s.yer[i][1]))
+                t=boyla(resim(f),k,k) if not callable(f) else f(k);im.paste(t,(s.yer[i][0]+j*k,s.yer[i][1]))
         return im
+# Kanallar ayrı küçülür: PIL saydam yerin rengini siyaha düşürür, oysa saydamlık burada takım rengi maskesidir
+def boyla(im,w,h,taban=0):
+    k=[c.resize((w,h),Image.LANCZOS) for c in im.convert('RGBA').split()]
+    if taban:k[3]=k[3].point(lambda v:max(v,taban))
+    return Image.merge('RGBA',k)
 def resim(f):
     if f.startswith('/'):return Image.open(f).convert('RGBA')
     im=Image.open(dosya('textures/skins/'+f)).convert('RGBA');r=np.array(im);
