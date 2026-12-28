@@ -37,4 +37,14 @@ On iki görüntü tekniğinin bizim savaş oyunundaki karşılığı. Yeni bir �
 
 Işık dengesi: güneşli havada gök ışığı güneşin dörtte biri kadardır (`ISIK` içinde yedinci sayı, güneş gücü dördüncü). Gök ışığı yükselirse gölge silinir, asker yerden kopuk durur; açık havada 0,9'un üstüne çıkarma. Bulutlu, yağmurlu ve karlı havada gölge zaten yumuşaktır.
 
+## Üçüncü liste: kamera, iz, su, ateş
+
+| Kural | Bizde ne demek | Nerede |
+|---|---|---|
+| 1. Kamera | Genel görünüm 45 derece eğik ve 20 derecelik dar merceklidir. `KAM.d` ekrandaki büyüklüktür, gerçek uzaklık `KAM.d*KAM.or`. Yaklaşınca mercek açılır. | `kamera`, `sigdir` |
+| 2. Kar | Her adım iz haritasına basılır: kar çöker, kenarı kabarır. Yağan kar izi yavaşça örter. | `Izler` (`js/iz.js`), `zemin` |
+| 3. Çamur | İz suyla dolar, pürüzü düşer, göğü yansıtır. | `izK`, `zemin` |
+| 4. Su | Suya basan her ayak halka yayar (dalga denklemi). Meşale ve kamp ateşi suda yansır. | `Dalga`, `atesY` |
+| 5. Işıma | Meşale, kamp ateşi, yangın ve namlu alevi yere ve askere gerçek ışık verir. Büyülü kılıç yoktur. Yalnız 1'den parlak yer taşar. | `alevler`, `atesI`, `mE` (`js/son.js`) |
+
 Telefonda örnek, ışık ve iz sayısı azdır (`MOB`). Yeni ışık ekleme, var olanları `parla_` ile kullan: ışık sayısı değişirse oyun takılır.

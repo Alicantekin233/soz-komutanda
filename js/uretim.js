@@ -1,7 +1,7 @@
 // Üretilen doğa: sırtlı dağ (ridged multifractal), uzaklık alanı (SDF), tek tek çimen, dalları ışığa uzayan ağaç (space colonization), akış haritası (flow map).
 import * as THREE from '../lib/three.module.min.js';
-import{ortak,GURULTU,toprakDoku}from'./doga.js?v=68';
-import{RUZ}from'./fizik.js?v=68';
+import{ortak,GURULTU,toprakDoku}from'./doga.js?v=69';
+import{RUZ}from'./fizik.js?v=69';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V=THREE.Vector3;
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
 const hs=(i,j)=>{let n=Math.imul(i,374761393)+Math.imul(j,668265263)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296};
@@ -25,20 +25,20 @@ export function alanKur(L,ENG){const S=[];for(const e of L.ev||[])S.push((x,z)=>
 export class Cimen{
  constructor(sc){const n=this.n=MOB?12000:60000,S=this.S=MOB?26:46,g=new THREE.InstancedBufferGeometry(),K=MOB?2:3,p=[],ix=[];for(let i=0;i<K;i++){const t=i/K;p.push(-1,t,0,1,t,0);if(i<K-1)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)}p.push(0,1,0);ix.push(K*2-2,K*2-1,K*2);
   const a=new Float32Array(n*4),r=tohumlu(77);for(let i=0;i<n*4;i++)a[i]=r();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(p.map((_,i)=>i%3==1?1:0),3));g.setIndex(ix);g.setAttribute('iR',new THREE.InstancedBufferAttribute(a,4));g.instanceCount=n;
-  const u=this.u={mer:{value:new THREE.Vector2()},S:{value:S},tH:{value:null},tM:{value:null},tS:{value:null},boy:{value:new THREE.Vector2(380,390)},ton:{value:new THREE.Color()},kuru:{value:0},gur:{value:1},ruz:{value:new THREE.Vector3(1,0,1)},kam:{value:1},uT:ortak.uT,gunR:ortak.gunR,gunY:ortak.gunY};
+  const u=this.u={mer:{value:new THREE.Vector2()},S:{value:S},tH:{value:null},tM:{value:null},tS:{value:null},boy:{value:new THREE.Vector2(380,390)},ton:{value:new THREE.Color()},kuru:{value:0},gur:{value:1},ruz:{value:new THREE.Vector3(1,0,1)},kam:{value:1},uT:ortak.uT,merc:ortak.merc,gunR:ortak.gunR,gunY:ortak.gunY};
   const m=new THREE.MeshLambertMaterial({side:THREE.DoubleSide});m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-attribute vec4 iR;uniform vec2 mer,boy;uniform float S,uT,gur,kam;uniform vec3 ruz;uniform sampler2D tH,tM,tS;varying float vT,vR,vD;varying vec3 vW;vec3 nC;${GURULTU}
+attribute vec4 iR;uniform vec2 mer,boy;uniform float S,uT,gur,kam,merc;uniform vec3 ruz;uniform sampler2D tH,tM,tS;varying float vT,vR,vD;varying vec3 vW;vec3 nC;${GURULTU}
 vec3 cim(){vec2 P=mod(iR.xy*S-mer+S*.5,S)-S*.5+mer;vec2 hu=P/${SB}.+.5;vec4 M=texture2D(tM,P/boy+.5);float sd=texture2D(tS,hu).r*8.-2.,ob=vn(P*.42)*.6+vn(P*1.3+7.)*.4;
  float var_=(1.-smoothstep(.26,.60,M.r+(iR.z-.5)*.35))*(1.-smoothstep(.30,.62,M.b+(iR.z-.5)*.2))*smoothstep(.0,.55,sd-iR.z*.3)*(1.-.55*M.g);var_*=smoothstep(.98-gur*.98,1.02-gur*.78,ob*.55+iR.w*.45);
  float uz=distance(P,mer),kd=distance(P,cameraPosition.xz),H=(.20+.52*iR.z*iR.z+.32*ob)*var_*kam*(1.-smoothstep(S*.34,S*.49,uz));if(H<.06||abs(hu.x-.5)>.48||abs(hu.y-.5)>.48){vT=0.;nC=vec3(0.,1.,0.);return vec3(0.,-60.,0.);}
  float t=position.y,an=iR.w*6.283;vec2 yn=vec2(cos(an),sin(an)),rz=normalize(ruz.xy);float dl=vn(P*.11-rz*uT*.75)*1.5+vn(P*.35-rz*uT*1.7)*.6-.55,eg=(.22+.45*fract(iR.z*7.3));vec2 kv=yn*eg+rz*max(0.,dl)*ruz.z*.95+yn.yx*sin(uT*(3.+iR.z*2.)+an)*.07;kv*=t*t*H;
- float gn=max(.0105+.008*iR.w,distance(cameraPosition,vec3(P.x,cameraPosition.y,P.y))*.0008)*(1.-t*.7);vec2 yk=vec2(-yn.y,yn.x);vec3 q=vec3(P.x,texture2D(tH,hu).r-.05,P.y);q.xz+=yk*position.x*gn+kv;q.y+=H*t-dot(kv,kv)*.42/max(H,.1);
+ float gn=max(.0105+.008*iR.w,distance(cameraPosition,vec3(P.x,cameraPosition.y,P.y))*.0008*merc)*(1.-t*.7);vec2 yk=vec2(-yn.y,yn.x);vec3 q=vec3(P.x,texture2D(tH,hu).r-.05,P.y);q.xz+=yk*position.x*gn+kv;q.y+=H*t-dot(kv,kv)*.42/max(H,.1);
  nC=normalize(vec3(yn.x*.45,1.,yn.y*.45)-vec3(kv.x,0.,kv.y)*.5);vT=t;vR=iR.z*.6+ob*.4;vD=M.g;vW=q;return q;}`).replace('#include <beginnormal_vertex>','vec3 cP=cim();vec3 objectNormal=nC;').replace('#include <begin_vertex>','vec3 transformed=cP;');
    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vT,vR,vD;varying vec3 vW;uniform vec3 ton,gunR,gunY;uniform float kuru;').replace('#include <color_fragment>','{vec3 y=ton*vec3(.36,.45,.25)*(.6+vR*.55),k=ton*vec3(.80,.71,.52)*(.7+vR*.4);float q=clamp(kuru*1.15+(vR-.5)*.9,0.,1.);diffuseColor.rgb=mix(y,k,q)*mix(.30,1.12,vT);}').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;').replace('#include <emissivemap_fragment>','{vec3 b=normalize(vW-cameraPosition);float g=pow(max(0.,dot(b,gunY)*.5+.5),4.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.05,1.1,.6)*gunR*g*vT*.26;}')};
   this.m=new THREE.Mesh(g,m);this.m.frustumCulled=false;this.m.receiveShadow=true;this.m.visible=false;sc.add(this.m)}
  // yuk: zeminin çizilen yüksekliği
  kur({yuk,alan,ton,kuru,gur}){const n=MOB?128:210,a=new Uint16Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++)a[j*n+i]=THREE.DataUtils.toHalfFloat(yuk((i+.5)/n*SB-SB/2,(j+.5)/n*SB-SB/2));const u=this.u;u.tH.value?.dispose();const t=new THREE.DataTexture(a,n,n,THREE.RedFormat,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;u.tH.value=t;u.tS.value=alan.t;u.tM.value=toprakDoku();u.ton.value.set(ton);u.kuru.value=kuru;u.gur.value=gur;this.ac=gur>0}
- bit(cam,yer,dus){const y=cam.position.y-yer,k=1-Math.max(0,Math.min(1,(y-(MOB?16:26))/(MOB?9:14)));this.m.visible=this.ac&&k>.02&&!dus;if(!this.m.visible)return;const e=cam.matrixWorld.elements,fx=-e[8],fz=-e[10],l=Math.hypot(fx,fz)||1,u=this.u,ot=this.S*.40;u.mer.value.set(cam.position.x+fx/l*ot,cam.position.z+fz/l*ot);u.kam.value=k;u.ruz.value.set(RUZ.x,RUZ.z,RUZ.g)}
+ bit(cam,yer,dus,oran=1,hx=0,hz=0){const y=(cam.position.y-yer)/oran,k=1-Math.max(0,Math.min(1,(y-(MOB?16:26))/(MOB?9:14)));this.m.visible=this.ac&&k>.02&&!dus;if(!this.m.visible)return;const e=cam.matrixWorld.elements,fx=-e[8],fz=-e[10],l=Math.hypot(fx,fz)||1,u=this.u,ot=this.S*.40;oran>1.25?u.mer.value.set(hx,hz):u.mer.value.set(cam.position.x+fx/l*ot,cam.position.z+fz/l*ot);u.kam.value=k;u.ruz.value.set(RUZ.x,RUZ.z,RUZ.g)}
 }
 // ---- ağaç: taç boşluğuna dağılan noktalar dalları kendine çeker, ulaşılan nokta silinir; dallar birbirine girmeden boşluğa yayılır
 export function agacUret(no,{kirik=0}={}){const r=tohumlu(311+no*97),D=MOB?.62:.46,AT=[],n=MOB?170:330,by=[4.6,5.2,4.1][no%3],en=[2.7,2.2,3.1][no%3],yk=[2.3,2.9,1.8][no%3];

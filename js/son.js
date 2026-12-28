@@ -17,12 +17,12 @@ export class Son{
   this.mA=mat(ORT+`uniform float N;void main(){float d=texture2D(tD,u).r;if(d>=.99999){gl_FragColor=vec4(1.);return;}vec3 p=goz(u);
    vec3 r=goz(u+vec2(px.x,0.))-p,l=p-goz(u-vec2(px.x,0.)),t=goz(u+vec2(0.,px.y))-p,b=p-goz(u-vec2(0.,px.y));vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(t.z)<abs(b.z)?t:b));
    float R=1.7,sr=min(.12,R*P[1][1]*.5/-p.z),a=gur(gl_FragCoord.xy)*6.283,o=0.;for(float i=0.;i<16.;i++){if(i>=N)break;float k=(i+.5)/N,w=a+i*2.39996;vec2 q=u+vec2(cos(w)*P[0][0]/P[1][1],sin(w))*sr*sqrt(k);vec3 v=goz(q)-p;float L=dot(v,v);o+=max(0.,dot(n,v)-.03+p.z*.0006)/(L+.12)*step(L,R*R*2.2);}
-   gl_FragColor=vec4(clamp(1.-o*1.4/N*smoothstep(190.,110.,-p.z),0.,1.));}`,{...T(),N:v(MOB?8:14)});
+   gl_FragColor=vec4(clamp(1.-o*1.4/N*smoothstep(190.,110.,-p.z*2.36/P[1][1]),0.,1.));}`,{...T(),N:v(MOB?8:14)});
   // ışık huzmesi: güneşin önünü kesen ağaç, tepe ve bayrağın arasından sızan ışık. Sis değildir: göğün görünmediği yere yayılmaz, güneşten uzakta söner.
   this.mG=mat(ORT+`uniform vec3 gs;uniform vec3 gc;void main(){vec2 d=(gs.xy-u)/${MOB?'14.':'26.'},q=u+d*gur(gl_FragCoord.xy);float o=0.,w=1.,t=0.;for(int i=0;i<${MOB?14:26};i++){float ic=step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.),g=step(.99999,texture2D(tD,q).r)*ic;o+=g*min(1.,dot(texture2D(tS,q).rgb,vec3(.22)))*w;t+=w;w*=.955;q+=d;}
    vec2 e=(gs.xy-u)*vec2(P[1][1]/P[0][0],1.);float s=exp(-dot(e,e)*2.1);o=o/t;gl_FragColor=vec4(gc*o*o*s*gs.z,1.);}`,{...T(),gs:v(new THREE.Vector3()),gc:v(new THREE.Color())});
-  // ışık taşması: yalnızca gerçekten parlak yerler
-  this.mE=mat(`varying vec2 u;uniform sampler2D tS;uniform vec2 px;vec3 al(vec2 q){vec3 c=min(texture2D(tS,q).rgb,vec3(24.));float m=max(c.r,max(c.g,c.b));return c*max(0.,m-1.25)/max(m,.001)/(1.+m*.12);}void main(){gl_FragColor=vec4((al(u+px*vec2(1.,1.))+al(u+px*vec2(-1.,1.))+al(u+px*vec2(1.,-1.))+al(u-px))*.25,1.);}`,{tS:v(this.S.texture),px:v(new V2())});
+  // ışık taşması: yalnız 1'den parlak yer taşar (alev, güneş, namlu, parlayan çelik); kar ve gök taşmaz
+  this.mE=mat(`varying vec2 u;uniform sampler2D tS;uniform vec2 px;vec3 al(vec2 q){vec3 c=min(texture2D(tS,q).rgb,vec3(24.));float m=max(c.r,max(c.g,c.b));return c*max(0.,m-1.)/max(m,.001)/(1.+m*.12);}void main(){gl_FragColor=vec4((al(u+px*vec2(1.,1.))+al(u+px*vec2(-1.,1.))+al(u+px*vec2(1.,-1.))+al(u-px))*.25,1.);}`,{tS:v(this.S.texture),px:v(new V2())});
   this.mK=mat(`varying vec2 u;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(t,u).rgb*4.;c+=texture2D(t,u+px).rgb+texture2D(t,u-px).rgb+texture2D(t,u+px*vec2(1.,-1.)).rgb+texture2D(t,u+px*vec2(-1.,1.)).rgb;gl_FragColor=vec4(c/8.,1.);}`,{t:v(null),px:v(new V2())});
   this.mY=mat(`varying vec2 u;uniform sampler2D t,b;uniform vec2 px;uniform float g;void main(){vec3 c=vec3(0.);for(float y=-1.;y<2.;y++)for(float x=-1.;x<2.;x++)c+=texture2D(t,u+px*vec2(x,y)).rgb*(2.-abs(x))*(2.-abs(y));gl_FragColor=vec4(texture2D(b,u).rgb+c/16.*g,1.);}`,{t:v(null),b:v(null),px:v(new V2()),g:v(.85)});
   this.mS=mat(ORT+`uniform mat4 iV,Vw,eVP;uniform vec2 ap;uniform float uT,kal,gece,hiz,dof,odak,huz;uniform sampler2D tG;

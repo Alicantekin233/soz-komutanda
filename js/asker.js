@@ -1,7 +1,7 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=68';
+import{indir,resim}from'./indir.js?v=69';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=68';
+import{GURULTU,GOKF,gokUn,ortak,ATESF,atesUn}from'./doga.js?v=69';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='4';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
@@ -55,17 +55,18 @@ vec3 yuzRenk(vec3 c){float l=dot(c,vec3(.3,.59,.11));
 `;
 const RT=[new THREE.Color(),new THREE.Color()];
 function malz(isk,l,s,taraf,olc,doku=DOKU){const un=()=>({kem:{value:HR[isk].t},olc:{value:olc}});
- const m=new THREE.MeshStandardMaterial({map:doku,metalness:0,side:l?THREE.FrontSide:THREE.FrontSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,un(),gokUn(),{tR:{value:RT[taraf]},yag:ortak.yag});
+ const m=new THREE.MeshStandardMaterial({map:doku,metalness:0,side:l?THREE.FrontSide:THREE.FrontSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,un(),gokUn(),atesUn(),{tR:{value:RT[taraf]},yag:ortak.yag});
   q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(l)+(l?isk!='b'?'attribute vec4 aY;varying float vAt;':'':YUZ_V)).replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x+=aD*floor(iK.x);').replace('#include <beginnormal_vertex>','mat4 SK=dr();vec3 objectNormal=mat3(SK)*normal.xyz;').replace('#include <begin_vertex>',`${l?'vec3 yzp=position*olc;':'vec3 yzp=yuzSekil(position*olc);'}vec3 transformed=(SK*vec4(yzp,1.)).xyz;vK=iK;vMt=aNm;vYk=transformed.y;${l?isk!='b'?'vAt=aY.w*8.;':'':'vY=aY*8.;'}`).replace('attribute vec4 iK','attribute vec4 iK');
   q.vertexShader=q.vertexShader.replace('vMt=aNm;','vMt=nM;').replace('attribute float aD;','attribute float aD,nM;');
-  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vK;varying float vMt,vYk;uniform vec3 tR;uniform float yag;'+GURULTU+GOKF+(l?isk!='b'?AT_F:'':YUZ_F)).replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv${l?'':',-.4'});if(vMt<-.5){if(tx.a<.45)discard;}else{float tn_=step(tx.b,tx.g)*step(tx.g,tx.r)*smoothstep(.3,.46,(tx.r-tx.b)/max(tx.r,.01))*smoothstep(.2,.32,tx.r);tx.a=max(tx.a,tn_);${l?'':'tx.a=max(tx.a,smoothstep(.2,.4,vY.z));'}tx.rgb*=mix(tR,vec3(1.),tx.a);} // ten ve açık deri takım rengine boyanmaz
+  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vK;varying float vMt,vYk;uniform vec3 tR;uniform float yag;'+GURULTU+GOKF+ATESF+(l?isk!='b'?AT_F:'':YUZ_F)).replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv${l?'':',-.4'});if(vMt<-.5){if(tx.a<.45)discard;}else{float tn_=step(tx.b,tx.g)*step(tx.g,tx.r)*smoothstep(.3,.46,(tx.r-tx.b)/max(tx.r,.01))*smoothstep(.2,.32,tx.r);tx.a=max(tx.a,tn_);${l?'':'tx.a=max(tx.a,smoothstep(.2,.4,vY.z));'}tx.rgb*=mix(tR,vec3(1.),tx.a);} // ten ve açık deri takım rengine boyanmaz
 
  float d1=fb(vMapUv*vec2(420.,340.)+vK.z*31.);tx.rgb*=(.84+.3*fract(vK.z*7.3))*(.86+d1*.3);
  ${l&&isk=='b'?'':'tx.rgb=yuzRenk(tx.rgb);'}
  float cm=smoothstep(.95,.05,vYk+d1*.5-.1);tx.rgb=mix(tx.rgb,tx.rgb*.4+vec3(.045,.034,.022),cm*.75*step(-.5,vMt+step(.9,vYk)));
  float kn=vK.y*smoothstep(.62-.3*vK.y,.72,fb(vMapUv*vec2(150.,120.)+vK.z*17.));tx.rgb=mix(tx.rgb,vec3(.13,.012,.010),kn*.85);
  ${l?`{float ku=1.-tx.a;tx.rgb=mix(tx.rgb,tR*(.26+dot(tx.rgb,vec3(.3,.59,.11))*1.05),min(.85,${isk!='b'?(l>1?'.10':'.03'):(l>1?'.52':'.34')}+ku*${l>1?'.6':'.45'})*step(-.5,vMt)*step(.7,vYk));}`:''}diffuseColor.rgb*=tx.rgb*1.12;float mt=max(0.,vMt)*(1.-kn);diffuseColor.rgb*=1.-yag*.2*(1.-mt);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.86-yag*.38,.30+d1*.25-yag*.08,step(.5,mt));').replace('#include <normal_fragment_maps>',l?'':`{ // zırh pulu, zincir ve kumaş kıvrımı ışığa göre kabarır
- float kk=mix(.55,.9,step(.5,mt))*smoothstep(26.,5.,length(vViewPosition));vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);const vec3 LM=vec3(.3,.59,.11);float y0=dot(texture2D(map,vMapUv).rgb,LM);vec2 yk_=clamp(vec2(dot(texture2D(map,vMapUv+dFdx(vMapUv)).rgb,LM),dot(texture2D(map,vMapUv+dFdy(vMapUv)).rgb,LM))-y0,-.25,.25);vec3 gr=sign(dt)*(yk_.x*r1+yk_.y*r2)*kk*.028;normal=normalize(abs(dt)*normal-gr);}`).replace('#include <emissivemap_fragment>',`
+ float kk=mix(.55,.9,step(.5,mt))*smoothstep(26.,5.,length(vViewPosition)*merc);vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);const vec3 LM=vec3(.3,.59,.11);float y0=dot(texture2D(map,vMapUv).rgb,LM);vec2 yk_=clamp(vec2(dot(texture2D(map,vMapUv+dFdx(vMapUv)).rgb,LM),dot(texture2D(map,vMapUv+dFdy(vMapUv)).rgb,LM))-y0,-.25,.25);vec3 gr=sign(dt)*(yk_.x*r1+yk_.y*r2)*kk*.028;normal=normalize(abs(dt)*normal-gr);}`).replace('#include <emissivemap_fragment>',`
+ if(atN>0)totalEmissiveRadiance+=diffuseColor.rgb*atesI(cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz,normalize((vec4(normal,0.)*viewMatrix).xyz))*1.1;
  {vec3 wv=normalize(vViewPosition),L=normalize((viewMatrix*vec4(gunY,0.)).xyz);float nv=max(0.,dot(normal,wv)),fr=pow(1.-nv,3.4),ark=max(0.,dot(-wv,L)*.5+.5);totalEmissiveRadiance+=(gunR*ark*max(0.,dot(normal,L)*.5+.5)*.4+gokU*.12)*fr*(.3+diffuseColor.rgb*2.);
  {vec3 rk=reflect(-wv,normal);float ci=max(0.,dot(rk,L)),cila=mt>.5?1.:yag*.35;totalEmissiveRadiance+=gunR*(pow(ci,260.)*3.4+pow(ci,38.)*.35)*cila;} // cila: asker döndükçe güneş zırhta gezer
  if(mt>.5){vec3 ry=(vec4(reflect(-wv,normal),0.)*viewMatrix).xyz;totalEmissiveRadiance+=gok(ry)*diffuseColor.rgb*(.55+fr);}}`)};

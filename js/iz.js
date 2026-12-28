@@ -1,0 +1,33 @@
+// İz haritası ve su dalgası. Her adım haritaya basılır: r basılan yer, g çevresinde kabaran kenar. Zemin bunu karda çukur, çamurda su dolu iz olarak çizer (js/doga.js).
+import * as THREE from '../lib/three.module.min.js';
+import{ortak}from'./doga.js?v=69';
+const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),KAP=MOB?900:2200;
+const GEN=200; // haritanın kapladığı meydan
+const damga=(vs,fs,o)=>{const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);const a=new THREE.InstancedBufferAttribute(new Float32Array(KAP*4),4),b=new THREE.InstancedBufferAttribute(new Float32Array(KAP),1);a.setUsage(THREE.DynamicDrawUsage);b.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iA',a);g.setAttribute('iT',b);g.instanceCount=0;
+ const m=new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,depthTest:false,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,...o}));m.frustumCulled=false;const s=new THREE.Scene();s.add(m);return{g,a,b,m,s,n:0}};
+const KAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const ciz=(ren,s,h)=>{const o=ren.getRenderTarget(),c=ren.autoClear,g=ren.shadowMap.needsUpdate;ren.shadowMap.needsUpdate=false;ren.autoClear=false;ren.setRenderTarget(h);ren.render(s,KAM);ren.setRenderTarget(o);ren.autoClear=c;ren.shadowMap.needsUpdate=g};
+export class Izler{
+ constructor(ren){this.ren=ren;const N=this.N=MOB?2048:4096;this.h=new THREE.WebGLRenderTarget(N,N,{format:THREE.RGFormat,type:THREE.UnsignedByteType,depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter});this.h.texture.anisotropy=MOB?2:8;ortak.izT.value=this.h.texture;ortak.izN.value=N;
+  this.d=damga(`attribute vec4 iA;attribute float iT;varying vec2 q;varying float t,k;void main(){q=position.xy*1.5;t=iT;k=fract(iA.x*7.13+iA.y*3.7);float c=cos(iA.z),s=sin(iA.z);vec2 p=q*iA.w;p=vec2(p.x*c+p.y*s,-p.x*s+p.y*c);gl_Position=vec4((iA.xy+p)/${GEN/2}.,0.,1.);}`,
+`varying vec2 q;varying float t,k;float el(vec2 p,vec2 r){return (length(p/r)-1.)*min(r.x,r.y);}
+ void main(){float d,g=.34;if(t<.5)d=min(el(q-vec2(0.,.34),vec2(.36,.56)),el(q+vec2(0.,.56),vec2(.29,.34)));else if(t<1.5){d=el(q,vec2(.62,.70));d=max(d,-el(q+vec2(0.,.42),vec2(.20,.42)));}else{float a=atan(q.y,q.x);d=length(q)-.86-.07*sin(a*3.+k*9.)-.05*sin(a*7.+k*20.);g=.5;}
+ float r=smoothstep(.07,-.09,d);if(t>1.5)r*=.55+.45*smoothstep(0.,-.7,d);float w=smoothstep(-.02,.09,d)*smoothstep(g,.10,d);gl_FragColor=vec4(r,w,0.,1.);}`,{blendEquation:THREE.MaxEquation});
+  // yağan kar izi yavaş yavaş örter
+  this.ort=new THREE.Scene();const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(1./255.);}',depthTest:false,depthWrite:false,toneMapped:false,blending:THREE.CustomBlending,blendEquation:THREE.ReverseSubtractEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor}));m.frustumCulled=false;this.ort.add(m);this.f=0;this.ot=0}
+ // tur: '' kapalı; kar: basılan kar mavileşir, çamur: iz su dolar
+ kur({kar,camur,yagan}){this.ac=kar>0||camur>0;this.yagan=yagan;this.d.n=0;ortak.izK.value.set(kar,camur,kar>0?.17:.10,0);const r=this.ren,o=r.getRenderTarget(),c=new THREE.Color(),a=r.getClearAlpha();r.getClearColor(c);r.setRenderTarget(this.h);r.setClearColor(0,0);r.clear(true,false,false);r.setRenderTarget(o);r.setClearColor(c,a)}
+ bas(x,z,aci,boy,tur=0){const d=this.d;if(!this.ac||d.n>=KAP)return;const i=d.n++;d.a.array[i*4]=x;d.a.array[i*4+1]=z;d.a.array[i*4+2]=aci;d.a.array[i*4+3]=boy;d.b.array[i]=tur}
+ bit(dt){if(!this.ac)return;const d=this.d;if(this.yagan&&(this.ot+=dt)>.55){this.ot=0;ciz(this.ren,this.ort,this.h)}if(++this.f%(MOB?8:4)||!d.n)return;d.g.instanceCount=d.n;d.a.needsUpdate=d.b.needsUpdate=true;ciz(this.ren,d.s,this.h);d.n=0}
+}
+// Dalga denklemi: suya basan her ayak yüzeyi iter, halka yayılır, kıyıdan döner, başka halkayla karışır.
+export class Dalga{
+ constructor(ren){this.ren=ren;const w=this.w=MOB?512:1024,h=this.h=MOB?34:66,o={type:THREE.HalfFloatType,depthBuffer:false,generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};this.t=[0,1].map(()=>new THREE.WebGLRenderTarget(w,h,o));
+  this.u={t:{value:null},px:{value:new THREE.Vector2(1/w,1/h)},k:{value:.10}};this.s=new THREE.Scene();const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:this.u,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float k;void main(){vec2 c=texture2D(t,u).rg;float l=texture2D(t,u+vec2(px.x,0.)).r+texture2D(t,u-vec2(px.x,0.)).r+texture2D(t,u+vec2(0.,px.y)).r+texture2D(t,u-vec2(0.,px.y)).r-4.*c.r;float h=(c.r+(c.r-c.g)*.985+l*k)*.992;gl_FragColor=vec4(clamp(h,-.7,.7),c.r,0.,1.);}',depthTest:false,depthWrite:false,toneMapped:false,blending:THREE.NoBlending}));m.frustumCulled=false;this.s.add(m);
+  this.d=damga(`attribute vec4 iA;attribute float iT;varying vec2 q;varying float g;void main(){q=position.xy;g=iA.w;gl_Position=vec4(iA.x/${GEN/2}.+q.x*iA.z/${GEN/2}.,iA.y+q.y*iA.z*iT,0.,1.);}`,'varying vec2 q;varying float g;void main(){float d=length(q);if(d>1.)discard;float a=1.-d*d;gl_FragColor=vec4(-g*a*a*(1.-4.*d*d),0.,0.,0.);}',{blendEquation:THREE.AddEquation});this.ort=0;this.ac=false}
+ // su: {gen, yer(x,z) → [boyuna, enine] ya da null}
+ kur(su,yagmur){this.su=su;this.ac=!!su;this.yag=yagmur;ortak.dlT.value=this.t[0].texture;const r=this.ren,o=r.getRenderTarget(),c=new THREE.Color(),a=r.getClearAlpha();r.getClearColor(c);r.setClearColor(0,0);for(const t of this.t){r.setRenderTarget(t);r.clear(true,false,false)}r.setRenderTarget(o);r.setClearColor(c,a)}
+ bas(x,z,r=.45,g=.3){if(!this.ac)return false;const p=this.su.yer(x,z);if(!p)return false;const d=this.d,i=d.n;if(i>=KAP)return true;d.n++;d.a.array[i*4]=p[0];d.a.array[i*4+1]=p[1]/(this.su.gen/2);d.a.array[i*4+2]=r;d.a.array[i*4+3]=g;d.b.array[i]=2/this.su.gen;return true}
+ bit(dt){if(!this.ac)return;if(this.yag){const n=MOB?3:7;for(let i=0;i<n;i++){const d=this.d;if(d.n>=KAP)break;const q=d.n++;d.a.array.set([(Math.random()-.5)*GEN,(Math.random()-.5)*1.8,.3,.14],q*4);d.b.array[q]=2/this.su.gen}}
+  this.bi=Math.min(.05,(this.bi||0)+dt);const d=this.d;if(d.n){d.g.instanceCount=d.n;d.a.needsUpdate=d.b.needsUpdate=true;ciz(this.ren,d.s,this.t[0]);d.n=0}for(let i=0;i<3&&this.bi>=1/60;i++){this.bi-=1/60;this.u.t.value=this.t[0].texture;ciz(this.ren,this.s,this.t[1]);this.t.reverse()}ortak.dlT.value=this.t[0].texture}
+}
