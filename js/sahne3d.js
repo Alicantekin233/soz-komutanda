@@ -1,9 +1,9 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=66';
-import{Son,acesTers}from'./son.js?v=66';
-import{RUZ,ruzgar,Bayraklar,Enkaz,Kuslar}from'./fizik.js?v=66';
-import{sirtli,Cimen,alanKur,agacUret,yaprakMat,dagKur,akisKur}from'./uretim.js?v=66';
-import{yukle as askerYukle,ulkeYukle,dusmanYukle,hazirMi,Ordu,GK}from'./asker.js?v=66';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=67';
+import{Son,acesTers}from'./son.js?v=67';
+import{RUZ,ruzgar,Bayraklar,Enkaz,Kuslar}from'./fizik.js?v=67';
+import{sirtli,Cimen,alanKur,agacUret,yaprakMat,dagKur,akisKur}from'./uretim.js?v=67';
+import{yukle as askerYukle,ulkeYukle,dusmanYukle,hazirMi,Ordu,GK}from'./asker.js?v=67';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;

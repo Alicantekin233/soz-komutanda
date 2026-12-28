@@ -1,7 +1,7 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=66';
+import{indir,resim}from'./indir.js?v=67';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=66';
+import{GURULTU,GOKF,gokUn,ortak}from'./doga.js?v=67';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='4';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;
@@ -58,7 +58,8 @@ function malz(isk,l,s,taraf,olc,doku=DOKU){const un=()=>({kem:{value:HR[isk].t},
  const m=new THREE.MeshStandardMaterial({map:doku,metalness:0,side:l?THREE.FrontSide:THREE.FrontSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,un(),gokUn(),{tR:{value:RT[taraf]},yag:ortak.yag});
   q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+KOS(l)+(l?isk!='b'?'attribute vec4 aY;varying float vAt;':'':YUZ_V)).replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x+=aD*floor(iK.x);').replace('#include <beginnormal_vertex>','mat4 SK=dr();vec3 objectNormal=mat3(SK)*normal.xyz;').replace('#include <begin_vertex>',`${l?'vec3 yzp=position*olc;':'vec3 yzp=yuzSekil(position*olc);'}vec3 transformed=(SK*vec4(yzp,1.)).xyz;vK=iK;vMt=aNm;vYk=transformed.y;${l?isk!='b'?'vAt=aY.w*8.;':'':'vY=aY*8.;'}`).replace('attribute vec4 iK','attribute vec4 iK');
   q.vertexShader=q.vertexShader.replace('vMt=aNm;','vMt=nM;').replace('attribute float aD;','attribute float aD,nM;');
-  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vK;varying float vMt,vYk;uniform vec3 tR;uniform float yag;'+GURULTU+GOKF+(l?isk!='b'?AT_F:'':YUZ_F)).replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv${l?'':',-.4'});if(vMt<-.5){if(tx.a<.45)discard;}else tx.rgb*=mix(tR,vec3(1.),tx.a);
+  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vK;varying float vMt,vYk;uniform vec3 tR;uniform float yag;'+GURULTU+GOKF+(l?isk!='b'?AT_F:'':YUZ_F)).replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv${l?'':',-.4'});if(vMt<-.5){if(tx.a<.45)discard;}else{float tn_=step(tx.b,tx.g)*step(tx.g,tx.r)*smoothstep(.3,.46,(tx.r-tx.b)/max(tx.r,.01))*smoothstep(.2,.32,tx.r);tx.a=max(tx.a,tn_);${l?'':'tx.a=max(tx.a,smoothstep(.2,.4,vY.z));'}tx.rgb*=mix(tR,vec3(1.),tx.a);} // ten ve açık deri takım rengine boyanmaz
+
  float d1=fb(vMapUv*vec2(420.,340.)+vK.z*31.);tx.rgb*=(.84+.3*fract(vK.z*7.3))*(.86+d1*.3);
  ${l&&isk=='b'?'':'tx.rgb=yuzRenk(tx.rgb);'}
  float cm=smoothstep(.95,.05,vYk+d1*.5-.1);tx.rgb=mix(tx.rgb,tx.rgb*.4+vec3(.045,.034,.022),cm*.75*step(-.5,vMt+step(.9,vYk)));
