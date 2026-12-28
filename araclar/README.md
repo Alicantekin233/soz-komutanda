@@ -22,6 +22,8 @@ export OYUN_0AD=$PWD
 `npm ci`, sonra `python3 pisir.py && python3 yaz.py`: `model/` klasörünü yeniler. Gerekenler: numpy, lxml, Pillow.
 
 Tripo bedenleri: `tripo/ac.mjs` GLB dosyalarını `src/tripo/*.json` ve `.jpeg` olarak açar, `tripo/sade.mjs` baş ve atın üçgenini azaltır, sonra `python3 tripoyap.py` `model/tripo.*` dosyalarını, `python3 ulke.py` ülke kıyafetlerini yazar. Bedeni ortak iskelete giydiren ve yürüyüşü aktaran `tripo.py`dir. Ek gerekenler: scipy, opencv, fast-simplification.
+
+Yakın yüzler (`model/yuz`): fotoğraf 1024 piksel, önden, düz ışıklı ve gri zeminli olmalı. Klasörün içinde sırayla `olc.py` (yüz noktaları, mediapipe ister), `bas0.py`, `yap.py` (baş, çene, göz kırpma, kaş, diş; `cik/` klasörü ister) ve `yaz.py` (`model/yuz.*`). `oniz.py` önizleme çizer. Dosyalar değişince `js/yuz.js` içindeki `V` artırılır.
 `python3 ulke.py [ülke ...]`: ülke kıyafetlerini (`model/ulke-*`) yeniler. Dosyalar değişirse `js/asker.js` içindeki `V` sayısını artır.
 
 ## Denemeler (proje kökünden)

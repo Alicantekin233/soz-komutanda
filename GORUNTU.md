@@ -61,6 +61,8 @@ Işık dengesi: güneşli havada gök ışığı güneşin dörtte biri kadardı
 | Renk sapması | Ekranın kenarında çok hafif, sinematik çekimde biraz daha belirgin. | `sap` |
 | Havadaki parçacıklar | Güneşte toz, sonbaharda yaprak, gecede kıvılcım. | `havaKur` |
 | Kalite ayarı | Ayarlar'dan: kendiliğinden, akıcı, dengeli, en iyi. | `kaliteKur` |
+| Yakın yüzler | Kameraya en yakın 8 (telefon) ya da 14 askerin başı fotoğraftan kurulu başla değişir: göz kırpar, bakar, bağırır. Miğferi olanın alnı içeri çekilir. | `js/yuz.js`, `yuzler_` (`js/asker.js`) |
+| Çekim geçişi | Kamera sıçrarsa eski görüntü yumuşakça erir; dönüşler yaylıdır. Yeni kamera kesmesi için ayrıca bir şey yapma. | `gecis`, `yaylan` (`js/sahne3d.js`) |
 
 Hacimli sis ve yer sisi bilerek yoktur: oyunda sis istenmez.
 

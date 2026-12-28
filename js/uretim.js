@@ -1,7 +1,7 @@
 // Üretilen doğa: sırtlı dağ (ridged multifractal), uzaklık alanı (SDF), tek tek çimen, dalları ışığa uzayan ağaç (space colonization), akış haritası (flow map).
 import * as THREE from '../lib/three.module.min.js';
-import{ortak,GURULTU,toprakDoku}from'./doga.js?v=71';
-import{RUZ}from'./fizik.js?v=71';
+import{ortak,GURULTU,toprakDoku}from'./doga.js?v=72';
+import{RUZ}from'./fizik.js?v=72';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V=THREE.Vector3;
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
 const hs=(i,j)=>{let n=Math.imul(i,374761393)+Math.imul(j,668265263)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296};
