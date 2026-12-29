@@ -1,8 +1,8 @@
 // Gerçek modelli askerler: 0 A.D. (Wildfire Games, CC BY-SA 3.0) insan, at ve fil modelleri; hareketler ekran kartında oynatılır.
-import{indir,resim}from'./indir.js?v=75';
+import{indir,resim}from'./indir.js?v=76';
 import * as THREE from '../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak,ATESF,atesUn}from'./doga.js?v=75';
-import{Yuzler,YAKIN,YUZ_D}from'./yuz.js?v=75';
+import{GURULTU,GOKF,gokUn,ortak,ATESF,atesUn}from'./doga.js?v=76';
+import{Yuzler,YAKIN,YUZ_D}from'./yuz.js?v=76';
 export const surum=1;const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='4';
 let H=null,BUF=null,DOKU=null,HR={};
 export const hazirMi=()=>!!H;

@@ -13,3 +13,4 @@ jobs:
       - run: node test/emir.test.js
       - run: node test/birlik.test.js
       - run: node test/itaat.test.js
+      - run: node test/beyin.test.js

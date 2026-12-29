@@ -36,3 +36,11 @@ Python denemeleri playwright ister, görüntüler `cikti/` klasörüne yazılır
 - `node araclar/deneme/duyma.js`: bozuk duyulmuş 200 emirde doğru anlama sayısı.
 - `node araclar/deneme/kamera_soz.js`: kamera sözlerinin çözümü.
 - `python3 araclar/deneme/sozluk.py`: `js/sozluk.js` dosyasını yeniler.
+
+## Söz beyni (`beyin`)
+`tohum.txt` elle yazılmış kök sözlerdir: `etiket: söz; söz`. `{fiil}` çekilir, `{-fiil}` olumsuz çekilir, `[D]` düşman, `[Y]` yön, `[P]` yer, `[B]` kendi birliğimizdir. `uret.py` bunları bir buçuk milyon cümleye çoğaltır, `ozet.js` oyundaki gibi sadeleştirir, `egit.c` ağı eğitir (bir dakikadan kısa sürer):
+
+    cd araclar/beyin; gcc -O3 -march=native -ffast-math egit.c -o /tmp/egit -lm
+    python3 uret.py 1500000 > /tmp/ham.txt && node ozet.js /tmp/ham.txt /tmp/ozet.txt && /tmp/egit /tmp/ozet.txt /tmp/b.bin 4 && gzip -9 -c /tmp/b.bin > ../../model/beyin.bin
+
+Yeni etiket eklenirse `js/beyin.js` içindeki `K` ve `Beyin.ad` listelerine de yazılır. Gerçek başarıyı ölçmek için eğitimde kullanılmamış yeni sözlerle `test/beyin.txt` benzeri bir liste hazırla; aynı listeyi sonra tohuma eklersen sayı şişer.

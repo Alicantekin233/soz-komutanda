@@ -1,11 +1,11 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=75';
-import{Son,acesTers}from'./son.js?v=75';
-import{Izler,Dalga}from'./iz.js?v=75';
-import{RUZ,ruzgar,Bayraklar,Enkaz,Kuslar}from'./fizik.js?v=75';
-import{sirtli,Cimen,alanKur,agacUret,yaprakMat,dagKur,akisKur}from'./uretim.js?v=75';
-import{yuzYukle}from'./yuz.js?v=75';
-import{yukle as askerYukle,ulkeYukle,dusmanYukle,hazirMi,Ordu,GK}from'./asker.js?v=75';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=76';
+import{Son,acesTers}from'./son.js?v=76';
+import{Izler,Dalga}from'./iz.js?v=76';
+import{RUZ,ruzgar,Bayraklar,Enkaz,Kuslar}from'./fizik.js?v=76';
+import{sirtli,Cimen,alanKur,agacUret,yaprakMat,dagKur,akisKur}from'./uretim.js?v=76';
+import{yuzYukle}from'./yuz.js?v=76';
+import{yukle as askerYukle,ulkeYukle,dusmanYukle,hazirMi,Ordu,GK}from'./asker.js?v=76';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
