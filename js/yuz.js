@@ -1,10 +1,10 @@
 // Yakın yüzler: kameraya en yakın birkaç askerin başı, fotoğraftan kurulmuş ayrıntılı başla değişir (araclar/model/yuz). Göz kırpar, bakışını gezdirir, bağırınca çenesi açılır, kaşını çatar.
 // Uzaktaki askerler eski sade başlarıyla kalır; dosya inmezse oyun aynen sürer.
-import{indir,resim}from'./indir.js?v=74';
+import{indir,resim}from'./indir.js?v=75';
 import*as THREE from'../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak,ATESF,atesUn}from'./doga.js?v=74';
+import{GURULTU,GOKF,gokUn,ortak,ATESF,atesUn}from'./doga.js?v=75';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='2',BOL=.53;
-export const YAKIN=MOB?8:14,YUZ_D=MOB?13:19;
+export const YAKIN=MOB?6:12,YUZ_D=MOB?11:17;
 let H=null,BUF=null,DK=[],BAS=null;
 const dok=im=>{const t=new THREE.Texture(im);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MOB?4:8;t.needsUpdate=true;return t};
 export async function yuzYukle(){const b=await new Response((await indir('model/yuz.bin?v='+V,'yüzler')).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),im=await Promise.all([...h.map(k=>resim(`model/yuz-${k.ad}-${MOB?'k':'b'}.webp?v=${V}`,'yüzler')),resim('model/yuz-bas.webp?v='+V,'yüzler')]);BUF=b.slice(4+n);DK=im.slice(0,-1).map(dok);BAS=dok(im.at(-1));H=h}
@@ -68,6 +68,8 @@ function mimik(c,t,r){const a=c.a;if(!a)return HAL.bekle;const m=a.mk||=[0,0,0,0
  const hz=a.md=='aci'?16:a.md=='kavga'||a.md=='hucum'?9:4.5,k=dt?1-Math.exp(-dt*hz):1;for(let j=0;j<5;j++)m[j]+=(h[j]-m[j])*k;return m}
 export class Yuzler{constructor(sah){this.sah=sah;this.b=null}
  ekle(){for(const b of this.b||[])this.sah.add(b.m)}
+ // ilk yüz göründüğünde oyun durmasın: malzeme ve dokular önceden ekran kartına yollanır
+ isit(ren){if(!this.var)return;for(const d of[...DK,BAS])ren.initTexture(d)}
  get var(){if(!H)return false;if(!this.b)this.b=H.map((k,i)=>new Bas(k,i,this.sah));return true}
  // gövdenin yüz noktalarından: başın oturacağı yer, baş ve boyun kemiği
  static oturt(g){const P=g.attributes.position,Y=g.attributes.aY,B=g.attributes.sB,W=g.attributes.sW,s=g.userData.s;if(!Y)return null;let ny=9,n=0,x0=0,ex=0,zg=[],bb={},bn={};const it=[];

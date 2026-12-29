@@ -1,6 +1,6 @@
 // İz haritası ve su dalgası. Her adım haritaya basılır: r basılan yer, g çevresinde kabaran kenar. Zemin bunu karda çukur, çamurda su dolu iz olarak çizer (js/doga.js).
 import * as THREE from '../lib/three.module.min.js';
-import{ortak}from'./doga.js?v=74';
+import{ortak}from'./doga.js?v=75';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),KAP=MOB?900:2200;
 const GEN=200; // haritanın kapladığı meydan
 const damga=(vs,fs,o)=>{const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);const a=new THREE.InstancedBufferAttribute(new Float32Array(KAP*4),4),b=new THREE.InstancedBufferAttribute(new Float32Array(KAP),1);a.setUsage(THREE.DynamicDrawUsage);b.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iA',a);g.setAttribute('iT',b);g.instanceCount=0;
