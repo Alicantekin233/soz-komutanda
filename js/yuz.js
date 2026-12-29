@@ -1,8 +1,8 @@
 // Yakın yüzler: kameraya en yakın birkaç askerin başı, fotoğraftan kurulmuş ayrıntılı başla değişir (araclar/model/yuz). Göz kırpar, bakışını gezdirir, bağırınca çenesi açılır, kaşını çatar.
 // Uzaktaki askerler eski sade başlarıyla kalır; dosya inmezse oyun aynen sürer.
-import{indir,resim}from'./indir.js?v=72';
+import{indir,resim}from'./indir.js?v=73';
 import*as THREE from'../lib/three.module.min.js';
-import{GURULTU,GOKF,gokUn,ortak,ATESF,atesUn}from'./doga.js?v=72';
+import{GURULTU,GOKF,gokUn,ortak,ATESF,atesUn}from'./doga.js?v=73';
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),V='2',BOL=.60;
 export const YAKIN=MOB?8:14,YUZ_D=MOB?13:19;
 let H=null,BUF=null,DK=[],BAS=null;

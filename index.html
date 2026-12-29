@@ -5,8 +5,8 @@
 </script><meta charset="utf-8"><title>Söz Komutanda</title>
 <meta name="description" content="Ordunu sesinle yönet. Mikrofonu aç, emrini söyle. Türkçe sesli komutla oynanan savaş stratejisi oyunu.">
 <meta property="og:title" content="Söz Komutanda"><meta property="og:description" content="Ordunu sesinle yönet. Bağır, fısılda, kışkırt: askerin seni duyuyor.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#240b11"><link rel="manifest" href="manifest.webmanifest?v=72"><link rel="apple-touch-icon" href="simge/180.png?v=72"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Söz Komutanda">
-<link rel="icon" type="image/png" href="simge/64.png?v=72">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#240b11"><link rel="manifest" href="manifest.webmanifest?v=73"><link rel="apple-touch-icon" href="simge/180.png?v=73"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Söz Komutanda">
+<link rel="icon" type="image/png" href="simge/64.png?v=73">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
 <style>#hud,#perde,#kayitp{display:none}body{margin:0;background:#240b11}#yuk{position:fixed;inset:0;background:#240b11;display:grid;place-items:center;font:800 26px Alegreya,Georgia,serif;color:#f4c14a;text-align:center}.dol{display:grid;justify-items:center;gap:6px;width:min(72vw,300px)}.dol svg{width:100%}.dol p{margin:0;font-size:24px}#yzd{font:800 58px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff3e2}.dol small{font:500 15px/1.35 system-ui,sans-serif;color:#e2b9ad;min-height:20px}.acma small{display:block;font:500 15px system-ui,sans-serif;color:#e2b9ad;margin-top:10px}</style></head><body>
 <canvas id="c" aria-label="Savaş meydanı"></canvas>
@@ -41,7 +41,7 @@ setTimeout(function(){goster((h?'Sebep: '+h:'Dosyalar inmedi.')+' ('+durum()+')'
 </script>
 <script>
 // Oyun kodu: her dosya ayrı iner, takılan yeniden denenir, inen cihazda saklanır. Hepsi hazır olunca inen metinden sırayla çalışır, ikinci kez istenmez.
-(function(){var V='?v=72',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/tarih.js','js/ulke.js','js/ses.js','js/efekt2-veri.js','js/muzik.js','js/konusma-veri.js','js/konusma.js','js/meydan-veri.js','js/meydan.js','js/acilis.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/fizik.js','js/uretim.js','js/iz.js','js/yuz.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
+(function(){var V='?v=73',S=['ayar.js','js/sim.js','js/sozluk.js','js/emir.js','js/veri.js','js/tarih.js','js/ulke.js','js/ses.js','js/efekt2-veri.js','js/muzik.js','js/konusma-veri.js','js/konusma.js','js/meydan-veri.js','js/meydan.js','js/acilis.js'],M=['lib/three.module.min.js','js/indir.js','js/doga-veri.js','js/doga.js','js/son.js','js/fizik.js','js/uretim.js','js/iz.js','js/yuz.js','js/asker.js','js/sahne3d.js'],H=['stil.css'].concat(S,M,'js/oyun.js'),bit=0,T={},DEPO='soz-dosya';
 function yaz(){ACMA.adim('oyun','%'+Math.round(bit/H.length*100))}yaz();
 function sure(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
 var depo=window.caches?sure(caches.open(DEPO),1500).catch(function(){return null}):Promise.resolve(null);
