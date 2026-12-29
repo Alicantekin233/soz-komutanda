@@ -1,11 +1,11 @@
 import * as THREE from '../lib/three.module.min.js';
-import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=73';
-import{Son,acesTers}from'./son.js?v=73';
-import{Izler,Dalga}from'./iz.js?v=73';
-import{RUZ,ruzgar,Bayraklar,Enkaz,Kuslar}from'./fizik.js?v=73';
-import{sirtli,Cimen,alanKur,agacUret,yaprakMat,dagKur,akisKur}from'./uretim.js?v=73';
-import{yuzYukle}from'./yuz.js?v=73';
-import{yukle as askerYukle,ulkeYukle,dusmanYukle,hazirMi,Ordu,GK}from'./asker.js?v=73';
+import{DK,hazirla,zemin,cigne,guncelle,ortak,bitki,kayaGeo,tasGeo,kayaMat,kerpicMat,suMat,GURULTU,GOKF,gokUn}from'./doga.js?v=74';
+import{Son,acesTers}from'./son.js?v=74';
+import{Izler,Dalga}from'./iz.js?v=74';
+import{RUZ,ruzgar,Bayraklar,Enkaz,Kuslar}from'./fizik.js?v=74';
+import{sirtli,Cimen,alanKur,agacUret,yaprakMat,dagKur,akisKur}from'./uretim.js?v=74';
+import{yuzYukle}from'./yuz.js?v=74';
+import{yukle as askerYukle,ulkeYukle,dusmanYukle,hazirMi,Ordu,GK}from'./asker.js?v=74';
 // Savaşın üç boyutlu görüntüsü. Motoru değiştirmez, yalnızca okur.
 const MOB=/Android|iPhone|iPad/.test(navigator.userAgent),R=()=>Math.random();
 const tohumlu=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -286,6 +286,7 @@ function canlandir(a,u,t2,o,dt){const s=u.side,kit=kitAd(t2,s,a),fil=t2=='fil',a
  else{const k=fil?'rahat':(atl?'rahat':o.gergin&&P!='E'?'hazir':'rahat')+(atl&&P=='K'?'K':P);OY(k,dt/((ORDU.klip(kit,k)?.s||2.5)*1.25),{bas:a.rn*.137%1})}
  // yüz ifadesi: 0 dişini sıkmış, 1 ağzı açık haykırış. Darbede, hücumda, vurulunca, kaçarken değişir (js/asker.js çizer)
  const tb=uT.value,hy_=Math.sin(tb*(1.3+a.rn*.05)+a.rn*2.7),if_=u._bag>tb?.95:a.sk?.8:o.dov?a.vk?a.fz>.2&&a.fz<.6?1:.3:.12+.3*Math.max(0,hy_):o.hucum&&yur?.35+.65*Math.max(0,hy_+.45):u.kac?.55+.25*hy_:o.ates?.05:o.gergin?.1:.03;a.ifd=(a.ifd||0)+(Math.min(1,if_)-(a.ifd||0))*Math.min(1,dt*(if_>(a.ifd||0)?11:5));
+ if(a.sk)a.act=tb+.9;a.md=a.act>tb?'aci':u.kac?'korku':o.dov?'kavga':o.hucum&&yur?'hucum':u._bag>tb?'sevinc':o.ates?'nisan':o.gergin?'gergin':yur?'yuru':'bekle';
  // tüfeğin ağzından alev ve duman, tam omuz geri teperken
  if(o.ates&&P=='T'&&a.kl=='atT'){if(a.fz>.9&&a.fz<.99&&!a.pat){a.pat=1;if(o.yk){const nx=o.x+Math.sin(a.y)*2.1,nz=o.z+Math.cos(a.y)*2.1,ny=o.y+2.02*o.sc;parca(nx,ny,nz,RK.ates,.5,.07,0,0,0,0,1);parca(nx,ny,nz,RK.kor,.16,.06,0,0,0,0,1);for(let i=0;i<5;i++)parca(nx+Math.sin(a.y)*i*.18,ny,nz+Math.cos(a.y)*i*.18,RK.toz,.35+i*.12,.9+R()*.8,Math.sin(a.y)*(2.6-i*.3)+(R()-.5)*.6,.35+R()*.3,Math.cos(a.y)*(2.6-i*.3)+(R()-.5)*.6,2.6,.5);if(R()<.4)parla_(nx,ny,nz,26,.09)}}else if(a.fz<.5)a.pat=0}
  let sx=0,sz=0,srx=o.rx||0;if(a.sk){const q=(uT.value-a.sk.t)/.42;if(q>=1)a.sk=null;else{const g=Math.sin(Math.min(1,q*2.2)*1.57)*(1-q)*a.sk.g;sx=a.sk.x*g*.42;sz=a.sk.z*g*.42;srx-=g*.3}}

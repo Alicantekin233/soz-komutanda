@@ -61,7 +61,9 @@ Işık dengesi: güneşli havada gök ışığı güneşin dörtte biri kadardı
 | Renk sapması | Ekranın kenarında çok hafif, sinematik çekimde biraz daha belirgin. | `sap` |
 | Havadaki parçacıklar | Güneşte toz, sonbaharda yaprak, gecede kıvılcım. | `havaKur` |
 | Kalite ayarı | Ayarlar'dan: kendiliğinden, akıcı, dengeli, en iyi. | `kaliteKur` |
-| Yakın yüzler | Kameraya en yakın 8 (telefon) ya da 14 askerin başı fotoğraftan kurulu başla değişir: göz kırpar, bakar, bağırır. Miğferi olanın alnı içeri çekilir. | `js/yuz.js`, `yuzler_` (`js/asker.js`) |
+| Yakın yüzler | Kameraya en yakın 8 (telefon) ya da 14 askerin başı fotoğraftan kurulu başla değişir: göz kırpar, bakar, bağırır. | `js/yuz.js`, `yuzler_` (`js/asker.js`) |
+| Mimik | Ruh hali (`a.md`: acı, korku, kavga, hücum, nişan, gergin, yürüyüş, bekleme, sevinç) kaşı, ağzı, gözü ve kırışıkları değiştirir; beklerken birkaç saniyede bir küçük ifade gelir. | `HAL`, `ARA` (`js/yuz.js`), `canlandir` (`js/sahne3d.js`) |
+| Başlık ve baş | Başlığın türü yüklenirken ölçülür: açık baş, ayrı şapka, yekpare miğfer, çelik miğfer. Şapka yüze göre itilmez, baş şapkanın içine sığdırılır. Yeni başlıkta her ülkeyi yakından dene. | `sapkaOtur` (`js/asker.js`) |
 | Çekim geçişi | Kamera sıçrarsa eski görüntü yumuşakça erir; dönüşler yaylıdır. Yeni kamera kesmesi için ayrıca bir şey yapma. | `gecis`, `yaylan` (`js/sahne3d.js`) |
 
 Hacimli sis ve yer sisi bilerek yoktur: oyunda sis istenmez.
